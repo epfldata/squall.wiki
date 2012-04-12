@@ -24,8 +24,7 @@ operators on top of it. Squall is a Java program which use Storm’s Java librar
 Squall transforms a query plan, consisting of a DAG of query operator components, into a Storm topology. Currently, we have implemented a heuristic-based
 optimizer which generates bushy plans.
 
-The following operators are supported: Selection, Projection, Distinct, Ag-
-gregation (Sum, Count and Average) and Join. All the operators have the
+The following operators are supported: Selection, Projection, Distinct, Aggregation (Sum, Count and Average) and Join. All the operators have the
 expected semantics. Selection and Projection work “on-the-fly”, as soon as a
 tuple arrives it is processed. Distinct and Aggregation operators need to store a
 state that is constantly updated. Each operator can be executed on a separate
@@ -33,14 +32,12 @@ logical component, but inside a single logical component we can also pipeline
 the output of one operator to the input of another. The class ChainOperator 
 is responsible for this. The Join operator supports arbitrary equijoins and it
 works as follows: tuples with the same key have to be processed within a single
-node. Thus, it is guaranteed that the Join operator nodes will not have to com-
-municate in order to produce the result. When a tuple arrives on a node, it is
+node. Thus, it is guaranteed that the Join operator nodes will not have to communicate in order to produce the result. When a tuple arrives on a node, it is
 appended to the materialization of the corresponding relation and joined with
 the materialization of the opposite relation. For equijoins, it is quite efficient,
 since materializations are stored as hash tables containing join condition value
 as the key. This algorithm is essentially a version of Hash Ripple Join([2])
-executing concurrently at multiple nodes. Our version of Hash Ripple Join pro-
-vide a correct result for tuples seen so far (tuples which fully propagated). In
+executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In
 contrast to its traditional counterpart, our version does not do sampling of the
 input tuples, yet it processes them as they arrive.
 
@@ -86,7 +83,7 @@ The following steps are necessary for both modes:
 
 1. Put the content of install directory (not the directory itself) somewhere on your local machine. The directory where you put it will be denoted as `INSTALL_DIR`. `INSTALL_DIR` now contains 5 directories inside (`auxiliary`, `bin`, `compilation`, `dip` and `lib`). *Do not change directory structure. Otherwise scripts for installation/running would not work!*
 
-1. Download Storm 0.7.0 from <https://github.com/nathanmarz/storm/downloads>, extract it, and put `storm-0.7.0` directory in `INSTALL_DIR`.
+1. Download Storm 0.7.0 from <https://github.com/nathanmarz/storm/downloads>, extract it, and put `storm-0.7.0` directory in `INSTALL_DIR`. Please note that you *have to*  use this version of Storm in order for Squall to run.
 
 ## 4.1 Quick Start: Local Mode
 You will run Squall on TPCH database. The paths for TPCH databases
@@ -114,6 +111,7 @@ ignore messages of the form `Task 0.1G_hyracks_serial-1-1333023576:1 timed out`.
 This kind of messages always occurs when a task is started.
 
 Then you will see something like:
+
     ... TopologyKiller: Received EOF message from: 2
     ... TopologyKiller: 1 remaining
     ... TopologyKiller: Received EOF message from: 3
@@ -168,9 +166,8 @@ safely comment out the following lines from recompile.sh:
     ../bin/lein clean
     ../bin/lein deps
 
-Alternatively, you can create a Java project in your favorite Java environ-
-ment (Eclipse, NetBeans, ...), import the source code from `INSTALL_DIR/dip/Squall/src`,
-reference to the following set of jars:
+Alternatively, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...), import the source code from `INSTALL_DIR/dip/Squall/src`,
+reference to the following set of jars (exactly in this order):
 
 1. all the jar files inside `INSTALL_DIR/storm-0.7.0/lib/`
 
@@ -261,8 +258,7 @@ class):
 
 Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already
 included (with the same value) from the left parent. A hash from a parent
-relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after pro-
-jection is performed. The hash denotes the columns from a tuple that are
+relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are
 join keys in the join component. You can find more query plan examples in
 the package `queryPlans`. Their corresponding config files can be found in
 `INSTALL_DIR/dip/Squall/confs`.
@@ -415,8 +411,7 @@ maximum number of physical nodes you want to use. You cannot use more than
 what the cluster offers (176 in our case). As already mentioned, if your topology requires more nodes than are available through this parameter, some of the
 tasks will be collocated in a single node. *Note that you cannot run arbitrary large
 database with small component parallelism.* Your component might need to store
-more data than the maximum heap size for Squall/Storm process, which is cur-
-rently 1GB. This behavior is not manifested with an `OutOfMemoryException`,
+more data than the maximum heap size for Squall/Storm process, which is currently 1GB. This behavior is not manifested with an `OutOfMemoryException`,
 rather when the used memory is close to this amount, the system slows down
 drastically, and the topology fails some tuples due to exceeded timeouts. What
 is the scalability limit depends not only on database size, but also on query.
@@ -445,7 +440,7 @@ the correct result is:
     AUTOMOBILE = 297453
 
 The final result is written by the nodes which executes the last component in
-the topology. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify
+the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify
 `MACHINE` parameter inside the file such that it reflects your team number, and
 download all the output files. You can run the script as soon as the status of
 the topology in the web interface is set to “KILLED”. By the way, web interface
@@ -453,6 +448,39 @@ keeps the statistics for killed topology for 150 seconds.
 
 Storm has only limited support for presenting errors in a web interface, so
 you might use the same script for reading the logs and finding errors.
+
+### How to avoid entering password 88 times each time I run `graspOutput.sh`?
+In order not to enter your password each time you run `graspOutput.sh`, you have to create and use a pair of private/public \verb|ssh| keys. Run all the following sets of commands from *your local machine*. First, we need to backup existing keys:
+
+    cd ~/.ssh
+    mkdir backup
+    cp id_rsa* backup
+
+Now, we generate a new rsa pair, with all the default parameters (if you are asked something, just hit Enter):
+
+    ssh-keygen -t rsa
+
+Now use ssh to create a directory `~/.ssh` as user teamX (instead of 'X', put your team number) on all the icdatasrv[1-4] machines. (The directory may already exist, which is fine). Note that each global zone icdatasrvY shares home directory with all of its local zones icdatasrvY[1-22]. Thus, you have only to share keys with global zones icdatasrv[1-4].
+
+    local@local:~> ssh teamX@icdatasrv1 mkdir -p .ssh
+    teamX@icdatasrv1's password: 
+    local@local:~> ssh teamX@icdatasrv2 mkdir -p .ssh
+    teamX@icdatasrv2's password: 
+    local@local:~> ssh teamX@icdatasrv3 mkdir -p .ssh
+    teamX@icdatasrv3's password: 
+    local@local:~> ssh teamX@icdatasrv4 mkdir -p .ssh
+    teamX@icdatasrv4's password: 
+
+Finally append local's new public key to `teamX@icdatasrv[1-4]:.ssh/authorized_keys` and enter your password one last time per blade:
+
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv1 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv1's password: 
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv2 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv2's password: 
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv3 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv3's password: 
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv4 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv4's password: 
 
 ## 5 SQLplugin: Run Squall directly from SQL queries
 SQLPlugin is a SQL parser which translates SQL directly to Squall query plans,
