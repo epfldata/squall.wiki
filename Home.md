@@ -303,8 +303,9 @@ topology requires more tasks than are available through this parameter, some
 of the tasks will be collocated in a single thread. This setting is quite important, because if too many threads are instantiated, the execution will be very
 slow. `DIP_NUM_ACKERS` represents the number of nodes used for ensuring that
 each tuple is fully propagated. When all the tuples are processed, the final
-result is written to a file. You do not need to change this parameter. Note
-that if any tuple fails, you have to kill the topology, because if will never finish.
+result is written to a file. Note
+that if any tuple fails, you have to kill the topology, because if will never finish. 
+If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI.
 `DIP_DATA_PATH` points to a location of your database - you have to modify this
 parameter.
 
@@ -417,7 +418,7 @@ drastically, and the topology fails some tuples due to exceeded timeouts. What
 is the scalability limit depends not only on database size, but also on query.
 Some queries might have an operator which have to materialize almost the whole
 database. `DIP_NUM_ACKERS` is set to the best value as far as our experiments
-was concerned. You should not change this parameter.
+was concerned. If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI.
 
 When you run Squall in Cluster Mode, it will return as soon as the topology is submitted to the cluster. You can monitor the execution of your topology at <http://icdatasrv2.epfl.ch:8080/>. Here you can find various information such as information about active topologies and the number of tuples sent between Spouts and Bolts. Unfortunately, you can monitor your
 topology only in Cluster Mode. If you are outside EPFL, you have to install
@@ -557,6 +558,7 @@ config file looks slightly different:
     DIP_GLOBAL_ADD_DELIMITER |
     DIP_GLOBAL_SPLIT_DELIMITER \|
 
+    DIP_ACK_EVERY_TUPLE true
     DIP_KILL_AT_THE_END true
     #used only in distributed mode
     DIP_NIMBUS_HOST icdatasrv2
@@ -572,7 +574,7 @@ parallelism is set to `DIP_MAX_SRC_PAR`. The parallelism for Bolts is set automa
 such that there is no bottleneck with the minimal number of nodes used. As before, *you cannot run arbitrary large database with small component parallelism*.
 The way you control it here is through `MAX_SRC_PAR parameter` - the larger the
 parameter is, bigger database can be processed. `DIP_SQL_ROOT` is the absolute
-path for SQL queries *on your local machine*.
+path for SQL queries *on your local machine*. `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained.
 
 ## 5.3 Query Plans and config files: Cluster Mode
 The script for running SQLplugin in Cluster Mode is `pluginSQLClusterRun.sh`.
@@ -625,6 +627,7 @@ The content of `1G_hyracks_parallel` is presented here:
     DIP_GLOBAL_ADD_DELIMITER |
     DIP_GLOBAL_SPLIT_DELIMITER \|
 
+    DIP_ACK_EVERY_TUPLE true
     DIP_KILL_AT_THE_END true
     #used only in distributed mode
     DIP_NIMBUS_HOST icdatasrv2
