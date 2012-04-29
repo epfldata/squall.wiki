@@ -1,17 +1,15 @@
 # 1 Introduction
-The document is organized as follows. Chapter 2 discusses challenges in online
-processing and on very high level explains a system we are going to use. Chapter 3 give more insights about the existing code, and Chapter 4 is an installation
-tutorial. Last chapter explains installation and use of our SQL plugin.
+The document is organized as follows. Chapter 2 discusses challenges in online processing and explains, on a very high level, the Squall system. Chapter 3 gives further insight into the existing code. Chapter 4 is an installation
+tutorial. The last chapter explains the installation and use of our SQL frontend plugin.
 
 # 2 A perspective from 10,000 feet
-Squall is an online query processing tool built on top of Storm (<https://github.com/nathanmarz/storm>). “Online“ means that the final result is constantly updated as new tuples arrive into the system, and at each step the system represents an eventually correct final result of the tuples seen so far.
+Squall is an online query processing tool built on top of Storm (<https://github.com/nathanmarz/storm>). “Online“ means that the final result is constantly updated as new tuples arrive in the system. At each step, the system represents an eventually correct query result for the tuples seen so far.
 In contrast to batch processing, all the components are active all the time. In
-other words, there is no stage that waits for the completion of it precursor
+other words, there is no stage that waits for the completion of its precursor
 stage. Storm is an online processing system, allowing a user to specify logical
 components and their allocation and interconnection in the cluster. A logical
-component might be executed on multiple physical nodes. Thus, by executing
-the same code on multiple physical nodes, data parallelism is achieved. Two logical components can be interconnected by an arbitrary function (e.g. by a hash
-function of some field in a tuple). In Storm terminology, these interconnection
+component might be executed on multiple physical nodes. Thus, data parallelism is achieved by executing
+the same code on multiple physical nodes. Two logical components can be interconnected by an arbitrary function (e.g. by a hash function of some field in a tuple). In Storm terminology, these interconnections
 are called *stream groupings*. Stream groupings offer more flexibility than the
 corresponding ones in Online MapReduce [1]. Specifically, Storm offers the user
 the possibility to reason about his system in terms of a DAG of components that
