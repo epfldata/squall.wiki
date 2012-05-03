@@ -481,6 +481,8 @@ Finally append local's new public key to `teamX@icdatasrv[1-4]:.ssh/authorized_k
     local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv4 'cat >> .ssh/authorized_keys'
     teamX@icdatasrv4's password: 
 
+Keep in mind that you still have to add each zone (88 of them) to a set of known hosts, wrt your local machine. However, you have to do this only once.
+
 ## 5 SQLplugin: Run Squall directly from SQL queries
 SQLPlugin is a SQL parser which translates SQL directly to Squall query plans,
 and then executes them. SQLplugin uses a heuristic-based query optimizer,
