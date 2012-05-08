@@ -2,6 +2,7 @@ Squall is an online query processing tool built on top of Storm (<https://github
 
 ### Read this first
 * [Rationale](https://github.com/epfldata/squall/wiki/Rationale)
+* [Supported SQL features](https://github.com/epfldata/squall/wiki/SQLFeatures)
 * [QuickStart: Local Mode](https://github.com/epfldata/squall/wiki/QuickStartLocal)
 * [QuickStart: Cluster Mode](https://github.com/epfldata/squall/wiki/QuickStartCluster)
 
