@@ -1,3 +1,5 @@
+recompile from Query Plans
+----
 This section is a tutorial for installing Squall/Storm on your local machine, and
 for invoking it properly on the cluster, where it is already installed.
 
