@@ -4,16 +4,16 @@ Squall is being actively developed by several contributors from EPFL DATA lab, a
 
 Squall translates a SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), so that the query plan is executed as a Storm topology. Currently, we have implemented a heuristic-based optimizer which generates bushy plans.
 
-Squall scales very well since we try to scale out each operator (including reading tuples from a file) to many nodes. In addition, Squall chains multiple operators on each node, in a similar fashion to how Nephele/PACT does the same for batch processing.
-
-Squall is a main-memory system. In a situation when we run out of memory, an OutOfMemory exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. However, we are currently working on a secondary storage implementation.
-
 In contrast to batch processing, all the components are active and processing tuples all the time. In
 other words, there is no stage that waits for the completion of its precursor
 stage. Storm is an online processing system, allowing a user to specify logical
 components and their allocation and interconnection in the cluster. A logical
 component might be executed on multiple physical nodes. Thus, data parallelism is achieved by executing
 the same code on multiple physical nodes. 
+
+Squall scales very well since we try to scale out each operator (including reading tuples from a file) to many nodes. In addition, Squall chains multiple operators on each node, in a similar fashion to how Nephele/PACT does the same for batch processing.
+
+Squall is a main-memory system. In a situation when we run out of memory, an OutOfMemory exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. However, we are currently working on a secondary storage implementation.
 
 The following operators are supported: Selection, Projection, Distinct, Aggregation (Sum, Count and Average) and Join. All the operators have the
 expected semantics. Selection and Projection work “on-the-fly”, as soon as a
@@ -31,7 +31,3 @@ as the key. This algorithm is essentially a version of Hash Ripple Join([2])
 executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In
 contrast to its traditional counterpart, our version does not do sampling of the
 input tuples, yet it processes them as they arrive.
-
------
-acking
------
