@@ -14,7 +14,7 @@ want to quickly refresh the materialized view. The challenge here is
 to avoid recomputing the view from scratch every time an update
 arrives.
 
-1.  Online aggregation: There is a large, conceptually static database
+1.  [Online aggregation](http://en.wikipedia.org/wiki/Online_aggregation): There is a large, conceptually static database
 or data warehouse and we want to evaluate a query on it and see a
 continuously improving approximation of the query result, ideally with
 error bounds, while the computation of the query result is executing.
@@ -25,4 +25,9 @@ performance reasons, in practice starting from a database whose
 entries have been randomly reshuffled offline to allow for an
 efficient scan of it at query processing time). 
 
-Currently, we do not have approximation on top of the query engine. This is different from Online Aggregation paper. State of the art online aggregation paper DBO does all the processing on a single node. Compared to incremental processing, this can be applied, but we essentially do not have the result for the previous database, and then update it as tuples arrive. We have to build it from the beginning. Compared to Streaming, we need to implemented deletion and expiration of tuples.
+Currently, Squall neither supports query result approximation (specifically it does not provide error bounds as the result is being computed), nor window queries.
+
+
+TODO: The following needs a rewrite. Context and references need to be provided. Moreover, there are a few research papers meaning to parallelize online aggregation, but no system is available.
+
+This is different from Online Aggregation paper. State of the art online aggregation paper DBO does all the processing on a single node. Compared to incremental processing, this can be applied, but we essentially do not have the result for the previous database, and then update it as tuples arrive. We have to build it from the beginning. Compared to Streaming, we need to implemented deletion and expiration of tuples.
