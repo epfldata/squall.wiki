@@ -1,3 +1,6 @@
+
+Note: This page is of no relevance to people outside EPFL.
+
 ### How to avoid entering password 88 times each time I run `graspOutput.sh`?
 In order not to enter your password each time you run `graspOutput.sh`, you have to create and use a pair of private/public \verb|ssh| keys. Run all the following sets of commands from *your local machine*. First, we need to backup existing keys:
 
