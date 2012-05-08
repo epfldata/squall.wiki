@@ -1,3 +1,5 @@
+Installation on the cluster - find a link
+
 ## 5.3 Query Plans and config files: Cluster Mode
 The script for running SQLplugin in Cluster Mode is `pluginSQLClusterRun.sh`.
 As you can see in `bin/pluginSQLClusterRun.sh`, there is a parameter specifying a path to a config file. By default, `1G_hyracks_parallel` is used. You can
