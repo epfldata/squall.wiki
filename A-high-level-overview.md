@@ -3,6 +3,11 @@ Squall is an online query processing tool built on top of Storm (<https://github
 work in progress: One para on distribution. (Binary available, active development, open-source, free of charge, pre-beta)
 -----------
 
+Fourth, comparing to classical sort-merge disk online solutions (such as DBO), it turns out that memory is the biggest obstacle in our approach, leading to 100\% CPU usage (probably due to thrashing or to bad blocking Java Garbage collection strategy), exceeding message propagation timeouts, failing messages and restarting workers. It is weird that when run on icdatasrv1 a simple no-Squall java program that runs out of memory quickly, I got the "OutOfMemoryError".
+
+Fifth, we use multiple nodes per single input file or single operator (usually join). This was possible before, but we make query plan out of it. Nephele does the same.
+-----
+
 Squall translates a SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), so that the query plan is executed as a Storm topology. Currently, we have implemented a heuristic-based optimizer which generates bushy plans.
 
 In contrast to batch processing, all the components are active all the time. In
