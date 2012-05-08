@@ -8,7 +8,8 @@ Squall is an online query processing tool built on top of Storm (<https://github
 * [Quick Start: Cluster Mode](https://github.com/epfldata/squall/wiki/Quick Start: Cluster Mode)
 
 ### Documentation for developers
-* [Query plans](https://github.com/epfldata/squall/wiki/Query Plans)
+* [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall query plans vs Storm topologies)
+* [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually writing Squall query plans)
 * [EPFL cluster information](https://github.com/epfldata/squall/wiki/EPFL cluster information)
 
 ### Contributing to Squall
