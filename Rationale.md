@@ -25,4 +25,4 @@ performance reasons, in practice starting from a database whose
 entries have been randomly reshuffled offline to allow for an
 efficient scan of it at query processing time). 
 
-Currently, we do not have approximation on top of the query engine. This is different from Online Aggregation paper. Compared to incremental processing, this can be applied, but we essentially do not have the result for the previous database, and then update it as tuples arrive. We have to build it from the beginning. Compared to Streaming, we need to implemented deletion and expiration of tuples.
+Currently, we do not have approximation on top of the query engine. This is different from Online Aggregation paper. State of the art online aggregation paper DBO does all the processing on a single node. Compared to incremental processing, this can be applied, but we essentially do not have the result for the previous database, and then update it as tuples arrive. We have to build it from the beginning. Compared to Streaming, we need to implemented deletion and expiration of tuples.
