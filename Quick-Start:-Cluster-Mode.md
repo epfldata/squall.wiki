@@ -1,3 +1,5 @@
+recompile from Query Plans
+------
 Installation on the cluster - find a link
 
 ## 5.3 Query Plans and config files: Cluster Mode
