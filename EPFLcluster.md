@@ -1,1 +1,34 @@
-This is EPFLcluster page.
+### How to avoid entering password 88 times each time I run `graspOutput.sh`?
+In order not to enter your password each time you run `graspOutput.sh`, you have to create and use a pair of private/public \verb|ssh| keys. Run all the following sets of commands from *your local machine*. First, we need to backup existing keys:
+
+    cd ~/.ssh
+    mkdir backup
+    cp id_rsa* backup
+
+Now, we generate a new rsa pair, with all the default parameters (if you are asked something, just hit Enter):
+
+    ssh-keygen -t rsa
+
+Now use ssh to create a directory `~/.ssh` as user teamX (instead of 'X', put your team number) on all the icdatasrv[1-4] machines. (The directory may already exist, which is fine). Note that each global zone icdatasrvY shares home directory with all of its local zones icdatasrvY[1-22]. Thus, you have only to share keys with global zones icdatasrv[1-4].
+
+    local@local:~> ssh teamX@icdatasrv1 mkdir -p .ssh
+    teamX@icdatasrv1's password: 
+    local@local:~> ssh teamX@icdatasrv2 mkdir -p .ssh
+    teamX@icdatasrv2's password: 
+    local@local:~> ssh teamX@icdatasrv3 mkdir -p .ssh
+    teamX@icdatasrv3's password: 
+    local@local:~> ssh teamX@icdatasrv4 mkdir -p .ssh
+    teamX@icdatasrv4's password: 
+
+Finally append local's new public key to `teamX@icdatasrv[1-4]:.ssh/authorized_keys` and enter your password one last time per blade:
+
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv1 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv1's password: 
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv2 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv2's password: 
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv3 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv3's password: 
+    local@local:~> cat .ssh/id_rsa.pub | ssh teamX@icdatasrv4 'cat >> .ssh/authorized_keys'
+    teamX@icdatasrv4's password: 
+
+Keep in mind that you still have to add each zone (88 of them) to a set of known hosts, wrt your local machine. However, you have to do this only once.
