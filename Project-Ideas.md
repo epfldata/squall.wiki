@@ -1,1 +1,3 @@
 analytics
+
+Third, for long time nested queries was performed by blocking (no online implementation found in literature) and by using a nested loop join (in batch processing). Here, we show how nested queries can efficiently be supported in online processing by coupling a hash join and by revoking inaccurate results. Still, we manually transform correlated nested queries into flat plans (if possible). 
