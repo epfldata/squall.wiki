@@ -30,7 +30,18 @@ a *topology*. A topology is executed indefinitely, until a user explicitly kills
 
 -------
 
+Storm, by default, writes the final result nowhere, but we override this in
+Squall so that the last component prints the result by default. Where this result
+is stored depends on the Mode you are running Squall in (more details in the
+next section).
 
+----
+{Statically assigning nodes to hashes} 
+-----
+batching
+---DIP_NUM_ACKERS< MAX_SPOUT_PENDING
+---
+{Collocating join and aggregation on a single node} - 
 
 ----------------------------------------------------------------------------
 ## 4.1 Quick Start: Local Mode
