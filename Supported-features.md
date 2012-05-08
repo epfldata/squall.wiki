@@ -11,6 +11,6 @@ Does not work: IN, BETWEEN, LIKE, EXISTS, HAVING (not possible to implement sinc
 
 ### Ongoing work
 * cost-based optimized
-* secondary storage extension
+* secondary storage extension (just checked in, needs to be documented)
 * Theta Join (reference needed)
 * API for reading results
