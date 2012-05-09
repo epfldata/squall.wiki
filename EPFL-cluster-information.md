@@ -2,6 +2,7 @@ Note: This page is of no relevance to people outside EPFL.
 
 ### Basic cluster information
 * 4 blades named icdatasrv[1-4], each consisting of 22 dual-core local zones: 176 workers in total
+* Each node has 2GB of main mamory
 * Storm master, Storm UI and Zookeeper are all running on icdatasrv2
 
 ### Where are databases located on the cluster?
