@@ -1,10 +1,10 @@
 Squall translates SQL queries to query plans. You can also write Squall plans by hand. Squall already contains several manually-specified query plans: TPC-H Q3, Q4, Q5, Q7 and Q8.
 
-_Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries.
-
-## Quick Start: Local Mode
+## Manually specifying query plans: Local Mode
 As usual, testing code in local mode is way better than in a cluster environment. Namely, in local mode all the errors go to the standard output/error, whereas in cluster mode one has to search for errors across
 many nodes. The same holds for presenting the final result.
+
+_Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Local Mode.
 
 We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `queryPlans.HyracksPlan`). We will use `INSTALL_DIR/dip/Squall/confs/0.1G_hyracks_serial`, there you have to change only `DIP_DATA_PATH` such that it is a full path to a 0.1-scaling factor TPC-H database on your local machine. 
 
@@ -121,9 +121,6 @@ Now we discuss parameters inside a config file. Once more, we will use `0.1G_hyr
     DIP_GLOBAL_SPLIT_DELIMITER \|
 
     DIP_KILL_AT_THE_END true
-    #used only in distributed mode
-    DIP_NIMBUS_HOST icdatasrv2
-    DIP_STORM_ZOOKEEPER_SERVERS icdatasrv2
 
 `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode.
 `DIP_QUERY_NAME` must be case-insensitive equal to a query plan from `queryPlans`
@@ -135,25 +132,16 @@ be set only in Cluster Mode. In Local mode, `DIP_NUM_PARALLELISM` refers
 to the number of threads allocated for Squall. As already mentioned, if your
 topology requires more tasks than are available through this parameter, some
 of the tasks will be collocated in a single thread. This setting is quite important, because if too many threads are instantiated, the execution will be very
-slow. `DIP_NUM_ACKERS` represents the number of nodes used for ensuring that
-each tuple is fully propagated. When all the tuples are processed, the final
-result is written to a file. If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. Otherwise, you 
+slow. 
 
-This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
-`DIP_DATA_PATH` points to a location of your database - you have to modify this
-parameter.
+`DIP_NUM_ACKERS` represents the number of nodes used for ensuring that
+each tuple is fully propagated, so the final result and the full execution time can be acquired. A positive value is set, we ack each and every tuple. If you set this parameter to 0, each Spout sends a special message as the last tuple. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_. `DIP_DATA_PATH` points to a location of your database - you have to modify this parameter.
 
 The parallelism of a component is denoted through `COMPONENT_NAME_PAR`.
 Note the convention for naming a JoinComponent, it should have the following
 form: "LEFTPARENT_RIGHTPARENT_PAR". No matter how you increase the parallelism
 for each component, the total number of threads is limited by
-`DIP_NUM_PARALLELISM`. *Note that you cannot run arbitrary large database with
-small component parallelism*. Your component might need to store more data
-than the maximum heap size for Squall/Storm process. This can be manifested by
-encountering errors such as “failing message”. This behavior is not manifested
-with an `OutOfMemoryException`, rather when the used memory is close to this
-amount, the system slows down drastically, and the topology fails some tuples
-due to exceeded timeouts.
+`DIP_NUM_PARALLELISM`. Due to the constrained main memory, *you cannot run arbitrary large database with small component parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
 
 Now we explain the parameters you most likely would not need to change;
 `DIP_EXTENSION` refers to file extension in your database. In our case, the names
@@ -163,57 +151,30 @@ of a tuple in a database file. `DIP_GLOBAL_ADD_DELIMITER` and `DIP_GLOBAL_SPLIT_
 Squall internally for serializing and deserializing tuples between different components. `DIP_KILL_AT_THE_END` assures your topology is killed after the final
 result is written to a file. If you set this to false, your topology will execute
 forever, consuming resources that could be used by other topologies executing
-at the same time. Master nodes for Storm are set via `DIP_NIMBUS_HOST` and
-`DIP_STORM_ZOOKEEPER_SERVERS`. This should not be changed.
+at the same time. 
 
-
-## 4.4 Query Plans and config files: Cluster Mode
+## Manually specifying query plans: Cluster Mode
 Other than for reading logs, you do not need to ssh to any of the cluster ma-
-chines. A prerequisite is that you successfully run Storm in Local mode.
+chines.
 
-The script for running Squall in Cluster Mode is `bin/squallClusterRun.sh`
-(ignore `pluginSQLClusterRun.sh` for now). Config files are in the same format
-as before, yet with possibly different values. As you can see in the config file,
-the default config file is `dip/Squall/confs/1G_hyracks_parallel`.
+_Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Cluster Mode.
 
-Before running Squall in Cluster Mode, you have to do the following:
+We will illustrate the procedure with `INSTALL_DIR/dip/Squall/confs/1G_hyracks_parallel` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
 
-1. Inside your home directory on your local machine, create `.storm` folder (do
-not forget full stop at the beginning). Copy `INSTALL_DIR/auxiliary/storm.yaml`
-to `~/.storm`. `~` refers to your home directory. This file contains Storm
-parameters relevant for Cluster Mode, such as Storm Master node etc.
-You should never change this file.
-
-2. Inside `dip/Squall/confs/1G_hyracks_parallel` you have to set up
-`DIP_TOPOLOGY_NAME_PREFIX` to “teamX”, where x is your team number. If
-you do not set this parameter, multiple groups might try to run topologies
-with the same name at the same time, so Storm will prevent all of them
-from execution, except one.
-
-Then, you can run Squall with the following commands:
+You can run Squall with the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squallClusterRun.sh
+    ./squallClusterRun.sh 1G_hyracks_parallel
 
-You can run Squall in Cluster Mode with some other config files:
+You can run Squall in Cluster Mode with some other config file:
 
     cd $INSTALL_DIR/bin
     ./squallClusterRun.sh $CONFIG_FILE
 
 where `CONFIG_FILE` is a file from `INSTALL_DIR/dip/Squall/confs` which ends
-up with _parallel. Keep in mind that for any config file you are going to use,
-you have to specify `DIP_TOPOLOGY_NAME_PREFIX` properly.
+up with _parallel. You can also write config files from scratch. Keep in mind that for any config file you are going to use, you have to specify `DIP_DATA_PATH` properly.
 
-If you do not want to use scripts, you can, for example, run the following
-commands:
-
-    cd $INSTALL_DIR/bin
-    ../storm-0.7.0/bin/storm jar ../compilation/squall-2.0-standalone.jar main.Main ../dip/Squall/confs/1G_hyracks_parallel
-
-*Please note that the storm command is not meant to be used in Local mode.*
-
-A config file for running Hyracks query plan in Cluster mode
-(`dip/Squall/confs/1G_hyracks_parallel`) is presented here:
+The config file `INSTALL_DIR/dip/Squall/confs/1G_hyracks_parallel`) is presented here:
 
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
@@ -244,27 +205,20 @@ A config file for running Hyracks query plan in Cluster mode
 Now we explain the parameters which differs from their counterparts in Local
 Mode. `DIP_DISTRIBUTED` is set to true. The `DIP_NUM_PARALLELISM` reflects the
 maximum number of physical nodes you want to use. You cannot use more than
-what the cluster offers (176 in our case). As already mentioned, if your topology requires more nodes than are available through this parameter, some of the
-tasks will be collocated in a single node. *Note that you cannot run arbitrary large
-database with small component parallelism.* Your component might need to store
-more data than the maximum heap size for Squall/Storm process, which is currently 1GB. This behavior is not manifested with an `OutOfMemoryException`,
-rather when the used memory is close to this amount, the system slows down
-drastically, and the topology fails some tuples due to exceeded timeouts. What
-is the scalability limit depends not only on database size, but also on query.
-Some queries might have an operator which have to materialize almost the whole
-database. `DIP_NUM_ACKERS` is set to the best value as far as our experiments
-was concerned. If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+what the cluster offers. If your topology requires more nodes than are available through this parameter, some of the tasks will be collocated in a single node. More information about that can be found in [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Assigning Storm components to Nodes_.
 
-When you run Squall in Cluster Mode, it will return as soon as the topology is submitted to the cluster. You can monitor the execution of your topology at <http://icdatasrv2.epfl.ch:8080/>. Here you can find various information such as information about active topologies and the number of tuples sent between Spouts and Bolts. Unfortunately, you can monitor your
-topology only in Cluster Mode. If you are outside EPFL, you have to install
-VPN to access monitoring web page(more information can be found at <http://network.epfl.ch/en/Intranet%20access%20outside%20EPFL/Home/>).
+Due to the constrained main memory, *you cannot run arbitrary large database with small component parallelism.* For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
+
+`DIP_NUM_ACKERS` is set to the best non-zero value as far as our experiments was concerned. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_.
+
+When you run Squall in Cluster Mode, it will return as soon as the topology is submitted to the cluster. You can monitor the execution of your topology at <STORM_UI_SERVER:8080/>. Here you can find various information such as information about active topologies and the number of tuples sent between Spouts and Bolts. Unfortunately, you can monitor your topology only in Cluster Mode. 
+
 Your topology will be killed after the final result is produced. You can also
 kill it explicitly:
 
     storm kill teamX_myTopologyName
 
-Notice that database used is different. Now we are using 1GB database, so
-the correct result is:
+Now we are using 1GB database, so the correct result is:
 
     The result for topology `teamX_1G_hyracks_serial`
     Component COUNTAGG:
@@ -275,12 +229,7 @@ the correct result is:
     HOUSEHOLD = 300147
     AUTOMOBILE = 297453
 
-The final result is written by the nodes which executes the last component in
-the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify
-`MACHINE` parameter inside the file such that it reflects your team number, and
-download all the output files. You can run the script as soon as the status of
-the topology in the web interface is set to “KILLED”. By the way, web interface
-keeps the statistics for killed topology for 150 seconds.
+The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
+download all the output files. You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
 
-Storm has only limited support for presenting errors in a web interface, so
-you might use the same script for reading the logs and finding errors.
+Storm has only limited support for presenting errors in a web interface, so you might use the same script for reading the logs and finding errors.
