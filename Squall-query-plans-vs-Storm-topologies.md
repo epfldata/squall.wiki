@@ -35,8 +35,13 @@ A component might need to store more data than the maximum heap size for Squall/
 Note that scalability does not only depends on database size, but also on the query. Some queries might have an operator which have to materialize almost the whole
 database.
 
-DIP_NUM_ACKERS< MAX_SPOUT_PENDING
-Implementation details: We can play with batches by combining $MAX_SPOUT_PENDING$ and $MESSAGE_TIMEOUT_SECS$ from SystemParameters.java.
+To fix the problem, we might try one or more of the following:
+* increase parallelism of the components
+* increase `DIP_NUM_ACKERS` parameter (available only when Squall run manually specified query plans)
+
+### I got "failing tuple" exception. What to do?
+1. Check the _How to know we run out of memory?_ section.
+2. The parameters `SystemParameters.MAX_SPOUT_PENDING` and `SystemParameters.MESSAGE_TIMEOUT_SECS` refer to the Storm parameters with the same name. In general, decreasing `MAX_SPOUT_PENDING` and increasing `MESSAGE_TIMEOUT_SECS` might prevent "failing tuples" exceptions to occur.
 
 ### Statically assigning nodes to hashes
 The parallelism of AggregationOperator component cannot exceed the number of GroupBy different values. In a query containing aggregation with a small number of different GroupBy values, the level with the aggregation is very sensitive to a skew. For example, if we have 5 different GroupBy values, and 5 nodes on that level, Storm will assign 2 of them to a single node, so that the execution time for that level is twice bigger than necessary and one node is completely idle. Storm cannot do better since it hashes different values to different nodes without the knowledge of full list of different GroupBy values. However, if we know GroupBy values ahead of time, we could statically hash them uniformly over nodes.
