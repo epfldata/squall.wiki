@@ -1,5 +1,4 @@
-Note that a different main class is invoked here than for Squall. Here, the
-config file looks slightly different:
+We will first explain the content of `0.1G_hyracks_serial`:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
@@ -20,18 +19,29 @@ config file looks slightly different:
 
     DIP_ACK_EVERY_TUPLE true
     DIP_KILL_AT_THE_END true
-    #used only in distributed mode
-    DIP_NIMBUS_HOST icdatasrv2
-    DIP_STORM_ZOOKEEPER_SERVERS icdatasrv2
 
-We will explain here only the parameters that have different semantics than
-before. A database path is built by the concatenation of `DIP_DATA_ROOT`,
+`DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to an existing query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/`. In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
+`DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users, thus it can remain empty.
+
+A database path is built by the concatenation of `DIP_DATA_ROOT`,
 `DIP_DB_SIZE` and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for logical components.
 This is why you cannot specify the parallelism via the `COMPONENT_NAME_PAR`
 syntax. The only way you can control parallelism is via `DIP_MAX_SRC_PAR`. For
 small relations (less than 100 tuples) the parallelism is 1, and for all others the
 parallelism is set to `DIP_MAX_SRC_PAR`. The parallelism for Bolts is set automatically, taking into account the position of a component in the query plan,
-such that there is no bottleneck with the minimal number of nodes used. As before, *you cannot run arbitrary large database with small component parallelism*.
+such that there is no bottleneck with the minimal number of nodes used. Due to main memory constraints, *you cannot run arbitrary large database with small component parallelism*. For information how to detect this behaviour, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies).
 The way you control it here is through `MAX_SRC_PAR parameter` - the larger the
 parameter is, bigger database can be processed. `DIP_SQL_ROOT` is the absolute
-path for SQL queries *on your local machine*. `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+path for SQL queries *on your local machine*. `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If the parameter is set to false, each Spout sends a special message as the last tuple. For more information about implications of this parameter, please consult of [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies).
+
+Now we explain the parameters you most likely would not need to change;
+`DIP_EXTENSION` refers to file extension in your database. In our case, the names
+of the database files were `customer.tbl`, `orders.tbl`, etc.
+`DIP_READ_SPLIT_DELIMITER` is a regular expression used for delimiting columns
+of a tuple in a database file. `DIP_GLOBAL_ADD_DELIMITER` and `DIP_GLOBAL_SPLIT_DELIMITER` are used in
+Squall internally for serializing and deserializing tuples between different components. `DIP_KILL_AT_THE_END` assures your topology is killed after the final
+result is written to a file. If you set this to false, your topology will execute
+forever, consuming resources that could be used by other topologies executing
+at the same time.
+
+Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`, but for Local Mode only those ending with `_serial` are applicable.
