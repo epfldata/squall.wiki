@@ -17,7 +17,7 @@ executing concurrently at multiple nodes. Our version of Hash Ripple Join provid
 contrast to its traditional counterpart, our version does not do sampling of the
 input tuples, yet it processes them as they arrive.
 
-Squall is a main-memory system. In a situation when we run out of memory, an OutOfMemory exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. However, we are currently working on a secondary storage implementation.
+Squall is a main-memory system. However, we are currently working on a secondary storage implementation.
 
 ## References
 
