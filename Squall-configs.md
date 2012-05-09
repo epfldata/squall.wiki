@@ -44,7 +44,7 @@ result is written to a file. If you set this to false, your topology will execut
 forever, consuming resources that could be used by other topologies executing
 at the same time.
 
-Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`, but for Local Mode only those ending with `_serial` are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`. To run a config file MY_CONFIG from this directory, you have to run
+Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`, but for Local Mode only those ending with `_serial` are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`. To run a config file MY_CONFIG from this directory, you have to run:
 
     cd $INSTALL_DIR/bin
     ./pluginSQLLocalRun.sh MY_CONFIG
