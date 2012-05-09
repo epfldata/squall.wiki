@@ -7,23 +7,12 @@ reference to the following set of jars (exactly in this order):
 
 2. `INSTALL_DIR/storm-0.7.0/storm-0.7.0.jar`
 
-and run Squall directly from a Java environment.
+3. In addition, you have to specify `main.ParserMain` as the main class, and the only argument is the config file full path.
 
-DDDDIn addition, you have to specify `main.Main` as the main class, and the only argument is the config file full path.
+Then you can run Squall directly from a Java environment.
 
-If you use third-party libraries (as we do in SQLplugin, which we explain
-later), and run your code in Cluster Mode, *you would not be able to run
-Squall directly from your Java environment*. This is due to the fact that your
-Java environment would not create a single jar file with all non-Storm dependencies. In that case, you have to use `squallClusterRun.sh`, which uses `/squall-2.0-standalone.jar`.
-
-
--------
-where CONFIG_FILE is a file from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs`
-which ends up with _serial. If you do not want to use scripts, you can, for
-example, run the following commands:
+### I cannot run scripts. Is there an alternative?
+Yes, there is, you can run the commands from the scripts directly from console:
 
     cd $INSTALL_DIR/bin
     java -cp ../compilation/squall-2.0-standalone.jar:../storm-0.7.0/lib/*:../storm-0.7.0/storm-0.7.0.jar main.ParserMain ../dip/SQLtoQueryPlanPlugin/confs/0.1G_hyracks_serial
-
--------------
-Make sure you downloaded exactly Storm 0.7.0
