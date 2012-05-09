@@ -1,4 +1,3 @@
-
 Note: This page is of no relevance to people outside EPFL.
 
 ### How to avoid entering password 88 times each time I run `graspOutput.sh`?
@@ -35,3 +34,9 @@ Finally append local's new public key to `teamX@icdatasrv[1-4]:.ssh/authorized_k
     teamX@icdatasrv4's password: 
 
 Keep in mind that you still have to add each zone (88 of them) to a set of known hosts, wrt your local machine. However, you have to do this only once.
+
+## Can I download the DBGEN-erated TPC-H database from the cluster?
+Yes, you can. You can scp 0.1-scalling factor database from icdatasrv1 at the following location:
+`/export/home/avitorovic/queries/tpch/0.1G`. Inside
+`/export/home/avitorovic/queries/tpch/` remote directory, you can find
+TPC-H databases of different sizes as well (1G, 2G, 4G, 6G, 8G and 10G).
