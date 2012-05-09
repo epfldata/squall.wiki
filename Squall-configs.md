@@ -44,4 +44,4 @@ result is written to a file. If you set this to false, your topology will execut
 forever, consuming resources that could be used by other topologies executing
 at the same time.
 
-Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`, but for Local Mode only those ending with `_serial` are applicable.
+Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`, but for Local Mode only those ending with `_serial` are applicable. Keep in mind that in each config file you want to use you have to set `DIP_DATA_ROOT` parameter.
