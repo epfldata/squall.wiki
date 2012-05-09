@@ -4,18 +4,14 @@ Squall translates a SQL query into a query plan consisting of a DAG of Relationa
 
 Storm offers us a possibility to specify `parallelism` for each component (on how many physical nodes the same component will execute) and interconnection among them. Our query optimizer automatically assigns parallelism for each component. In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does the same for batch processing.
 
-Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. Selection and Projection work “on-the-fly”, as soon as a
+Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. All the operators works “on-the-fly”, as soon as a
 tuple arrives it is processed. Distinct and Aggregation operators need to store a
 state that is constantly updated. The Join operator supports arbitrary equijoins and it
 works as follows: tuples with the same key have to be processed within a single
-node. Thus, it is guaranteed that the Join operator nodes will not have to communicate in order to produce the result. When a tuple arrives on a node, it is
-appended to the materialization of the corresponding relation and joined with
-the materialization of the opposite relation. For equijoins, it is quite efficient,
+node. Thus, it is guaranteed that the Join operator nodes will not have to communicate in order to produce the result. When a tuple arrives on a node, it is appended to the materialization of the corresponding relation and joined with the materialization of the opposite relation. For equijoins, it is quite efficient,
 since materializations are stored as hash tables containing join condition value
 as the key. This algorithm is essentially a version of Hash Ripple Join [2]
-executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In
-contrast to its traditional counterpart, our version does not do sampling of the
-input tuples, yet it processes them as they arrive.
+executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In contrast to its traditional counterpart, our version does not do sampling of the input tuples, nor it provides error estimates, yet it processes them as they arrive.
 
 Squall is a main-memory system. However, we are currently working on a secondary storage implementation.
 
