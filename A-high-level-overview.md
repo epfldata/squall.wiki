@@ -19,7 +19,7 @@ input tuples, yet it processes them as they arrive.
 
 Squall is a main-memory system. In a situation when we run out of memory, an OutOfMemory exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. However, we are currently working on a secondary storage implementation.
 
-# References
+## References
 
 [1] P. J. Haas and J. M. Hellerstein, “Ripple joins for online aggregation,” in
 Proceedings of the 1999 ACM SIGMOD international conference on Management of data, SIGMOD ’99, (New York, NY, USA), pp. 287–298, ACM, 1999.
