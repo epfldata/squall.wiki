@@ -1,25 +1,10 @@
-recompile from Query Plans
-----
-This section is a tutorial for installing Squall/Storm on your local machine, and
-for invoking it properly on the cluster, where it is already installed.
-
-Squall is a Java program which use Storm’s Java libraries.
-
-The following steps are necessary for both modes:
+This section is a tutorial for installing Squall/Storm on your local machine. Squall is a Java program which use Storm’s Java libraries. The installation consists of the following steps:
 
 1. Put the content of install directory (not the directory itself) somewhere on your local machine. The directory where you put it will be denoted as `INSTALL_DIR`. `INSTALL_DIR` now contains 5 directories inside (`auxiliary`, `bin`, `compilation`, `dip` and `lib`). *Do not change directory structure. Otherwise scripts for installation/running would not work!*
 
 1. Download Storm 0.7.0 from <https://github.com/nathanmarz/storm/downloads>, extract it, and put `storm-0.7.0` directory in `INSTALL_DIR`. Please note that you *have to*  use this version of Storm in order for Squall to run.
 
-
--------------
-
-SQLPlugin is a SQL parser which translates SQL directly to Squall query plans,
-and then executes them. SQLplugin uses a heuristic-based query optimizer,
-which translates SQL into a bushy query plan. After creating a query plan, it as-
-signs a parallelism to each logical component. However, it has only a limited sup-
-port for SQL syntax. We tested it for Hyracks, TPCH3, 5, 7 and 8 and it works.
-You can find the SQL files in the `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries`
+We tested it for Hyracks, TPCH3, 5, 7 and 8 and it works. You can find the SQL files in the `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries`
 directory. The query optimizer does not recognize Oracle SQL syntax (in which
 the TPCH queries are originally written), rather it supports only ANSI SQL
 syntax (take a look at the SQLqueries examples).
@@ -104,3 +89,7 @@ such that there is no bottleneck with the minimal number of nodes used. As befor
 The way you control it here is through `MAX_SRC_PAR parameter` - the larger the
 parameter is, bigger database can be processed. `DIP_SQL_ROOT` is the absolute
 path for SQL queries *on your local machine*. `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+
+----
+recompile from Query Plans
+----
