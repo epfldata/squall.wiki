@@ -1,3 +1,5 @@
+Prerequistic is local mode.
+-----
 This section is a tutorial for installing and running Squall/Storm on the cluster. Squall is a Java program which use Storm’s Java libraries. The installation consists of the following steps (if you successfully run Squall in Local Mode, you can go straight to the step 3):
 
 1. Put the content of install directory (not the directory itself) somewhere on your local machine. The directory where you put it will be denoted as `INSTALL_DIR`. `INSTALL_DIR` now contains 5 directories inside (`auxiliary`, `bin`, `compilation`, `dip` and `lib`). *Do not change directory structure. Otherwise scripts for installation/running would not work!*
