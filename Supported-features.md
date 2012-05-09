@@ -1,23 +1,27 @@
-Possibility outside SQL Standard:
-1) group by not only by column, but also by ValueExpression
-2) Distinct on multiple fields (MySQL supports that as well)
+Squall is mainly concerned with aggregation queries. It supports a subset of SQL, but it also supports some features which are outside SQL Standard:
 
-User functions. We provide some of them, but you have to write more for your SQL queries.
+* Specifying GROUP BY (for example in an aggregation) is possible not only by column, but also as a Projection over a tuple
+* DISTINCT can operate on multiple fields
+
+Regarding UDFs, we have YearFromDate pre-built. For the others, the source code needs to be changed.
 
 # Ongoing work
-* cost-based optimized
-* secondary storage extension (just checked in, needs to be documented)
-* Theta Join (reference needed)
-* API for reading results
+* a cost-based optimized
+* a secondary storage extension
+* joins with complex condition (based on [1])
+* API for exposing the results in an online fashion (currently, the results are written to files periodically)
 
 # Limitations
 
-The query optimizer does not recognize Oracle SQL syntax (in which
-the TPCH queries are originally written), rather it supports only ANSI SQL
-syntax.
+* The query optimizer does not recognize Oracle SQL syntax (in which the TPCH queries are originally written), rather it supports only ANSI SQL syntax.
 
-Does not work: IN, BETWEEN, LIKE, EXISTS, HAVING (not possible to implement since we have to have selection after aggregation, AggIf+ some kind of revoke), CASE, WHEN (TPCH3, TPCH8), CONCAT, MATCHES.
+* Nested queries are currently not supported.
 
-Nested queries.
+* SQL syntax. As we already said, only a subset of SQL syntax is supported
+Does not work: IN, BETWEEN, LIKE, EXISTS, HAVING (not possible to implement since we have to have selection after aggregation, AggIf+ some kind of revoke), CASE, WHEN (TPCH3, TPCH8), CONCAT, MATCHES. Some of these can be rewritten using implemented syntax (BETWEEN)
 
-3) Join condition R.A + S.B =4 it's not supported . it has to be transformed manually.
+* Join condition R.A + S.B =4 it's not supported . it has to be transformed manually.
+
+## References
+
+[1] Alper Okcan and Mirek Riedewald. 2011. Processing theta-joins using MapReduce. In Proceedings of the 2011 international conference on Management of data (SIGMOD '11). ACM, New York, NY, USA, 949-960. 
