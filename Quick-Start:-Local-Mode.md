@@ -13,6 +13,18 @@ Now we will present the steps for running one of the provided queries:
 
 1. Finally, run the following commands:
 
+:
+
+    The result for topology `0.1G_hyracks_serial`
+    Component OPERATOR0:
+    Iteration 150000:
+    FURNITURE = 29074
+    BUILDING = 31264
+    MACHINERY = 30341
+    HOUSEHOLD = 29462
+    AUTOMOBILE = 29859
+
+If
     cd $INSTALL_DIR/bin
     ./pluginSQLLocalRun.sh 0.1G_hyracks_serial
 
