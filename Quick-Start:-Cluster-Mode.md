@@ -106,3 +106,9 @@ the larger the parameter is, bigger database can be processed.
 
 -----
 In a situation when we run out of memory, an OutOfMemoryError exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. 
+
+------
+The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
+download all the output files. You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
+
+Storm has only limited support for presenting errors in a web interface, so you might use the same script for reading the logs and finding errors.
