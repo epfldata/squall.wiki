@@ -11,11 +11,9 @@ Now we will present the steps for running one of the provided queries:
 
 1. Open `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/0.1G_hyracks_serial` config file, and change `DIP_DATA_PATH` such that it points to a directory containing TPC-H databases of different sizes. For this example, you will need to have a TPC-H database with scalling factor 0.1 at `$DIP_DATA_PATH/0.1G` location.
 
-1. Finally, run the 
-following commands:
-
-     cd $INSTALL_DIR/bin
-     ./pluginSQLLocalRun.sh 0.1G_hyracks_serial
+Finally, run the following commands:
+    cd $INSTALL_DIR/bin
+    ./pluginSQLLocalRun.sh 0.1G_hyracks_serial
 
 If everything is set up correctly, you will get something like this:
 
