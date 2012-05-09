@@ -1,4 +1,4 @@
-This section is a tutorial for installing Squall/Storm on your local machine. Squall is a Java program which use Storm’s Java libraries. 
+This section is a tutorial for installing Squall/Storm on your local machine. 
 
 You can find SQL example queries in the `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries`
 directory. There you can find [TPC-H](http://www.tpc.org/tpch/) Q3, Q5, Q7 and Q8, as well as the Hyracks query (a query over TPC-H schema from [1]). If you want to write other queries for the same schema, make sure you consulted [Supported features](https://github.com/epfldata/squall/wiki/Supported-features). You can also write queries over some other schema, which you have to specify in source code in package `schema`.
