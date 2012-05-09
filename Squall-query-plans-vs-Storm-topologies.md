@@ -46,3 +46,13 @@ DIP_NUM_ACKERS< MAX_SPOUT_PENDING
 ----
 acking
 -----
+How running of memory is seen?
+
+*Note that you cannot run arbitrary large database with
+small component parallelism*. Your component might need to store more data
+than the maximum heap size for Squall/Storm process. This can be manifested by
+encountering errors such as “failing message”. This behavior is not manifested
+with an `OutOfMemoryError`, rather when the used memory is close to this
+amount, the system slows down drastically, and the topology fails some tuples
+due to exceeded timeouts.
+----
