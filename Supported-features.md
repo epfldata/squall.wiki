@@ -1,4 +1,6 @@
-Distinguish where and joinCondition without JoinConverter project.
+The query optimizer does not recognize Oracle SQL syntax (in which
+the TPCH queries are originally written), rather it supports only ANSI SQL
+syntax (take a look at the SQLqueries examples).
 
 Possibility outside SQL Standard:
 1) group by not only by column, but also by ValueExpression
