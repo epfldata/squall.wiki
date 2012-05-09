@@ -56,12 +56,8 @@ The corresponding SQL for hyracks query is as follows:
     FROM CUSTOMER join ORDERS on C_CUSTKEY = O_CUSTKEY
     GROUP BY C_MKTSEGMENT
 
-The reason why we call this plan Hyracks is because this is a SQL query
-appearing in the Hyracks paper ([3]). You do not need to read this paper.
-However, Squall requires a query plan at the input, not SQL. For the SQL
-query we showed above, the corresponding query plan is presented below (this
-is actually a part of `INSTALL_DIR/dip/Squall/src/queryPlans/HyracksPlan`
-class):
+For the SQL query we showed above, the corresponding query plan is presented below (this
+is actually a part of `INSTALL_DIR/dip/Squall/src/queryPlans/HyracksPlan` class):
 
     ProjectionOperator projectionCustomer = new ProjectionOperator(new int[]{0, 6});
     ArrayList<Integer> hashCustomer = new ArrayList<Integer>(Arrays.asList(0));
@@ -99,12 +95,7 @@ class):
 
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
 
-Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already
-included (with the same value) from the left parent. A hash from a parent
-relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are
-join keys in the join component. You can find more query plan examples in
-the package `queryPlans`. Their corresponding config files can be found in
-`INSTALL_DIR/dip/Squall/confs`.
+Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `queryPlans`. Their corresponding config files can be found in `INSTALL_DIR/dip/Squall/confs`.
 
 Now we discuss parameters inside a config file. Once more, we will use `0.1G_hyracks_serial` for illustration:
 
@@ -146,9 +137,9 @@ topology requires more tasks than are available through this parameter, some
 of the tasks will be collocated in a single thread. This setting is quite important, because if too many threads are instantiated, the execution will be very
 slow. `DIP_NUM_ACKERS` represents the number of nodes used for ensuring that
 each tuple is fully propagated. When all the tuples are processed, the final
-result is written to a file. Note
-that if any tuple fails, you have to kill the topology, because if will never finish. 
-If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+result is written to a file. If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. Otherwise, you 
+
+This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
 `DIP_DATA_PATH` points to a location of your database - you have to modify this
 parameter.
 
