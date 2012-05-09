@@ -44,7 +44,8 @@ DIP_NUM_ACKERS< MAX_SPOUT_PENDING
 ---
 {Collocating join and aggregation on a single node} - 
 ----
-acking
+### acking
+s
 -----
 How running of memory is seen?
 
