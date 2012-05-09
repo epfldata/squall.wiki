@@ -16,7 +16,6 @@ Now we will present the steps for running one of the provided queries:
     cd $INSTALL_DIR/bin
     ./pluginSQLLocalRun.sh 0.1G_hyracks_serial
 
-
 If everything is set up correctly, you will get something like this:
 
     The result for topology `0.1G_hyracks_serial`
