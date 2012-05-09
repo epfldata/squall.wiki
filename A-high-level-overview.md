@@ -2,7 +2,7 @@ Squall is an online query processing tool built on top of Storm (<https://github
 
 Squall translates a SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), so that the query plan is executed as a Storm topology. Currently, we have implemented a heuristic-based optimizer which generates bushy plans.
 
-Storm offers us a possibility to specify `parallelism` for each component (on how many physical nodes the same component will execute) and interconnection among them. Our query optimizer automatically assigns parallelism for each component. In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT does the same for batch processing. 
+Storm offers us a possibility to specify `parallelism` for each component (on how many physical nodes the same component will execute) and interconnection among them. Our query optimizer automatically assigns parallelism for each component. In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does the same for batch processing.
 
 Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. Selection and Projection work “on-the-fly”, as soon as a
 tuple arrives it is processed. Distinct and Aggregation operators need to store a
@@ -12,7 +12,7 @@ node. Thus, it is guaranteed that the Join operator nodes will not have to commu
 appended to the materialization of the corresponding relation and joined with
 the materialization of the opposite relation. For equijoins, it is quite efficient,
 since materializations are stored as hash tables containing join condition value
-as the key. This algorithm is essentially a version of Hash Ripple Join([1])
+as the key. This algorithm is essentially a version of Hash Ripple Join [2]
 executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In
 contrast to its traditional counterpart, our version does not do sampling of the
 input tuples, yet it processes them as they arrive.
@@ -21,5 +21,7 @@ Squall is a main-memory system. However, we are currently working on a secondary
 
 ## References
 
-[1] P. J. Haas and J. M. Hellerstein, “Ripple joins for online aggregation,” in
+[1] Battré, D., Ewen, S., Hueske, F., Kao, O., Markl, V., and Warneke, D. (2010). Nephele/PACTs: a programming model and execution framework for web-scale analytical processing. Proceedings of the 1st ACM symposium on Cloud computing 3, 119–130.
+
+[2] P. J. Haas and J. M. Hellerstein, “Ripple joins for online aggregation,” in
 Proceedings of the 1999 ACM SIGMOD international conference on Management of data, SIGMOD ’99, (New York, NY, USA), pp. 287–298, ACM, 1999.
