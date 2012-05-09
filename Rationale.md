@@ -1,5 +1,8 @@
 Squall aims to support online analytics expressed in SQL. “Online“ means that the final result is constantly updated as new tuples arrive in the system. At each step, the system represents an eventually correct query result for the tuples seen so far. 
 
+In contrast to batch processing, all the components are active and processing tuples all the time. In
+other words, data is not processed in waves and there is no stage that waits for the completion of its precursor stage.
+
 The Squall engine is meant to support, when ready, three kinds of
 query processing problems:
 
