@@ -4,7 +4,7 @@ Possibility outside SQL Standard:
 
 User functions. We provide some of them, but you have to write more for your SQL queries.
 
-### Ongoing work
+# Ongoing work
 * cost-based optimized
 * secondary storage extension (just checked in, needs to be documented)
 * Theta Join (reference needed)
