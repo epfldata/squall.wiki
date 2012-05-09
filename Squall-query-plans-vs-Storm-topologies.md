@@ -39,8 +39,11 @@ next section).
 {Statically assigning nodes to hashes} 
 -----
 batching
+
+For example, as in Hive optimization i, we can have aggregation on two levels (first level can be collocated with join), and we choose between full execution time and onliness. If we do in batches, we solve the skew problem (but for TPCH queries BalancedStreamGrouping is enough).
 ------
 DIP_NUM_ACKERS< MAX_SPOUT_PENDING
+Implementation details: We can play with batches by combining $MAX_SPOUT_PENDING$ and $MESSAGE_TIMEOUT_SECS$ from SystemParameters.java.
 ---
 {Collocating join and aggregation on a single node} - 
 ----
