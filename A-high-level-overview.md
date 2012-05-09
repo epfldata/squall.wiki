@@ -6,19 +6,20 @@ Storm offers us a possibility to specify `parallelism` for each component (on ho
 
 Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. Selection and Projection work “on-the-fly”, as soon as a
 tuple arrives it is processed. Distinct and Aggregation operators need to store a
-state that is constantly updated. 
-
-
-
- The Join operator supports arbitrary equijoins and it
+state that is constantly updated. The Join operator supports arbitrary equijoins and it
 works as follows: tuples with the same key have to be processed within a single
 node. Thus, it is guaranteed that the Join operator nodes will not have to communicate in order to produce the result. When a tuple arrives on a node, it is
 appended to the materialization of the corresponding relation and joined with
 the materialization of the opposite relation. For equijoins, it is quite efficient,
 since materializations are stored as hash tables containing join condition value
-as the key. This algorithm is essentially a version of Hash Ripple Join([2])
+as the key. This algorithm is essentially a version of Hash Ripple Join([1])
 executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In
 contrast to its traditional counterpart, our version does not do sampling of the
 input tuples, yet it processes them as they arrive.
 
 Squall is a main-memory system. In a situation when we run out of memory, an OutOfMemory exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. However, we are currently working on a secondary storage implementation.
+
+# References
+
+[1] P. J. Haas and J. M. Hellerstein, “Ripple joins for online aggregation,” in
+Proceedings of the 1999 ACM SIGMOD international conference on Management of data, SIGMOD ’99, (New York, NY, USA), pp. 287–298, ACM, 1999.
