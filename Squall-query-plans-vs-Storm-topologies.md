@@ -39,10 +39,6 @@ To fix the problem, we might try one or more of the following:
 * increase parallelism of the components
 * increase `DIP_NUM_ACKERS` parameter (available only when Squall run manually specified query plans)
 
-### I got "failing tuple" exception. What to do?
-1. Check the _How to know we run out of memory?_ section.
-2. The parameters `SystemParameters.MAX_SPOUT_PENDING` and `SystemParameters.MESSAGE_TIMEOUT_SECS` refer to the Storm parameters with the same name. In general, decreasing `MAX_SPOUT_PENDING` and increasing `MESSAGE_TIMEOUT_SECS` might prevent "failing tuples" exceptions to occur.
-
 ### Statically assigning nodes to hashes
 The parallelism of AggregationOperator component cannot exceed the number of GroupBy different values. In a query containing aggregation with a small number of different GroupBy values, the level with the aggregation is very sensitive to a skew. For example, if we have 5 different GroupBy values, and 5 nodes on that level, Storm will assign 2 of them to a single node, so that the execution time for that level is twice bigger than necessary and one node is completely idle. Storm cannot do better since it hashes different values to different nodes without the knowledge of full list of different GroupBy values. However, if we know GroupBy values ahead of time, we could statically hash them uniformly over nodes.
 
@@ -51,12 +47,9 @@ This can be specified by invoking `components.Component.setFullHashList`. In Hyr
 For now, this only works if Squall is run with manually specified query plans.
 
 ### To ack or not to ack?
+Squall can work in two modes - `AckEveryTuple` and `AckAtTheEnd`. For the former, some nodes are dedicated to take care of propagation of a tuple through the topology. If a tuple is fully processed, the Spout `ack()` method is invoked, otherwise the Spout `fail()` method is invoked. For the latter, Squall makes sure that all the tuples are fully processed only at the end, by flushing communication channels. We need to know when the topology processing is done, so that the final result and the full execution time can be acquired.
 
-`DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
-
-This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
-
-If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+The latter approach incurs in average 2 times speedup, because of the significantly reduced network traffic. On the other hand, we loose the information about Storm component latencies, and more importantly, it also might lead to buffer overflow in the underlying communication libraries. However, if the query plan (including parallelism of each component) is properly designed, it will likely execute without running out of memory.
 
 ### Can we write the result in the cluster on a single node?
 If we only set the parallelism of the last component to one, the desired behavior is acquired, but that component becomes a bottleneck and it limits the scalability of the system.
@@ -66,6 +59,10 @@ Alternatively, we can sacrifice a little bit of latency for achieving this. We c
 This can be specified by invoking `components.Component.setBatchOutputMode(long millis)` on the next-to-last level component. It exhibits negligible overheads in terms of full execution time for Hyracks query on 5G database size with parallelism 16 for the component on the next-to-last level. 
 
 For now, this only works if Squall is run with manually specified query plans and if we are in AckAtTheEnd mode.
+
+### I got "failing tuple" exception. What to do?
+1. Check the _How to know we run out of memory?_ section.
+2. Only in AckEveryTuple mode: The parameters `SystemParameters.MAX_SPOUT_PENDING` and `SystemParameters.MESSAGE_TIMEOUT_SECS` refer to the Storm parameters with the same name. In general, decreasing `MAX_SPOUT_PENDING` and increasing `MESSAGE_TIMEOUT_SECS` might prevent "failing tuples" exceptions to occur.
 
 ## References
 
