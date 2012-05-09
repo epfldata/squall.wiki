@@ -43,3 +43,5 @@ The result has to be as follows:
 If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
 
 In order to run Squall with a different query and/or different database size, please consult [Squall Cluster configs](https://github.com/epfldata/squall/wiki/Squall-cluster-configs).
+
+If you are at EPFL, you can find more information about our cluster at [EPFL Cluster Information](https://github.com/epfldata/squall/wiki/EPFL%20cluster%20information).
