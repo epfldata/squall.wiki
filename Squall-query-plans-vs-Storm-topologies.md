@@ -14,12 +14,11 @@ However, each task executes sequentially - that is, `nextTuple` or `execute(Tupl
 are not called, until the processing of the previous tuple is done. You can set
 the parallelism for each component using the config files that we will explain
 later, as well as the total number of workers allocated.
-From the Storm documentation: Topologies execute across one or more
-worker processes. Each worker process is a physical JVM and executes a subset
-of all the tasks for the topology. For example, if the combined parallelism of
+From the Storm documentation: 
+
+> Topologies execute across one or more worker processes. Each worker process is a physical JVM and executes a subset of all the tasks for the topology. For example, if the combined parallelism of
 the topology is 300 and 50 workers are allocated, then each worker will execute
-6 tasks (as threads within the worker). Storm tries to spread the tasks evenly
-across all the workers.
+6 tasks (as threads within the worker). Storm tries to spread the tasks evenly across all the workers.
 
 ------
 Two logical components can be interconnected by an arbitrary function (e.g. by a hash function of some field in a tuple). In Storm terminology, these interconnections
@@ -40,6 +39,7 @@ next section).
 ----
 {Statically assigning nodes to hashes} 
 -----
+### Can we write the result in the cluster on a single node?
 batching
 
 For example, as in Hive optimization i, we can have aggregation on two levels (first level can be collocated with join), and we choose between full execution time and onliness. If we do in batches, we solve the skew problem (but for TPCH queries BalancedStreamGrouping is enough).
