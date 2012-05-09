@@ -1,7 +1,7 @@
 This section is a tutorial for installing Squall/Storm on your local machine. Squall is a Java program which use Storm’s Java libraries. 
 
 You can find SQL example queries in the `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries`
-directory. There you can find [TPC-H](http://www.tpc.org/tpch/) Q3, Q5, Q7 and Q8, as well as the Hyracks query (a query over TPC-H schema from [1]). You can also write queries over some other schema, which you have to specify in source code in package `schema`. If you have not done it yet, please consult [Supported features](https://github.com/epfldata/squall/wiki/Supported-features).
+directory. There you can find [TPC-H](http://www.tpc.org/tpch/) Q3, Q5, Q7 and Q8, as well as the Hyracks query (a query over TPC-H schema from [1]). If you want to write other queries for the same schema, make sure you consulted [Supported features](https://github.com/epfldata/squall/wiki/Supported-features). You can also write queries over some other schema, which you have to specify in source code in package `schema`.
 
 Now we will present the steps for running one of the provided queries:
 
@@ -12,6 +12,7 @@ Now we will present the steps for running one of the provided queries:
 1. Open `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/0.1G_hyracks_serial` config file, and change `DIP_DATA_PATH` such that it points to a directory containing TPC-H databases of different sizes. For this example, you will need to have a TPC-H database with scalling factor 0.1 at `$DIP_DATA_PATH/0.1G` location.
 
 1. Finally, run the following commands:
+
     cd $INSTALL_DIR/bin
     ./pluginSQLLocalRun.sh 0.1G_hyracks_serial
 
