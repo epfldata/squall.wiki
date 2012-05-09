@@ -1,7 +1,4 @@
-Squall aims to support online analytics expressed in SQL. “Online“ means that the final result is constantly updated as new tuples arrive in the system. At each step, the system represents an eventually correct query result for the tuples seen so far. 
-
-In contrast to batch processing, all the components are active and processing tuples all the time. In
-other words, data is not processed in waves and there is no stage that waits for the completion of its precursor stage.
+Squall aims to support online analytics expressed in SQL. “Online“ means that the final result is constantly updated as new tuples arrive in the system. At each step, the system represents an eventually correct query result for the tuples seen so far. In contrast to batch processing, all the components are active and processing tuples all the time. In other words, data is not processed in waves and there is no stage that waits for the completion of its precursor stage.
 
 The Squall engine is meant to support, when ready, three kinds of
 query processing problems:
@@ -17,8 +14,7 @@ want to quickly refresh the materialized view. The challenge here is
 to avoid recomputing the view from scratch every time an update
 arrives.
 
-1.  [Online aggregation](http://en.wikipedia.org/wiki/Online_aggregation): There is a large, conceptually static database
-or data warehouse and we want to evaluate a query on it and see a
+1.  [Online aggregation](http://en.wikipedia.org/wiki/Online_aggregation): There is a large, conceptually static database or data warehouse and we want to evaluate a query on it and see a
 continuously improving approximation of the query result, ideally with
 error bounds, while the computation of the query result is executing.
 Typically, the data would be read out of the database and fed into the
@@ -30,7 +26,8 @@ efficient scan of it at query processing time).
 
 Currently, Squall neither supports query result approximation (specifically it does not provide error bounds as the result is being computed), nor window queries.
 
+Squall is the first system to provide online processing across many nodes. For example, state-of-the-art online aggregation system DBO [1] works only on a single node.
 
-TODO: The following needs a rewrite. Context and references need to be provided. Moreover, there are a few research papers meaning to parallelize online aggregation, but no system is available.
+## References
 
-This is different from Online Aggregation paper. State of the art online aggregation paper DBO does all the processing on a single node. Compared to incremental processing, this can be applied, but we essentially do not have the result for the previous database, and then update it as tuples arrive. We have to build it from the beginning. Compared to Streaming, we need to implemented deletion and expiration of tuples.
+[1] Christopher Jermaine, Subramanian Arumugam, Abhijit Pol, and Alin Dobra. 2007. Scalable approximate query processing with the DBO engine. In Proceedings of the 2007 ACM SIGMOD international conference on Management of data (SIGMOD '07). ACM, New York, NY, USA, 725-736.
