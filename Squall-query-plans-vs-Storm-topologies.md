@@ -1,3 +1,5 @@
+##Assigning Storm components to Nodes
+
 In the Storm terminology, a logical component which generates tuples (or reads
 from a file) and propagates them further down the system, is called Spout, and
 all other components are denoted as Bolts. A Spout contains the `nextTuple`
