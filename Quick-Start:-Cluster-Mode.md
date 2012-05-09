@@ -5,7 +5,21 @@ This section is a tutorial for installing and running Squall/Storm on the cluste
 1. Put the content of install directory (not the directory itself) somewhere on your local machine. The directory where you put it will be denoted as `INSTALL_DIR`. `INSTALL_DIR` now contains 5 directories inside (`auxiliary`, `bin`, `compilation`, `dip` and `lib`). *Do not change directory structure. Otherwise scripts for installation/running would not work!*
 
 1. Download Storm 0.7.0 from <https://github.com/nathanmarz/storm/downloads>, extract it, and put `storm-0.7.0` directory in `INSTALL_DIR`. Please note that you *have to*  use this version of Storm in order for Squall to run.
+---
+Before running Squall in Cluster Mode, you have to do the following:
 
+1. Inside your home directory on your local machine, create `.storm` folder (do
+not forget full stop at the beginning). Copy `INSTALL_DIR/auxiliary/storm.yaml`
+to `~/.storm`. `~` refers to your home directory. This file contains Storm
+parameters relevant for Cluster Mode, such as Storm Master node etc.
+You should never change this file.
+
+2. Inside `dip/Squall/confs/1G_hyracks_parallel` you have to set up
+`DIP_TOPOLOGY_NAME_PREFIX` to “teamX”, where x is your team number. If
+you do not set this parameter, multiple groups might try to run topologies
+with the same name at the same time, so Storm will prevent all of them
+from execution, except one.
+-----
 
 
 
