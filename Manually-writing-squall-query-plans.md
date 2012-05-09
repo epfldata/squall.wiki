@@ -128,7 +128,9 @@ package, without the “Plan” suffix at the end. For example, here we have a q
 named “hyracks” which targets `HyracksPlan` class. Topology name is built by
 concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
 `DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users, but it must
-be set only in Cluster Mode. In Local mode, `DIP_NUM_PARALLELISM` refers
+be set only in Cluster Mode. 
+
+In Local mode, `DIP_NUM_PARALLELISM` refers
 to the number of threads allocated for Squall. As already mentioned, if your
 topology requires more tasks than are available through this parameter, some
 of the tasks will be collocated in a single thread. This setting is quite important, because if too many threads are instantiated, the execution will be very
@@ -230,6 +232,6 @@ Now we are using 1GB database, so the correct result is:
     AUTOMOBILE = 297453
 
 The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
-download all the output files. You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
+download all the output files. You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (currently set to 150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
 
 Storm has only limited support for presenting errors in a web interface, so you might use the same script for reading the logs and finding errors.
