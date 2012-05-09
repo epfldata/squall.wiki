@@ -15,6 +15,8 @@ executing concurrently at multiple nodes. Our version of Hash Ripple Join provid
 
 Squall is a main-memory system. However, we are currently working on a secondary storage implementation.
 
+Last, but not the least, Squall is a Java program which use Storm’s Java libraries.
+
 ## References
 
 [1] Battré, D., Ewen, S., Hueske, F., Kao, O., Markl, V., and Warneke, D. (2010). Nephele/PACTs: a programming model and execution framework for web-scale analytical processing. Proceedings of the 1st ACM symposium on Cloud computing 3, 119–130.
