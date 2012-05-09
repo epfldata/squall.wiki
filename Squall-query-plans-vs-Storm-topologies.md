@@ -1,4 +1,4 @@
-##Assigning Storm components to Nodes
+###Assigning Storm components to Nodes
 
 In the Storm terminology, a logical component which generates tuples (or reads
 from a file) and propagates them further down the system, is called Spout, and
@@ -25,30 +25,6 @@ Two logical components can be interconnected by an arbitrary function (e.g. by a
 contain arbitrary code and can be arbitrarily interconnected. A DAG of these
 logical components submitted to a parallel execution environment is denoted as
 a *topology*. A topology is executed indefinitely, until a user explicitly kills it.
-
-## Statically assigning nodes to hashes
-The parallelism of AggregationOperator component cannot exceed the number of GroupBy different values. In a query containing aggregation with a small number of different GroupBy values, the level with the aggregation is very sensitive to a skew. For example, if we have 5 different GroupBy values, and 5 nodes on that level, Storm will assign 2 of them to a single node, so that the execution time for that level is twice bigger than necessary and one node is completely idle. Storm cannot do better since it hashes different values to different nodes without the knowledge of full list of different GroupBy values. However, if we know GroupBy values ahead of time, we could statically hash them uniformly over nodes.
-
-This can be specified by invoking `components.Component.setFullHashList`. In Hyracks query on 5G TPC-H database, 23% of speedup was obtained.
-
-For now, this only works if Squall is run with manually specified query plans.
-
-### To ack or not to ack?
-
-`DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
-
-This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
-
-If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
-
-### Can we write the result in the cluster on a single node?
-If we only set the parallelism of the last component to one, the desired behavior is acquired, but at the cost of introducing a bottleneck in the system. 
-
-Alternatively, we can sacrifice a little bit of latency for achieving this. We can scatter the final aggregation on two last components. The components from next-to-last level can periodically send aggregated results to the last level component, which has parallelism set to one. 
-
-This can be specified by invoking `components.Component.setBatchOutputMode(long millis)` on the next-to-last level component. It exhibits negligible overheads in terms of full execution time for Hyracks query on 5G database size with parallelism 16 for the component on the next-to-last level. 
-
-For now, this only works if Squall is run with manually specified query plans and if we are in AckAtTheEnd mode.
 
 ### How to know we run out of memory?
 
@@ -78,7 +54,30 @@ database.
 DIP_NUM_ACKERS< MAX_SPOUT_PENDING
 Implementation details: We can play with batches by combining $MAX_SPOUT_PENDING$ and $MESSAGE_TIMEOUT_SECS$ from SystemParameters.java.
 
-----
+### Statically assigning nodes to hashes
+The parallelism of AggregationOperator component cannot exceed the number of GroupBy different values. In a query containing aggregation with a small number of different GroupBy values, the level with the aggregation is very sensitive to a skew. For example, if we have 5 different GroupBy values, and 5 nodes on that level, Storm will assign 2 of them to a single node, so that the execution time for that level is twice bigger than necessary and one node is completely idle. Storm cannot do better since it hashes different values to different nodes without the knowledge of full list of different GroupBy values. However, if we know GroupBy values ahead of time, we could statically hash them uniformly over nodes.
+
+This can be specified by invoking `components.Component.setFullHashList`. In Hyracks query on 5G TPC-H database, 23% of speedup was obtained.
+
+For now, this only works if Squall is run with manually specified query plans.
+
+### To ack or not to ack?
+
+`DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+
+This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+
+If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
+
+### Can we write the result in the cluster on a single node?
+If we only set the parallelism of the last component to one, the desired behavior is acquired, but at the cost of introducing a bottleneck in the system. 
+
+Alternatively, we can sacrifice a little bit of latency for achieving this. We can scatter the final aggregation on two last components. The components from next-to-last level can periodically send aggregated results to the last level component, which has parallelism set to one. 
+
+This can be specified by invoking `components.Component.setBatchOutputMode(long millis)` on the next-to-last level component. It exhibits negligible overheads in terms of full execution time for Hyracks query on 5G database size with parallelism 16 for the component on the next-to-last level. 
+
+For now, this only works if Squall is run with manually specified query plans and if we are in AckAtTheEnd mode.
+
 ## References
 
 [1] T. Condie, N. Conway, P. Alvaro, J. M. Hellerstein, J. Gerth, J. Talbot,
