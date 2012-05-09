@@ -28,27 +28,11 @@ a *topology*. A topology is executed indefinitely, until a user explicitly kills
 
 ### How to know we run out of memory?
 
-*Note that you cannot run arbitrary large database with
-small component parallelism*. Your component might need to store more data
-than the maximum heap size for Squall/Storm process. This can be manifested by
-encountering errors such as “failing message”. This behavior is not manifested
-with an `OutOfMemoryError`, rather when the used memory is close to this
-amount, the system slows down drastically, and the topology fails some tuples
-due to exceeded timeouts.
+A component might need to store more data than the maximum heap size for Squall/Storm process. There are several ways how it can be manifested:
+* `OutOfMemoryError` is thrown
+* the topology executes more than usual, because of restarting a worker. This happens when Garbage Collection process is very inefficient, so that when it is triggered, Storm treats the worker as unavailable. Tuple dropping may occur as well. This can be revealed by inspecting the log for Storm Master for "Reassigning ids[]" messages containing only one task in the brackets.
 
-Your component might need to store more data
-than the maximum heap size for Squall/Storm process. This can be manifested by
-encountering errors such as “failing message”. This behavior is not manifested
-with an `OutOfMemoryException`, rather when the used memory is close to this
-amount, the system slows down drastically, and the topology fails some tuples
-due to exceeded timeouts.
-
-Your component might need to store
-more data than the maximum heap size for Squall/Storm process, which is currently 1GB. This behavior is not manifested with an `OutOfMemoryException`,
-rather when the used memory is close to this amount, the system slows down
-drastically, and the topology fails some tuples due to exceeded timeouts. What
-is the scalability limit depends not only on database size, but also on query.
-Some queries might have an operator which have to materialize almost the whole
+Note that scalability does not only depends on database size, but also on the query. Some queries might have an operator which have to materialize almost the whole
 database.
 
 DIP_NUM_ACKERS< MAX_SPOUT_PENDING
@@ -70,7 +54,7 @@ This incurs in average 2x speedup, but you loose the information about latencies
 If you set this parameter to 0, each DataSourceComponents will send the ack message only at the very end. This incurs in average 2x speedup, but you loose the information about latencies from the UI, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
 
 ### Can we write the result in the cluster on a single node?
-If we only set the parallelism of the last component to one, the desired behavior is acquired, but at the cost of introducing a bottleneck in the system. 
+If we only set the parallelism of the last component to one, the desired behavior is acquired, but that component becomes a bottleneck and it limits the scalability of the system.
 
 Alternatively, we can sacrifice a little bit of latency for achieving this. We can scatter the final aggregation on two last components. The components from next-to-last level can periodically send aggregated results to the last level component, which has parallelism set to one. 
 
