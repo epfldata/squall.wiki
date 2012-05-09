@@ -20,7 +20,7 @@ We will explain the content of a config file on `INSTALL_DIR/dip/SQLtoQueryPlanP
     DIP_ACK_EVERY_TUPLE true
     DIP_KILL_AT_THE_END true
 
-In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to an existing query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/`. In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
+In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/`. In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
 `DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users, thus it can remain empty.
 
 A database path is built by the concatenation of `DIP_DATA_ROOT`, `DIP_DB_SIZE` parameters and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for Storm components.  The only way you can control parallelism is via `DIP_MAX_SRC_PAR`. For
