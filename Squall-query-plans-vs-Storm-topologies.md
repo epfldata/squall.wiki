@@ -55,4 +55,6 @@ encountering errors such as “failing message”. This behavior is not manifest
 with an `OutOfMemoryError`, rather when the used memory is close to this
 amount, the system slows down drastically, and the topology fails some tuples
 due to exceeded timeouts.
+
+`DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
 ----
