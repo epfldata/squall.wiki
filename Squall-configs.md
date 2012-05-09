@@ -1,4 +1,4 @@
-We will first explain the content of `0.1G_hyracks_serial`:
+We will explain the content of a config file on `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/0.1G_hyracks_serial`:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
