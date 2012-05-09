@@ -35,7 +35,7 @@ Finally append local's new public key to `teamX@icdatasrv[1-4]:.ssh/authorized_k
 
 Keep in mind that you still have to add each zone (88 of them) to a set of known hosts, wrt your local machine. However, you have to do this only once.
 
-## Can I download the DBGEN-erated TPC-H database from the cluster?
+### Can I download the DBGEN-erated TPC-H database from the cluster?
 Yes, you can. You can scp 0.1-scalling factor database from icdatasrv1 at the following location:
 `/export/home/avitorovic/queries/tpch/0.1G`. Inside
 `/export/home/avitorovic/queries/tpch/` remote directory, you can find
