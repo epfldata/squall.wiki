@@ -1,22 +1,17 @@
-## Quick Start: Local Mode
-You will run Squall on TPCH database. The paths for TPCH databases
-for Cluster Mode are already set, but in Local Mode you need to set them
-up. Go to `INSTALL_DIR/dip/Squall/confs/0.1G_hyracks_serial` and
-change `DIP_DATA_PATH` such that it is a full path to a 0.1-scaling factor
-TPCH database on your local machine. If on your local machine you neither have DBGen installed, nor TPCH databases for scaling factors 0.1,
-you can scp it from icdatasrv1 at the following location:
-`/export/home/avitorovic/queries/tpch/0.1G`. Inside
-`/export/home/avitorovic/queries/tpch/` remote directory you can find
-TPCH databases of different sizes as well (1G, 2G, 4G, 6G, 8G and 10G).
-For now, you will need only the one with scaling factor 0.1.
+Squall translates SQL queries to query plans. You can also write Squall plans by hand. Squall already contains several manually-specified query plans: TPC-H Q3, Q4, Q5, Q7 and Q8.
 
+_Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries.
+
+## Quick Start: Local Mode
 As usual, testing code in local mode is way better than in a cluster environment. Namely, in local mode all the errors go to the standard output/error, whereas in cluster mode one has to search for errors across
 many nodes. The same holds for presenting the final result.
 
-You can run Squall in Local Mode by:
+We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `queryPlans.HyracksPlan`). We will use `INSTALL_DIR/dip/Squall/confs/0.1G_hyracks_serial`, there you have to change only `DIP_DATA_PATH` such that it is a full path to a 0.1-scaling factor TPC-H database on your local machine. 
+
+You can run Squall in Local Mode:
 
     cd $INSTALL_DIR/bin
-    ./squallLocalRun.sh
+    ./squallLocalRun.sh 0.1G_hyracks_serial
 
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
 the output goes to console. First, Storm produces some output. You can safely
@@ -45,39 +40,17 @@ this case, it is:
     AUTOMOBILE = 29859
 
 Iteration refers to the number of tuples the last component (named COUNTAGG) received.
-Finally, you will encounter the lines containing the Async loop interrupted
-message. You can safely ignore this, these messages appear when tasks are killed.
-At this point, your program is done. Since Storm is designed to execute forever,
-the process will block, so you have to stop it explicitly (for example CTRL+C
-in command line).
 
-## 4.3 Query Plans and config files: Local Mode
-The script for running Squall in Local Mode is `bin/squallLocalRun.sh` (ignore
-`pluginSQLLocalRun.sh` for now). As you can see in `bin/squallLocalRun.sh`,
-there is a parameter specifying a path to config file. Config file describes
-which query plan from a set of predefined ones is going to be used, along
-with some other parameters we explain later in this document. Your config
-file has to be in `INSTALL_DIR/dip/Squall/confs`, and as you can see from
-`bin/squallLocalRun.sh`, `0.1G_hyracks_serial` config file is used by default.
-
-In order to run Squall in Local Mode with some other config file, must set
+In `INSTALL_DIR/dip/Squall/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
 `DIP_DATA_PATH` for that config file such that it points to a database of the
 appropriate size on your machine and then run the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squallLocalRun.sh $CONFIG_FILE
+    ./squallLocalRun.sh $MY_CONFIG
 
-where CONFIG_FILE is a file from `INSTALL_DIR/dip/Squall/confs` which ends
-up with "_serial". If you do not want to use scripts, you can, for example, run
-the following commands:
+where MY_CONFIG is a config file from `INSTALL_DIR/dip/Squall/confs` which ends up with "_serial".
 
-    cd $INSTALL_DIR/bin
-    java -cp ../compilation/squall-2.0-standalone.jar:../storm-0.7.0/lib/*:../storm-0.7.0/storm-0.7.0.jar main.Main ../dip/Squall/confs/0.1G_hyracks_serial
-
-As we already saw, by default, `0.1G_hyracks_serial` config file is used.
-Now, we are going to give more details about what a config file represents.
-The config file refers to `queryPlans.HyracksPlan` from the source code. The
-corresponding SQL query is as follows:
+The corresponding SQL for hyracks query is as follows:
 
     SELECT C_MKTSEGMENT, COUNT(O_ORDERKEY)
     FROM CUSTOMER join ORDERS on C_CUSTKEY = O_CUSTKEY
