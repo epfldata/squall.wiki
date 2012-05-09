@@ -139,7 +139,7 @@ each tuple is fully propagated, so the final result and the full execution time 
 
 The parallelism of a component is denoted through `COMPONENT_NAME_PAR`.
 Note the convention for naming a JoinComponent, it should have the following
-form: "LEFTPARENT_RIGHTPARENT_PAR". No matter how you increase the parallelism
+form: `LEFTPARENT_RIGHTPARENT_PAR`. No matter how you increase the parallelism
 for each component, the total number of threads is limited by
 `DIP_NUM_PARALLELISM`. Due to the constrained main memory, *you cannot run arbitrary large database with small component parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
 
