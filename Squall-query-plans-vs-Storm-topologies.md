@@ -69,6 +69,14 @@ with an `OutOfMemoryException`, rather when the used memory is close to this
 amount, the system slows down drastically, and the topology fails some tuples
 due to exceeded timeouts.
 
+Your component might need to store
+more data than the maximum heap size for Squall/Storm process, which is currently 1GB. This behavior is not manifested with an `OutOfMemoryException`,
+rather when the used memory is close to this amount, the system slows down
+drastically, and the topology fails some tuples due to exceeded timeouts. What
+is the scalability limit depends not only on database size, but also on query.
+Some queries might have an operator which have to materialize almost the whole
+database.
+
 ### To ack or not to ack?
 
 `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If this is set to false, each StormDataSource sends a special message as the last tuple. This message flushes all the previous communication. The latter approach is much more efficient, but the latencies from the UI cannot be obtained, and more importantly, it also might lead to buffer overflow in the underlying communication libraries.
