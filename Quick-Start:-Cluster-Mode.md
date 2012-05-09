@@ -84,3 +84,7 @@ team number.
 As before, *you cannot run arbitrary large database with small component
 parallelism*. The way you control it here is through `MAX_SRC_PAR` parameter -
 the larger the parameter is, bigger database can be processed.
+
+
+-----
+In a situation when we run out of memory, an OutOfMemoryError exception is thrown, or we simply may exceed predefined timeouts for processing tuples due to very high GC cost. 
