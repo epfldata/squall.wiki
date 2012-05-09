@@ -1,7 +1,4 @@
----------------------------------------------------------------------------
-MultiAgg
----------------------------------------------------------------------------
-## 4.1 Quick Start: Local Mode
+## Quick Start: Local Mode
 You will run Squall on TPCH database. The paths for TPCH databases
 for Cluster Mode are already set, but in Local Mode you need to set them
 up. Go to `INSTALL_DIR/dip/Squall/confs/0.1G_hyracks_serial` and
