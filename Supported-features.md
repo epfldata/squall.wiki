@@ -17,10 +17,9 @@ Regarding UDFs, we have YearFromDate pre-built. For the others, the source code 
 
 * Nested queries are currently not supported.
 
-* SQL syntax. As we already said, only a subset of SQL syntax is supported
-Does not work: IN, BETWEEN, LIKE, EXISTS, HAVING (not possible to implement since we have to have selection after aggregation, AggIf+ some kind of revoke), CASE, WHEN (TPCH3, TPCH8), CONCAT, MATCHES. Some of these can be rewritten using implemented syntax (BETWEEN)
+* SQL syntax. Currently, we do not recognize the following clauses: IN, BETWEEN, LIKE, EXISTS, HAVING, CASE, WHEN, CONCAT, MATCHES. Some of these can be rewritten using already implemented clauses. For example, `R.A BETWEEN 10 AND 20` can be transformed to `(R.A >= 10) AND (R.A <=20)`.
 
-* Join condition R.A + S.B =4 it's not supported . it has to be transformed manually.
+* For join conditions, column references has to be on different sides of an equation. For example, the join condition `R.A + S.B = 4` it's not supported. Thus, a user has to rewrite it to `R.A = 4 - S.B` form.
 
 ## References
 
