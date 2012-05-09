@@ -43,3 +43,6 @@ batching
 DIP_NUM_ACKERS< MAX_SPOUT_PENDING
 ---
 {Collocating join and aggregation on a single node} - 
+----
+acking
+-----
