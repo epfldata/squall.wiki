@@ -13,6 +13,7 @@ Now we will present the steps for running one of the provided queries:
 
 1. Finally, run the following commands:
 
+
     The result for topology `0.1G_hyracks_serial`
     Component OPERATOR0:
     Iteration 150000:
