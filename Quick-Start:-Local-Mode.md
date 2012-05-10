@@ -29,7 +29,7 @@ If everything is set up correctly, you will get something like this:
 
 If this does not work for you, please consult [Local Mode Troubleshoot](https://github.com/epfldata/squall/wiki/Local-Mode-Troubleshoot). If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
 
-In order to run Squall with a different query and/or different database size, please consult [Squall Local configs](https://github.com/epfldata/squall/wiki/Squall-local-configs).
+In order to run Squall with a different query and/or different database size, please consult [Squall Local Configs](https://github.com/epfldata/squall/wiki/Squall-local-configs).
 
 ## References
 [1] V. R. Borkar, M. J. Carey, R. Grover, N. Onose, and R. Vernica, “Hyracks: A
