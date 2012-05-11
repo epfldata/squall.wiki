@@ -26,7 +26,7 @@ efficient scan of it at query processing time).
 
 Currently, Squall neither supports query result approximation (specifically it does not provide error bounds as the result is being computed), nor window queries.
 
-To best of our knowledge, Squall is the first system to provide online processing across many nodes. For example, state-of-the-art online aggregation system DBO [1] works only on a single node.
+To best of our knowledge, Squall is the first system to provide online processing across many nodes. For example, the state-of-the-art online aggregation system DBO [1] works only on a single node.
 
 ## References
 
