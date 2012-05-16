@@ -1,0 +1,11 @@
+## Core contributors
+
+* Aleksandar Vitorovic ([@avitorovic](http://github.com/avitorovic))
+* Mohammed El Saidy ([@ElSeidy](http://github.com/ElSeidy))
+* Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
+* Oliver Kennedy
+* Christoph Koch
+
+## Contributors
+
+* Please put your names and github accounts!
