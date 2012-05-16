@@ -16,3 +16,4 @@ This is work in progress, currently it is in pre-beta stage. Squall is being act
 
 ### Contributing to Squall
 * [Project ideas](https://github.com/epfldata/squall/wiki/Project Ideas)
+* [Contributors](https://github.com/epfldata/squall/wiki/Contributors)
