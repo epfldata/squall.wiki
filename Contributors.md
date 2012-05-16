@@ -10,3 +10,4 @@
 
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
 * Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
+* Yannick Tapparel ([@ytappare](https://github.com/ytappare))
