@@ -9,3 +9,4 @@
 ## Contributors
 
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
+* Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
