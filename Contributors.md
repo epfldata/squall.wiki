@@ -8,4 +8,4 @@
 
 ## Contributors
 
-* Please put your names and github accounts!
+* Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
