@@ -14,3 +14,5 @@
 * Michalis Zervos ([@mzervos](https://github.com/mzervos))
 * Matthaios-Alexandros Olma ([@amolma](https://github.com/amolma))
 * Andriani Stylianou ([@antrianis](https://github.com/antrianis))
+* Guillaume Ulrich ([@gulrich](http://github.com/gulrich))
+* Gilles Cressier ([@cressier](http://github.com/cressier))
