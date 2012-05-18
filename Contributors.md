@@ -13,3 +13,4 @@
 * Yannick Tapparel ([@ytappare](https://github.com/ytappare))
 * Michalis Zervos ([@mzervos](https://github.com/mzervos))
 * Matthaios-Alexandros Olma ([@amolma](https://github.com/amolma))
+* Andriani Stylianou ([@antrianis](https://github.com/antrianis))
