@@ -16,3 +16,4 @@
 * Andriani Stylianou ([@antrianis](https://github.com/antrianis))
 * Guillaume Ulrich ([@gulrich](http://github.com/gulrich))
 * Gilles Cressier ([@cressier](http://github.com/cressier))
+* Romain Poiffaut ([@romainpoiffaut](http://github.com/romainpoiffaut))
