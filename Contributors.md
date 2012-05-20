@@ -4,7 +4,7 @@
 * Mohammed El Saidy ([@ElSeidy](http://github.com/ElSeidy))
 * Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
 * Oliver Kennedy
-* Christoph Koch
+* Christoph Koch ([@epfldata](http://github.com/epfldata))
 
 ## Contributors
 
