@@ -7,7 +7,7 @@ reference to the following set of jars (exactly in this order):
 
 2. `INSTALL_DIR/storm-0.7.0/storm-0.7.0.jar`
 
-In addition, you have to specify `main.ParserMain` as the main class, and the only argument is the config file full path. Then, you can run Squall directly from a Java environment.
+You have to produce a single jar file which contains the compiled source code and `INSTALL_DIR/lib/jsqlparser-0.7.0` library. Then, you have to invoke `INSTALL_DIR/bin/pluginSQLLocalRun.sh`. For more information how to do this automatically during compilation/running process, please consult your Java environment documentation.
 
 ### I cannot run scripts. Is there an alternative?
 Yes, there is, you can run the commands from the scripts directly from console:
