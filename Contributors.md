@@ -17,3 +17,4 @@
 * Guillaume Ulrich ([@gulrich](http://github.com/gulrich))
 * Gilles Cressier ([@cressier](http://github.com/cressier))
 * Romain Poiffaut ([@romainpoiffaut](http://github.com/romainpoiffaut))
+* Nithin George ([@kgeorgen](http://github.com/kgeorgen))
