@@ -2,7 +2,7 @@ Squall is an online query processing tool built on top of Storm (<https://github
 
 Squall translates an SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), so that the query plan is executed as a Storm topology. Currently, we have implemented a heuristic-based optimizer which generates bushy plans.
 
-Storm offers us a possibility to specify `parallelism` for each component (on how many physical nodes the same component will execute) and interconnection among them. Our query optimizer automatically assigns parallelism for each component. In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does the same for batch processing.
+Storm offers us a possibility to specify `parallelism` for each component (on how many physical nodes the same component will execute) and interconnection among them. Our query optimizer automatically assigns parallelism for each component. In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does for batch processing.
 
 Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. All the operators works “on-the-fly”, as soon as a
 tuple arrives it is processed. Distinct and Aggregation operators need to store a
