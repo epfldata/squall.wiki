@@ -1,10 +1,10 @@
-_Prerequisite_ : the content of this page is a continuation of [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) and is based on the concepts detailed in it. Theta-Join concepts are presented in the publication from A. Okcan and M. Riedewald [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf) and quickly described in the [overview](https://github.com/epfldata/squall/wiki/A%20high-level%20overview).
+_Prerequisite_ : the content of this page is a continuation of [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1] and is based on the concepts detailed in it. Theta-Join concepts are presented in the publication from A. Okcan and M. Riedewald [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf) [2] and quickly described in the [overview](https://github.com/epfldata/squall/wiki/A%20high-level%20overview).
 
 This section is divided into two parts. The first part describes how query plans using Theta-Join can be written, more specifically how join conditions are specified, as it is the main difference compared to the standard hash-join. The second part provides explanation on how Theta-Join is implemented in Squall.
 
 ##Manually writing Theta-Join query plans
 
-Query plans using Theta-Join are specified in a similar way than the one presented in [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans). There is however a important difference when specifying the join component. A specific Theta-Join component class is available : [code]stormComponents.ThetaJoinComponent.
+Query plans using Theta-Join are specified in a similar way than the one presented in [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : [code]stormComponents.ThetaJoinComponent.
 
 Let's take a example query, based on [TPCH](http://www.tpc.org/tpch/) schemas :
 
@@ -14,6 +14,8 @@ Let's take a example query, based on [TPCH](http://www.tpc.org/tpch/) schemas :
 
 
 The join condition is a conjunction of an equality and a comparison. This is typically a condition that can be handled by Theta-Join efficiently.
+
+//TODO CARD
 
 Here is the corresponding Java query plan using ThetaJoinComponent :
 
@@ -83,17 +85,20 @@ This example introduces the use of classes of packages `expressions` and `predic
 The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
 
 ### Important note
-**In the current version, important assumptions are made on the use of expressions.ColumnReference and the predicates.
-1. At most 2 ColumnReference can be specified in each predicate
-2. ColumnReference must be given to the predicates constructors in the correct order (left table then right table).**
+**The current version presents some limitations : assumptions are made on the use of `expressions.ColumnReference` in combinations with the `predicates`.
+1. At most 2 `ColumnReference` can be specified in each predicate
+2. `ColumnReference` must be given to the predicates constructors in the correct order (left table then right table).**
 
 These limitations will be corrected in future versions.
 
 
 ##Theta-Join implementation
 
-The implementation of Theta-Join is made of two main parts. The first part is the matrix mapping mentioned in the publication [ref]. This mapping is generated at the beginning of the join and describes which tuples are sent to which bolts (at least one). The matrix is split into regions, each of which corresponding to one bolt. Rows correspond to tuples of the first relation and columns to tuples of the second relation. Finding a good mapping is important in terms of performance. It directly influences the resulting level of load balancing of the system as well as the proportion of network and processing power usage.
+The implementation of Theta-Join is made of two main parts. The first part is the matrix mapping explained in the publication priviously mentioned [2]. This mapping is computed at the beginning of the join and determines which tuples are sent to which bolts (at least one). The matrix is split into regions, each of which corresponding to one bolt. Rows correspond to tuples of the first relation and columns to tuples of the second relation. Finding a good mapping is important in terms of performance. It directly influences the resulting level of load balancing of the system as well as the proportion of network and processing power usage.
 
-The second part is the join procedure that is executed at each bolt. It begins with an analysis of the join condition, namely a join predicate, represented by the the class predicates.Predicate. This analysis allows the system to know whether indexes can be created, their types (Hash-Index or B+Tree) and on which columns. These indexes are an important optimization in terms of performance and contributes to the good performance of Squall in the use of inequality join conditions. Once created, the indexes are update every time a new tuple arrives and are used to find tuples that should be joined with this arriving tuple.
+The second part is the join procedure that is executed at each bolt. It begins with an analysis of the join condition, namely a join predicate, represented by an instance of the class `predicates.Predicate`. This analysis allows the system to know whether indexes can be created, their types (Hash-Index or B+Tree) and on which columns. These indexes are an important optimization in terms of performance and contributes to the good performance of Squall in inequality joins. Once created, the indexes are update every time a new tuple arrives and are used to find tuples that should be joined with this arriving tuple. If no join condition was specified in the query plan, a cross-product is applied. The rest of the behavior is the same as the JoinComponent presented in [1].
 
-If no join condition was specified in the query plan, a cross-product is applied.
+## References
+
+1. [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans)
+2. [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)
