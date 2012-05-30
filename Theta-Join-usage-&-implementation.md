@@ -80,11 +80,13 @@ Here is the corresponding Java query plan using ThetaJoinComponent :
 				.setAggregation(sumAgg);
 
 This example introduces the use of classes of packages `expressions` and `predicates`.
-The expressions package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as [code]ValueSpecification that is used to represent a constant.
+The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
 
-Important note : in the current version, important assumptions are made on the use of expressions.ColumnReference and the predicates.
-1) At most 2 ColumnReference can be specified in each predicate
-2) As ColumnReference do not contain source information but only field position, they must be given to the predicates constructors in the correct order (R join S) different from (S join R)
+**### Important note : in the current version, important assumptions are made on the use of expressions.ColumnReference and the predicates.
+1. At most 2 ColumnReference can be specified in each predicate
+2. ColumnReference must be given to the predicates constructors in the correct order (left table then right table).**
+
+These limitations will be corrected in future versions.
 
 
 ##Theta-Join implementation
