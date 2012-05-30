@@ -19,7 +19,7 @@ The configurations described in [1] can be used the same way but need another sm
 
 Cardinality are specified with the following format :
 
-    TABLENAME_CARD _cardinality_
+    TABLENAME_CARD <cardinality>
 
 In our example, we have to specify the estimated cardinality for LINEITEM and ORDERS :
 
