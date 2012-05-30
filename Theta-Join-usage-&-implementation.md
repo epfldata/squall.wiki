@@ -8,12 +8,11 @@ Query plans using Theta-Join are specified in a similar way than the one present
 
 Let's take a example query, based on [TPCH](http://www.tpc.org/tpch/) schemas :
 
-`
-SELECT SUM(LINEITEM.EXTENDEDPRICE)
-FROM LINEITEM, ORDERS
-WHERE 
-LINEITEM.ORDERKEY = ORDERS.ORDERKEY AND 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
-`
+    SELECT SUM(LINEITEM.EXTENDEDPRICE)
+    FROM LINEITEM, ORDERS
+    WHERE 
+    LINEITEM.ORDERKEY = ORDERS.ORDERKEY AND 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
+
 
 The join condition is a conjunction of an equality and a comparison. This is typically a condition that can be handled by Theta-Join efficiently.
 
