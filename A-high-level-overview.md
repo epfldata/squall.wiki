@@ -13,6 +13,9 @@ since materializations are stored as hash tables containing join condition value
 as the key. This algorithm is essentially a version of Hash Ripple Join [2]
 executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In contrast to its traditional counterpart, our version does not do sampling of the input tuples, nor it provides error estimates, yet it processes them as they arrive.
 
+In addition to the Hash Ripple Join, the latest version of Squall includes an implementation of the Theta-Join algorithm presented in the paper "Processing Theta-Join using MapReduce" [3]. The main advantage of Theta-Join is that by design, it allows any kind of join, not only equijoins. The tuples are indeed distributed among the nodes in a random way, while respecting a certain mapping that ensures that two joining tuples are sent to the same nodes. The Theta-Join implementation is also more performant when source data are skewed. To reduce its lookup time, Squall's implementation of ThetaJoin uses indexes that are built on the fly, based on the join condition. For example: take two relations R(A,B,C) and S(C,D,E) and the following join condition : R.C = S.C AND 3*R.A < S.D
+In such case, a hash-indexes are created on R.C and S.C and B+Tree indexes are created on R.A and S.D. Each new arriving tuple is stored in the corresponding index for future lookup. 
+
 Squall is a main-memory system. However, we are currently working on a secondary storage implementation.
 
 Last, but not the least, Squall is a Java program which use Storm’s Java libraries.
@@ -23,3 +26,5 @@ Last, but not the least, Squall is a Java program which use Storm’s Java libra
 
 [2] P. J. Haas and J. M. Hellerstein, “Ripple joins for online aggregation,” in
 Proceedings of the 1999 ACM SIGMOD international conference on Management of data, SIGMOD ’99, (New York, NY, USA), pp. 287–298, ACM, 1999.
+
+[3] A. Okcan and M. Riedewald, "[Processing Theta-Joins using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)"
