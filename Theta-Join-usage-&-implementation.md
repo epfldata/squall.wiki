@@ -4,7 +4,7 @@ This section is divided into two parts. The first part describes how query plans
 
 ##Manually writing Theta-Join query plans
 
-Query plans using Theta-Join are specified in a similar way than the one presented in[Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans). There is however a important difference when specifying the join component. A specific Theta-Join component class is available : [code]stormComponents.ThetaJoinComponent.
+Query plans using Theta-Join are specified in a similar way than the one presented in [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans). There is however a important difference when specifying the join component. A specific Theta-Join component class is available : [code]stormComponents.ThetaJoinComponent.
 
 Let's take a example query, based on [TPCH](http://www.tpc.org/tpch/) schemas :
 
@@ -17,21 +17,21 @@ The join condition is a conjunction of an equality and a comparison. This is typ
 
 Here is the corresponding Java query plan using ThetaJoinComponent :
 
-    ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
+ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
 	
 	DataSourceComponent relationLineitem = new DataSourceComponent(
-			"LINEITEM", dataPath + "lineitem" + extension,
-			TPCH_Schema.lineitem, _queryPlan)
-			.setProjection(projectionLineitem);
+																												"LINEITEM", dataPath + "lineitem" + extension,
+																												TPCH_Schema.lineitem, _queryPlan)
+																												.setProjection(projectionLineitem);
 	
 	// -------------------------------------------------------------------------------------
 	
 	ProjectionOperator projectionOrders = new ProjectionOperator(new int[] { 0, 3 });
 	
 	DataSourceComponent relationOrders = new DataSourceComponent(
-			"ORDERS", dataPath + "orders" + extension,
-			TPCH_Schema.orders, _queryPlan)
-			.setProjection(projectionOrders);
+																												"ORDERS", dataPath + "orders" + extension,
+																												TPCH_Schema.orders, _queryPlan)
+																												.setProjection(projectionOrders);
 	
 	
 	
@@ -40,8 +40,9 @@ Here is the corresponding Java query plan using ThetaJoinComponent :
 	
 	ColumnReference colLineitemEquality = new ColumnReference(_doubleConv, 0);
 	ColumnReference colOrdersEquality = new ColumnReference(_doubleConv, 0);
+	
 	ComparisonPredicate equalityPredicate = new ComparisonPredicate(
-			ComparisonPredicate.EQUAL_OP, colLineitemEquality, colOrdersEquality);
+																												ComparisonPredicate.EQUAL_OP, colLineitemEquality, colOrdersEquality);
 	
 	
 	// 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
@@ -71,12 +72,12 @@ Here is the corresponding Java query plan using ThetaJoinComponent :
 	//-------------------------------------------------------------------------------------
 	
 	ThetaJoinComponent LINEITEMS_ORDERSjoin = new ThetaJoinComponent(
-			relationLineitem,
-			relationOrders,
-			_queryPlan)
-			.setJoinPredicate(overallJoinPredicate)
-			.setProjection(new ProjectionOperator(new int[]{1}))
-			.setAggregation(sumAgg);
+																												relationLineitem,
+																												relationOrders,
+																												_queryPlan)
+																												.setJoinPredicate(overallJoinPredicate)
+																												.setProjection(new ProjectionOperator(new int[]{1}))
+																												.setAggregation(sumAgg);
 
 This example introduces the use of classes of packages `expressions` and `predicates`.
 The expressions package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as [code]ValueSpecification that is used to represent a constant.
