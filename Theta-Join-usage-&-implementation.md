@@ -17,21 +17,21 @@ The join condition is a conjunction of an equality and a comparison. This is typ
 
 Here is the corresponding Java query plan using ThetaJoinComponent :
 
-ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
+	ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
 	
 	DataSourceComponent relationLineitem = new DataSourceComponent(
-																												"LINEITEM", dataPath + "lineitem" + extension,
-																												TPCH_Schema.lineitem, _queryPlan)
-																												.setProjection(projectionLineitem);
+				"LINEITEM", dataPath + "lineitem" + extension,
+				TPCH_Schema.lineitem, _queryPlan)
+				.setProjection(projectionLineitem);
 	
 	// -------------------------------------------------------------------------------------
 	
 	ProjectionOperator projectionOrders = new ProjectionOperator(new int[] { 0, 3 });
 	
 	DataSourceComponent relationOrders = new DataSourceComponent(
-																												"ORDERS", dataPath + "orders" + extension,
-																												TPCH_Schema.orders, _queryPlan)
-																												.setProjection(projectionOrders);
+				"ORDERS", dataPath + "orders" + extension,
+				TPCH_Schema.orders, _queryPlan)
+				.setProjection(projectionOrders);
 	
 	
 	
@@ -42,7 +42,7 @@ ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 
 	ColumnReference colOrdersEquality = new ColumnReference(_doubleConv, 0);
 	
 	ComparisonPredicate equalityPredicate = new ComparisonPredicate(
-																												ComparisonPredicate.EQUAL_OP, colLineitemEquality, colOrdersEquality);
+				ComparisonPredicate.EQUAL_OP, colLineitemEquality, colOrdersEquality);
 	
 	
 	// 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
@@ -72,12 +72,12 @@ ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 
 	//-------------------------------------------------------------------------------------
 	
 	ThetaJoinComponent LINEITEMS_ORDERSjoin = new ThetaJoinComponent(
-																												relationLineitem,
-																												relationOrders,
-																												_queryPlan)
-																												.setJoinPredicate(overallJoinPredicate)
-																												.setProjection(new ProjectionOperator(new int[]{1}))
-																												.setAggregation(sumAgg);
+				relationLineitem,
+				relationOrders,
+				_queryPlan)
+				.setJoinPredicate(overallJoinPredicate)
+				.setProjection(new ProjectionOperator(new int[]{1}))
+				.setAggregation(sumAgg);
 
 This example introduces the use of classes of packages `expressions` and `predicates`.
 The expressions package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as [code]ValueSpecification that is used to represent a constant.
