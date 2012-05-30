@@ -85,10 +85,9 @@ This example introduces the use of classes of packages `expressions` and `predic
 The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
 
 ### Important note
-**The current version presents some limitations : assumptions are made on the use of `expressions.ColumnReference` in combinations with the `predicates`.
-1. At most 2 `ColumnReference` can be specified in each predicate
-2. `ColumnReference` must be given to the predicates constructors in the correct order (left table then right table).**
-
+**The current version presents some limitations : assumptions are made on the use of `expressions.ColumnReference` in combinations with the `predicates`.**
+**1. At most 2 `ColumnReference` can be specified in each predicate**
+**2. `ColumnReference` must be given to the predicates constructors in the correct order (left table then right table).**
 These limitations will be corrected in future versions.
 
 
