@@ -28,7 +28,7 @@ In our example, we have to specify the estimated cardinality for LINEITEM and OR
 
 _If we wanted to use the result of this join in a second Theta-Join, we would specify the cardinality the following way :_
 
-    _LINEITEM_ORDERS_CARD 100_
+    LINEITEM_ORDERS_CARD 100
 
 
 We know present the corresponding Java query plan using ThetaJoinComponent :
