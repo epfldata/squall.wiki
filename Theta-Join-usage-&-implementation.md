@@ -31,7 +31,8 @@ _If we wanted to use the result of this join in a second Theta-Join, we would sp
     LINEITEM_ORDERS_CARD 100
 
 
-We know present the corresponding Java query plan using ThetaJoinComponent :
+
+We now present the corresponding Java query plan using ThetaJoinComponent :
 
 	ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
 	
