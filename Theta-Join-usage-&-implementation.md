@@ -100,5 +100,5 @@ The second part is the join procedure that is executed at each bolt. It begins w
 
 ## References
 
-1. [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans)
-2. [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)
+[1] [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans)
+[2] [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)
