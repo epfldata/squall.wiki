@@ -15,7 +15,7 @@ Let's take a example query, based on [TPCH](http://www.tpc.org/tpch/) schemas :
 
 The join condition is a conjunction of an equality and a comparison. This is typically a condition that can be handled by Theta-Join efficiently.
 
-The configurations described in [1] can be used the same way but need another small addition. An estimated cardinality must be specified for _each table_ that is joined using Theta-Join in the query plan. If the query plan contains Theta-Join from previously Theta-Joined tables, their estimated cardinality must also be specified. This cardinality is used to generate the mapping described in [2] (details in the next section) and achieve a good load balancing. Nevertheless, wrong values do not have significant impact on performances. If no estimates are available, it is better to underestimate the cardinality of the relations.
+The configurations described in [1] can be used the same way but need another small addition. An estimated cardinality must be specified for _each table_ that is joined using Theta-Join in the query plan. If the query plan contains Theta-Join from previously Theta-Joined tables, their estimated cardinality must also be specified. This cardinality is used to generate the mapping described in [2] and achieve a good load balancing (details provided in next section). Nevertheless, wrong values do not have significant impact on performances. If no estimates are available, it is better to underestimate the cardinality of the relations.
 
 Cardinality are specified with the following format :
 
