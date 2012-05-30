@@ -12,6 +12,7 @@ This is work in progress, currently it is in development stage. Squall is being 
 ### Documentation for developers
 * [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall query plans vs Storm topologies)
 * [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually writing Squall query plans)
+* [Theta-Join usage & implementation](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation)
 * [EPFL cluster information](https://github.com/epfldata/squall/wiki/EPFL cluster information)
 
 ### Contributing to Squall
