@@ -15,9 +15,23 @@ Let's take a example query, based on [TPCH](http://www.tpc.org/tpch/) schemas :
 
 The join condition is a conjunction of an equality and a comparison. This is typically a condition that can be handled by Theta-Join efficiently.
 
-The configurations described in [1] can be used the same way but need another small addition. An estimated cardinality must be specified for each table that is joined using Theta-Join in the query plan. This estimated cardinality will be used to generate the mapping described in [2] and achieve a load balancing. Nevertheless, wrong values do not have significant impact on performances. If no estimates are available, it is better to underestimate the cardinality of the relation. 
+The configurations described in [1] can be used the same way but need another small addition. An estimated cardinality must be specified for _each table_ that is joined using Theta-Join in the query plan. If the query plan contains Theta-Join from previously Theta-Joined tables, their estimated cardinality must also be specified. This cardinality is used to generate the mapping described in [2] (details in the next section) and achieve a good load balancing. Nevertheless, wrong values do not have significant impact on performances. If no estimates are available, it is better to underestimate the cardinality of the relations.
 
-Here is the corresponding Java query plan using ThetaJoinComponent :
+Cardinality are specified with the following format :
+
+    TABLENAME_CARD _cardinality_
+
+In our example, we have to specify the estimated cardinality for LINEITEM and ORDERS :
+
+    ORDERS_CARD 10000
+    LINEITEM_CARD 10000
+
+_If we wanted to use the result of this join in a second Theta-Join, we would specify the cardinality the following way :_
+
+    _LINEITEM_ORDERS_CARD 100_
+
+
+We know present the corresponding Java query plan using ThetaJoinComponent :
 
 	ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
 	
