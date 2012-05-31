@@ -1,4 +1,4 @@
-_Prerequisite_ : the content of this page is a continuation of [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1] and is based on the concepts detailed in it. Theta-Join concepts are presented in the publication from A. Okcan and M. Riedewald [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf) [2] and quickly described in our [Squall overview](https://github.com/epfldata/squall/wiki/A%20high-level%20overview).
+_Prerequisite_ : the content of this page is a continuation of [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) and is based on the concepts detailed in it. Theta-Join concepts are presented in the publication from A. Okcan and M. Riedewald [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf) [1] and quickly described in our [Squall overview](https://github.com/epfldata/squall/wiki/A%20high-level%20overview).
 
 This section is divided into two parts. The first part describes how query plans using Theta-Join can be written, more specifically how join conditions are specified, as it is the main difference compared to the standard hash-join. The second part provides explanation on how Theta-Join is implemented in Squall.
 
@@ -118,6 +118,4 @@ The second part is the join procedure that is executed at each bolt. It begins w
 
 ## References
 
-[1] [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans)
-
-[2] [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)
+[1] [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)
