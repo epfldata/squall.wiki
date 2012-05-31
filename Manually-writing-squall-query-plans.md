@@ -95,6 +95,8 @@ is actually a part of `INSTALL_DIR/dip/Squall/src/queryPlans/HyracksPlan` class)
 
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
 
+You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
+
 Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `queryPlans`. Their corresponding config files can be found in `INSTALL_DIR/dip/Squall/confs`.
 
 Now we discuss parameters inside a config file. Once more, we will use `0.1G_hyracks_serial` for illustration:
