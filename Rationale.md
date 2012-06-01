@@ -19,7 +19,7 @@ continuously improving approximation of the query result, ideally with
 error bounds, while the computation of the query result is executing.
 Typically, the data would be read out of the database and fed into the
 Storm topology in random order to allow us to compute error bounds
-using statistical machinery (conceptually by sampling, but for for
+using statistical machinery (conceptually by sampling, but for
 performance reasons, in practice starting from a database whose
 entries have been randomly reshuffled offline to allow for an
 efficient scan of it at query processing time). 
