@@ -98,16 +98,6 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 This example introduces the use of classes of packages `expressions` and `predicates`.
 The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
 
-### Important note
-***
-**The current version presents some limitations : assumptions are made on the use of `expressions.ColumnReference` in combinations with the `predicates`.**
-
-  1. **At most two `ColumnReference` can be specified in each predicate.**
-  2. **`ColumnReference` must be given to the predicates constructors in the correct order (left table then right table).**
-
-These limitations will be corrected in future versions.
-
-
 ##Theta-Join implementation
 
 The implementation of Theta-Join is made of two main parts. The first part is the matrix mapping explained in the publication previously mentioned [2]. This mapping is computed at the beginning of the join and determines which tuples are sent to which bolts (at least one). The mapping, represented as a matrix, is split into regions, each of which corresponding to one bolt. Rows correspond to tuples of the first relation and columns to tuples of the second relation. Finding a good mapping is important in terms of performance. It directly influences the resulting level of load balancing of the system as well as the proportion of network and processing power usage. 
