@@ -25,9 +25,9 @@ This includes implementing two join strategies:
 Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
 ### Combine batch and online processing
-* Batch processing might require less space/number of nodes used.
-* Batch processing might save some network traffic, especially for nested queries, or due to pre-aggregations.
+* Batch tuple processing/sending saves network traffic
+* Amenable for nested queries
+* Combined with preaggregation, it reduces the size of data structures, and possibly total number of nodes in a topology
 
 ### Broad ideas
-* Optimize for different HW.
-* Support analytics operators outside SQL, i.e. for data mining.
+* Support analytics operators outside SQL, i.e. for data mining or machine learning.
