@@ -17,7 +17,7 @@ Data arrives in streaming fashion; the state of the system is part of the recent
 
 ### Different Join Strategies
 This includes implementing two join strategies: 
-* **A broadcast join.** If we have join between two relations, out of which one is very small, it might be better if we broadcast the smaller relation across all the nodes performing the join. For a small period of time while the smaller relation is broadcasted we will produce no result tuples, but afterwards we will not be constrained by the number of different join keys in the smaller relation. In addition we can uniformly partition load from the bigger relation to a set of nodes performing join, regardless of the join keys. Relevant papers: Early hash join: a configurable algorithm for the efficient and early production of join results, R. Lawrence, VLDB 05.
+* **A broadcast join.** If we have join between two relations, out of which one is very small, it might be better if we broadcast the smaller relation across all the nodes performing the join. For a small period of time while the smaller relation is broadcasted we will produce no result tuples, but afterwards we will not be constrained by the number of different join keys in the smaller relation. In addition we can uniformly partition load from the bigger relation to a set of nodes performing join, regardless of the join keys. Can be combined with preaggregation for additional time/space benefits. Relevant papers: Early hash join: a configurable algorithm for the efficient and early production of join results, R. Lawrence, VLDB 05.
 * **Merge join.** If tuples arrive in the sorted order from both relations we will join, we can perform merge-join in online fashion. For example, this is satisfied for LINEITEM and ORDERS relations from TPC-H. When you join all the tuples with some key `x`, you can safely delete all the tuples from the both relations with the key less than `x`. Thus, merge join requires much less space than a hash-based join. However, we have to be careful when parallelizing the operator over multiple nodes, such that the tuples with the same join key still goes to the same node.
 * **Star joins.** We can implement a multi-way star join within a single component!
 
@@ -25,9 +25,9 @@ This includes implementing two join strategies:
 Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
 ### Combine batch and online processing
-* Batch tuple processing/sending saves network traffic
-* Amenable for nested queries
-* Combined with preaggregation, it reduces the size of data structures, and possibly total number of nodes in a topology
+* Batch tuple processing/sending saves network traffic.
+* Amenable for nested queries.
+* Combined with preaggregation, it reduces the size of data structures, and possibly total number of nodes in a topology.
 
 ### Broad ideas
 * Support analytics operators outside SQL, i.e. for data mining or machine learning.
