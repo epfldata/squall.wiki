@@ -18,7 +18,7 @@ In such case, hash-indexes are created on R.C and S.C and B+Tree indexes are cre
 
 Squall is a main-memory system. However, we are currently working on a secondary storage implementation.
 
-Last, but not the least, Squall is a Java program which use Storm’s Java libraries.
+Last, but not the least, Squall is a Java program which uses Storm’s Java libraries.
 
 ## References
 
