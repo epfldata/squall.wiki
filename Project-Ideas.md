@@ -1,3 +1,5 @@
+For EPFL students: Some of these ideas are also available as master projects.
+
 ### Nested queries
 
 It is very hard to support nested queries in online context efficiently without approximation techniques. Assume we have a query
