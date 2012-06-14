@@ -8,7 +8,6 @@ Regarding UDFs, we have YearFromDate pre-built. For the others, the source code 
 # Ongoing work
 * a cost-based optimized
 * a secondary storage extension
-* joins with complex condition (based on [1])
 * API for exposing the results in an online fashion (currently, the results are written to files periodically)
 
 # Limitations
