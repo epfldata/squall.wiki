@@ -8,7 +8,7 @@ Regarding UDFs, we have YearFromDate pre-built. For the others, the source code 
 # Ongoing work
 * a cost-based optimizer
 * a secondary storage extension
-* API for exposing the results in an online fashion (currently, the results are written to files periodically)
+* API for exposing the results in an online fashion (currently, the results are updated as a tuple arrives, but only the final result is written to a file)
 
 # Limitations
 
