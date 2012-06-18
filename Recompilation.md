@@ -53,4 +53,4 @@ have to be changed to:
         [storm "0.7.0"]
                       ])
 
-4. After these changes, Storm has to be restarted on the cluster.
+After these changes, Storm has to be restarted on the cluster.
