@@ -34,14 +34,10 @@ The jar file submitted to a cluster (`squall-2.0-standalone.jar`) should be as s
 
 3. Lines from project.clj:
 
-    :dependencies [
+      :dependencies [
         [jsqlparser "0.7.0"]
         [trove "3.0.2"]
                   ]
-    
-    :dev-dependencies [
-         [storm "0.7.0"]
-                      ])
 
 have to be changed to:
 
