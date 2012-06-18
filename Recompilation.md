@@ -27,20 +27,27 @@ safely comment out the following lines from recompile.sh:
 ## Advanced optimization for Cluster Mode: reduce .jar file sent across the cluster
 
 The jar file submitted to a cluster (`squall-2.0-standalone.jar`) should be as small as possible, because it's going to be sent not only from a local node a Storm nimbus (master node), but also from the Storm nimbus to all the cluster nodes. We will save space by bundling only necessary source code to `squall-2.0-standalone.jar`, and placing all the necessary libraries on the cluster. The following steps has to be taken:
-1) `INSTALL_DIR/contrib/trove-3.0.2.jar` has to be copied to all the cluster nodes in `STORM_INSTALL_DIR/storm-0.7.0/lib`.
-2) `INSTALL_DIR/contrib/jsql-0.7.0.jar` has to be copied on *local machine* at `INSTALL_DIR/storm-0.7.0/lib`.
-3) Lines from project.clj:
+
+1. `INSTALL_DIR/contrib/trove-3.0.2.jar` has to be copied to all the cluster nodes in `STORM_INSTALL_DIR/storm-0.7.0/lib`.
+
+2. `INSTALL_DIR/contrib/jsql-0.7.0.jar` has to be copied on *local machine* at `INSTALL_DIR/storm-0.7.0/lib`.
+
+3. Lines from project.clj:
+
     :dependencies [
-		     [jsqlparser "0.7.0"]
-		     [trove "3.0.2"]
-                    ]
+        [jsqlparser "0.7.0"]
+        [trove "3.0.2"]
+                  ]
     :dev-dependencies [
-		     [storm "0.7.0"]
-                    ])
-has to be changed to 
+         [storm "0.7.0"]
+                      ])
+
+has to be changed to:
+
     :dev-dependencies [
-                     [jsqlparser "0.7.0"]
-		     [trove "3.0.2"]
-		     [storm "0.7.0"]
-                    ])
+        [jsqlparser "0.7.0"]
+        [trove "3.0.2"]
+        [storm "0.7.0"]
+                      ])
+
 4) After these changes, Storm has to be restarted on the cluster.
