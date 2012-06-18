@@ -32,12 +32,18 @@ The jar file submitted to a cluster (`squall-2.0-standalone.jar`) should be as s
 
 2. `INSTALL_DIR/contrib/jsql-0.7.0.jar` has to be copied on *local machine* at `INSTALL_DIR/storm-0.7.0/lib`.
 
-3. Lines from project.clj:
+3. A change in project.clj.
+
+Lines from project.clj:
 
       :dependencies [
         [jsqlparser "0.7.0"]
         [trove "3.0.2"]
                   ]
+    
+    :dev-dependencies [
+         [storm "0.7.0"]
+                      ])
 
 have to be changed to:
 
