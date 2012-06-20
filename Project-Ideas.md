@@ -23,6 +23,13 @@ This includes implementing two join strategies:
 * **Merge join.** If tuples arrive in the sorted order from both relations we will join, we can perform merge-join in online fashion. For example, this is satisfied for LINEITEM and ORDERS relations from TPC-H. When you join all the tuples with some key `x`, you can safely delete all the tuples from the both relations with the key less than `x`. Thus, merge join requires much less space than a hash-based join. However, we have to be careful when parallelizing the operator over multiple nodes, such that the tuples with the same join key still goes to the same node.
 * **Star joins.** We can implement a multi-way star join within a single component!
 
+### Sharing computation on nodes
+We don't need to assign a new node for different processing over the same tuple set. For example, we might have the a query addressing a single relation multiple times (by using aliases). We can use a single node to perform processing necessary for all the relation addressing. This can be implemented by attaching multiple independent operator chains on a single component. A self-join is an interesting use-case.
+
+Sharing is possible on any component, not only on data sources. The system could support executing multiple queries at the same time by sharing as many as possible components.  
+
+Relevant papers: ``QPipe: A simultaneously pipelined relational query engine``, ``SharedDB: Killing One Thousand Queries With One Stone'', VLDB 2012, ``Performance Prediction for Concurrent Database Workloads'', SIGMOD 2011.
+
 ### Failure-resistance
 Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
