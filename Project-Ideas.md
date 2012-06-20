@@ -28,7 +28,7 @@ We don't need to assign a new node for different processing over the same tuple 
 
 Sharing is possible on any component, not only on data sources. The system could support executing multiple queries at the same time by sharing as many as possible components.  
 
-Relevant papers: ``QPipe: A simultaneously pipelined relational query engine``, ``SharedDB: Killing One Thousand Queries With One Stone'', VLDB 2012, ``Performance Prediction for Concurrent Database Workloads'', SIGMOD 2011.
+Relevant papers: QPipe: A simultaneously pipelined relational query engine, SharedDB: Killing One Thousand Queries With One Stone, Performance Prediction for Concurrent Database Workloads.
 
 ### Failure-resistance
 Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
