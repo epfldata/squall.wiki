@@ -24,7 +24,7 @@ safely comment out the following lines from recompile.sh:
     ../bin/lein clean
     ../bin/lein deps
 
-## Advanced optimization for Cluster Mode: reduce .jar file sent across the cluster
+## Advanced optimization for Cluster Mode: reduce .jar file size sent across the cluster
 
 The jar file submitted to a cluster (`squall-2.0-standalone.jar`) should be as small as possible, because it's going to be sent not only from a local node Storm master node, but also from the Storm master to all the cluster nodes. We will save space by bundling only necessary source code to `squall-2.0-standalone.jar`, and placing all the necessary libraries on the cluster. The following steps has to be taken:
 
