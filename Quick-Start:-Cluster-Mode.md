@@ -6,6 +6,8 @@ The installation steps are as follows:
 
 1. Install Storm on the cluster. For more information, please consult [Setting up a Storm cluster](https://github.com/nathanmarz/storm/wiki/Setting-up-a-Storm-cluster).
 
+1. Inside `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/1G_hyracks_parallel` you have to set up DIP_DATA_ROOT such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
+
 1. Inside your home directory on your local machine, create `.storm` folder (do
 not forget full stop at the beginning). Copy `INSTALL_DIR/auxiliary/storm.yaml`
 to `~/.storm`. `~` refers to your home directory. This file contains Storm
@@ -15,8 +17,6 @@ parameters relevant for Cluster Mode, such as Storm Master node etc. You will ne
 
 * `STORM_CLUSTER_INSTALL_DIR/conf/`, and
 * `~/.storm/`
-
-1. Inside `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/1G_hyracks_parallel` you have to set up DIP_DATA_ROOT such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
 
 Then, run the following commands:
 
