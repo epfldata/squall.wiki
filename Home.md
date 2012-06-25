@@ -16,5 +16,5 @@ This is work in progress, currently it is in development stage. Squall is being 
 * [EPFL cluster information](https://github.com/epfldata/squall/wiki/EPFL cluster information)
 
 ### Contributing to Squall
-* [For EPFL students: Semester and Master's Project Topics](https://github.com/epfldata/squall/wiki/Project Ideas)
+* [For EPFL students: Semester and Master's Project Topics](https://github.com/epfldata/squall/wiki/For EPFL students: Semester and Master's Project Topics)
 * [Contributors](https://github.com/epfldata/squall/wiki/Contributors)
