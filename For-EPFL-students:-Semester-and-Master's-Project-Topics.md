@@ -1,4 +1,3 @@
-For EPFL students: These ideas are also available as master projects.
 
 ### Nested queries
 
