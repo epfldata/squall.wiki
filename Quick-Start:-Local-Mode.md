@@ -1,7 +1,7 @@
 This section is a tutorial for installing Squall/Storm on your local machine.
 
 You can find SQL example queries in the `INSTALL_DIR/testing/squall/sql_queries`
-directory. There you can find [TPC-H](http://www.tpc.org/tpch/) Q3, Q5, Q7, Q8, Q9 and Q10 as well as the Hyracks query (a query over TPC-H schema from [1]). If you want to write other queries for the same schema, make sure you consulted [Supported features](https://github.com/epfldata/squall/wiki/Supported-features). You can also write queries over some other schema, which you have to specify in source code in package `schema`.
+directory. There you can find [TPC-H](http://www.tpc.org/tpch/) Q3, Q5, Q7, Q8, Q9 and Q10 as well as the Hyracks query (a query over TPC-H schema from [1]). If you want to write other queries for the same schema, make sure you consulted [Supported features](https://github.com/epfldata/squall/wiki/Supported-features). You can also write queries over some other schema, which you have to specify in source code in package `sql.schema`.
 
 Now we will present the steps for running one of the provided queries:
 
@@ -14,11 +14,11 @@ Now we will present the steps for running one of the provided queries:
 Installation is now completed. The following commands run Squall:
 
     cd $INSTALL_DIR/bin
-    ./squall_local.sh 0.1G_hyracks_ncl_serial
+    ./squall_local.sh 0.01G_hyracks_ncl_serial
 
 If everything is set up correctly, you will get something like this:
 
-    The result for topology `0.1G_hyracks_ncl_serial`
+    The result for topology `0.01G_hyracks_ncl_serial`
     Component OPERATOR0:
     Iteration 150000:
     FURNITURE = 29074
