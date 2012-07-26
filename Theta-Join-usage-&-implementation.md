@@ -37,7 +37,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	
 	DataSourceComponent relationLineitem = new DataSourceComponent(
 				"LINEITEM", 
-                                dataPath + "lineitem" + extension,
+				dataPath + "lineitem" + extension,
 				_queryPlan)
 				.addOperator(projectionLineitem);
 	
@@ -47,7 +47,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	
 	DataSourceComponent relationOrders = new DataSourceComponent(
 				"ORDERS", 
-                                dataPath + "orders" + extension,
+				dataPath + "orders" + extension,
 				_queryPlan).addOperator(projectionOrders);
 	
 	
