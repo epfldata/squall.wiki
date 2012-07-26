@@ -6,6 +6,8 @@ The installation steps are as follows:
 
 1. Install Storm on the cluster. For more information, please consult [Setting up a Storm cluster](https://github.com/nathanmarz/storm/wiki/Setting-up-a-Storm-cluster).
 
+1. Download Storm 0.7.0 from <https://github.com/nathanmarz/storm/downloads>, extract it, and put `storm-0.7.0` directory in `INSTALL_DIR`. Please note that you *have to*  use this version of Storm in order for Squall to run.
+
 1. Inside `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/1G_hyracks_parallel` you have to set up DIP_DATA_ROOT such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
 
 1. Inside your home directory on your local machine, create `.storm` folder (do
