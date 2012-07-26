@@ -1,4 +1,4 @@
-Squall translates SQL queries to query plans. You can also write Squall plans by hand. Squall already contains several manually-specified query plans: TPC-H Q3, Q4, Q5, Q7 and Q8.
+Squall translates SQL queries to query plans. You can also write Squall plans by hand. Squall already contains several manually-specified query plans: TPC-H Q3, Q4, Q5, Q7, Q8, Q9 and Q10.
 
 ## Manually specifying query plans: Local Mode
 As usual, testing code in local mode is way better than in a cluster environment. Namely, in local mode all the errors go to the standard output/error, whereas in cluster mode one has to search for errors across
@@ -6,16 +6,16 @@ many nodes. The same holds for presenting the final result.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Local Mode.
 
-We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `queryPlans.HyracksPlan`). We will use `INSTALL_DIR/dip/Squall/confs/0.1G_hyracks_serial`, there you have to change only `DIP_DATA_PATH` such that it is a full path to a 0.1-scaling factor TPC-H database on your local machine. 
+We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `INSTALL_DIR/testing/squall_plan_runner/confs/0.01G_hyracks_serial`. 
 
 You can run Squall in Local Mode:
 
     cd $INSTALL_DIR/bin
-    ./squallLocalRun.sh 0.1G_hyracks_serial
+    ./squall_plan_runner_local.sh 0.01G_hyracks_serial
 
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
 the output goes to console. First, Storm produces some output. You can safely
-ignore messages of the form `Task 0.1G_hyracks_serial-1-1333023576:1 timed out`.
+ignore messages of the form `Task 0.01G_hyracks_serial-1-1333023576:1 timed out`.
 This kind of messages always occurs when a task is started.
 
 Then you will see something like:
@@ -30,7 +30,7 @@ This shows the information about Spouts that have finished processing their
 input. When all Spouts are done, Squall/Storm produces the final result. In
 this case, it is:
 
-    The result for topology 0.1G_hyracks_serial
+    The result for topology 0.01G_hyracks_serial
     Component COUNTAGG:
     Iteration 150000:
     FURNITURE = 29074
@@ -39,16 +39,16 @@ this case, it is:
     HOUSEHOLD = 29462
     AUTOMOBILE = 29859
 
-Iteration refers to the number of tuples the last component (named COUNTAGG) received.
+Iteration refers to the number of tuples the last component (named `COUNTAGG`) received.
 
-In `INSTALL_DIR/dip/Squall/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
+In `INSTALL_DIR/testing/squall_plan_runner/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
 `DIP_DATA_PATH` for that config file such that it points to a database of the
 appropriate size on your machine and then run the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squallLocalRun.sh $MY_CONFIG
+    ./squall_plan_runner_local.sh $MY_CONFIG
 
-where MY_CONFIG is a config file from `INSTALL_DIR/dip/Squall/confs` which ends up with "_serial".
+where MY_CONFIG is a config file from `INSTALL_DIR/testing/squall_plan_runner/confs` which ends up with "_serial".
 
 The corresponding SQL for hyracks query is as follows:
 
@@ -57,32 +57,30 @@ The corresponding SQL for hyracks query is as follows:
     GROUP BY C_MKTSEGMENT
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
-is actually a part of `INSTALL_DIR/dip/Squall/src/queryPlans/HyracksPlan` class):
+is actually a part of `INSTALL_DIR/src/plan_runner/queryPlans/HyracksPlan` class):
 
-    ProjectionOperator projectionCustomer = new ProjectionOperator(new int[]{0, 6});
+    ProjectOperator projectionCustomer = new ProjectOperator(new int[]{0, 6});
     ArrayList<Integer> hashCustomer = new ArrayList<Integer>(Arrays.asList(0));
     DataSourceComponent relationCustomer = new DataSourceComponent(
                                                          "CUSTOMER",
                                                          dataPath + "customer" + extension,
-                                                         TPCH_Schema.customer,
-                                                         _queryPlan).setProjection(projectionCustomer)
+                                                         _queryPlan).addOperator(projectionCustomer)
                                                                     .setHashIndexes(hashCustomer);
 
     //--------------------------------------------------------------------
 
-    ProjectionOperator projectionOrders = new ProjectionOperator(new int[]{1});
+    ProjectOperator projectionOrders = new ProjectOperator(new int[]{1});
     ArrayList<Integer> hashOrders = new ArrayList<Integer>(Arrays.asList(0));
     DataSourceComponent relationOrders = new DataSourceComponent(
                                                          "ORDERS",
                                                          dataPath + "orders" + extension,
-                                                         TPCH_Schema.orders,
-                                                         _queryPlan).setProjection(projectionOrders)
+                                                         _queryPlan).addOperator(projectionOrders)
                                                                     .setHashIndexes(hashOrders);
 
     //--------------------------------------------------------------------
 
     ArrayList<Integer> hashIndexes = new ArrayList<Integer>(Arrays.asList(1));
-    JoinComponent CUSTOMER_ORDERSjoin = new JoinComponent(
+    EquiJoinComponent CUSTOMER_ORDERSjoin = new EquiJoinComponent(
                                                          relationCustomer,
                                                          relationOrders,
                                                          _queryPlan).setHashIndexes(hashIndexes);
@@ -91,7 +89,7 @@ is actually a part of `INSTALL_DIR/dip/Squall/src/queryPlans/HyracksPlan` class)
 
     AggregateCountOperator agg = new AggregateCountOperator().setGroupByColumns(Arrays.asList(1));
     OperatorComponent oc = new OperatorComponent(CUSTOMER_ORDERSjoin, "COUNTAGG", _queryPlan)
-                                                         .setAggregation(agg);
+                                                         .setOperator(agg);
 
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
 
