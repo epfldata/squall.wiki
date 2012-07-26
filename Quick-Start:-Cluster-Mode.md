@@ -46,7 +46,7 @@ The result has to be as follows:
     HOUSEHOLD = 300147
     AUTOMOBILE = 297453
 
-If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
+If this does not work for you, please consult [Troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting). If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
 
 In order to run Squall with a different query and/or different database size, please consult [Squall Cluster configs](https://github.com/epfldata/squall/wiki/Squall-cluster-configs).
 
