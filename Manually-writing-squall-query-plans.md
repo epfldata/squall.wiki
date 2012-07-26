@@ -30,14 +30,12 @@ This shows the information about Spouts that have finished processing their
 input. When all Spouts are done, Squall/Storm produces the final result. In
 this case, it is:
 
-    The result for topology 0.01G_hyracks_serial
-    Component COUNTAGG:
-    Iteration 150000:
-    FURNITURE = 29074
-    BUILDING = 31264
-    MACHINERY = 30341
-    HOUSEHOLD = 29462
-    AUTOMOBILE = 29859
+    All the tasks of the last component in total received 15000 tuples.
+    FURNITURE = 3007 
+    AUTOMOBILE = 2979 
+    MACHINERY = 2536 
+    BUILDING = 3706 
+    HOUSEHOLD = 2772
 
 Iteration refers to the number of tuples the last component (named `COUNTAGG`) received.
 
