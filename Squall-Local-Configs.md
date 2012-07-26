@@ -46,7 +46,7 @@ In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for 
 
 A database path is built by the concatenation of `DIP_DATA_ROOT`, `DIP_DB_SIZE` parameters and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for Storm components. 
 
-Query optimizers are described in detail at [Query Optimizers](https://github.com/epfldata/squall/wiki/Query-Optimizers). You can select only one optimizer at a time. You can do it by decommenting one of the DIP_OPTIMIZER_TYPE lines (while commenting all the others) and the first line below it. 
+Query optimizers are described in detail at [Query Optimizers](https://github.com/epfldata/squall/wiki/Query-Optimizers). You can select only one optimizer at a time. You can do it by decommenting one of the DIP_OPTIMIZER_TYPE lines (while commenting all the others) and the first one or two lines below it. 
 
 A user has control only on parallelism of spouts. The exact setting depends on optimizer type. `DIP_MAX_SRC_PAR` assigns specified parallelism to each relation, except for those which contains less than 100 tuples - in that case, parallelism is set to 1. `DIP_TOTAL_SRC_PAR` refers to total parallelism of all spouts. The total parallelism is partitioned among spouts based on the number of tuples sent down the hierarchy.
 
