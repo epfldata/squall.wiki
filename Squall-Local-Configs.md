@@ -1,4 +1,4 @@
-We will explain the content of a config file on `INSTALL_DIR/testing/squall/confs/0.1G_hyracks_ncl_serial`:
+We will explain the content of a config file on `INSTALL_DIR/testing/squall/confs/0.01G_hyracks_ncl_serial`:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
@@ -8,7 +8,7 @@ We will explain the content of a config file on `INSTALL_DIR/testing/squall/conf
     DIP_SQL_ROOT ../testing/squall/sql_queries/
 
     # DIP_DB_SIZE is in GBs
-    DIP_DB_SIZE 0.1
+    DIP_DB_SIZE 0.01
 
     ########################################
     #DIP_OPTIMIZER_TYPE INDEX_SIMPLE
@@ -64,7 +64,7 @@ result is written to a file. If you set this to false, your topology will execut
 forever, consuming resources that could be used by other topologies executing
 at the same time.
 
-Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/testing/squall/confs`, but for Local Mode only those ending with `_serial` are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/testing/squall/confs/`. To run a config file MY_CONFIG from this directory, you have to run:
+Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. Please note that only 0.01-scalling factor TPC-H database is bundled in Squall. For generating TPC-H databases of different sizes, please consult [TPC-H documentation](http://www.tpc.org/tpch/). You can find more examples of config files in `INSTALL_DIR/testing/squall/confs`, but for Local Mode only those ending with `_serial` are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/testing/squall/confs/`. To run a config file MY_CONFIG from this directory, you have to run:
 
     cd $INSTALL_DIR/bin
     ./squall_local.sh MY_CONFIG
