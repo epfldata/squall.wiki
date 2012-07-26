@@ -1,6 +1,6 @@
 ### I want to use a Java environment. Is it possible?
 
-Yes, it is. First you need to download https://github.com/downloads/nathanmarz/storm/storm-0.7.0.zip and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.7.0/ is a valid path. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `INSTALL_DIR/src`, reference to the following set of jars (exactly in this order):
+Yes, it is. First you need to download https://github.com/downloads/nathanmarz/storm/storm-0.7.0.zip and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.7.0/` is a valid path. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `INSTALL_DIR/src`, reference to the following set of jars (exactly in this order):
 
 1. all the jar files inside `INSTALL_DIR/storm-0.7.0/lib`
 
