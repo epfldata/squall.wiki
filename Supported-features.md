@@ -6,7 +6,6 @@ Squall is mainly concerned with aggregation queries. It supports a subset of SQL
 Regarding UDFs, we have YearFromDate pre-built. For the others, the source code needs to be changed.
 
 # Ongoing work
-* a cost-based optimizer
 * a secondary storage extension
 * API for exposing the results in an online fashion (currently, the results are updated as a tuple arrives, but only the final result is written to a file)
 
