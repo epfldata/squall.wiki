@@ -38,7 +38,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	DataSourceComponent relationLineitem = new DataSourceComponent(
 				"LINEITEM", dataPath + "lineitem" + extension,
 				TPCH_Schema.lineitem, _queryPlan)
-				.setProjection(projectionLineitem);
+				.addOperator(projectionLineitem);
 	
 	// -------------------------------------------------------------------------------------
 	
@@ -47,7 +47,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	DataSourceComponent relationOrders = new DataSourceComponent(
 				"ORDERS", dataPath + "orders" + extension,
 				TPCH_Schema.orders, _queryPlan)
-				.setProjection(projectionOrders);
+				.addOperator(projectionOrders);
 	
 	
 	
@@ -92,8 +92,8 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 				relationOrders,
 				_queryPlan)
 				.setJoinPredicate(overallJoinPredicate)
-				.setProjection(new ProjectionOperator(new int[]{1}))
-				.setAggregation(sumAgg);
+				.addOperator(new ProjectionOperator(new int[]{1}))
+				.addOperator(sumAgg);
 
 This example introduces the use of classes of packages `expressions` and `predicates`.
 The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
