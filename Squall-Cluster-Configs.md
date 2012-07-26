@@ -58,7 +58,7 @@ You can run Squall with a desired config file as follows:
     cd $INSTALL_DIR/bin
     ./squall_cluster.sh $CONFIG_FILE
 
-where CONFIG_FILE is a file from `INSTALL_DIR/testing/squall/confs` which ends up with _parallel. 
+where $CONFIG_FILE is a file from `INSTALL_DIR/testing/squall/confs` which ends up with _parallel. 
 
 Due to the constrained main memory, *you cannot run arbitrary large database with small component
 parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
