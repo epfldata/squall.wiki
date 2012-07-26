@@ -1,34 +1,56 @@
-We will explain the content of a config file on `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/0.1G_hyracks_serial`:
+We will explain the content of a config file on `INSTALL_DIR/testing/squall/confs/0.1G_hyracks_ncl_serial`:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
 
-    DIP_TOPOLOGY_NAME_PREFIX teamX
-    DIP_DATA_ROOT /path/to/tpch/on/local/machine/
-    DIP_SQL_ROOT ../dip/SQLtoQueryPlanPlugin/SQLqueries/
+    DIP_TOPOLOGY_NAME_PREFIX username
+    DIP_DATA_ROOT ../testing/data/tpch/
+    DIP_SQL_ROOT ../testing/squall/sql_queries/
 
     # DIP_DB_SIZE is in GBs
     DIP_DB_SIZE 0.1
-    DIP_MAX_SRC_PAR 1
 
-    # below are unlikely to change
+    ########################################
+    #DIP_OPTIMIZER_TYPE INDEX_SIMPLE
+    #DIP_MAX_SRC_PAR 1
+
+    #DIP_OPTIMIZER_TYPE INDEX_RULE_BUSHY
+    #DIP_MAX_SRC_PAR 1
+
+    #DIP_OPTIMIZER_TYPE NAME_MANUAL_PAR_LEFTY
+    #DIP_PLAN CUSTOMER:2,ORDERS:3:4
+
+    #DIP_OPTIMIZER_TYPE NAME_MANUAL_COST_LEFTY
+    #DIP_PLAN CUSTOMER,ORDERS
+    #DIP_TOTAL_SRC_PAR 20
+
+    #DIP_OPTIMIZER_TYPE NAME_RULE_LEFTY
+    #DIP_TOTAL_SRC_PAR 20
+
+    DIP_OPTIMIZER_TYPE NAME_COST_LEFTY
+    DIP_TOTAL_SRC_PAR 20
+
+    ########################################
+
+    #below are unlikely to change
     DIP_EXTENSION .tbl
     DIP_READ_SPLIT_DELIMITER \|
     DIP_GLOBAL_ADD_DELIMITER |
     DIP_GLOBAL_SPLIT_DELIMITER \|
 
-    DIP_ACK_EVERY_TUPLE true
+    DIP_ACK_EVERY_TUPLE false
     DIP_KILL_AT_THE_END true
 
-In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/`. In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/SQLqueries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
+In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/testing/squall/sql_queries/`. In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/testing/squall/sql_queries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
 `DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users, thus it can remain empty.
 
-A database path is built by the concatenation of `DIP_DATA_ROOT`, `DIP_DB_SIZE` parameters and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for Storm components.  The only way you can control parallelism is via `DIP_MAX_SRC_PAR`. For
-small relations (less than 100 tuples) the parallelism is 1, and for all others the
-parallelism is set to `DIP_MAX_SRC_PAR`. The parallelism for Bolts is set automatically, taking into account the position of a component in the query plan, such that there is no bottleneck with the minimal number of nodes used. 
+A database path is built by the concatenation of `DIP_DATA_ROOT`, `DIP_DB_SIZE` parameters and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for Storm components. 
 
-Due to main memory constraints, *you cannot run arbitrary large database with small component parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_. The way you control it is through `MAX_SRC_PAR parameter` - the larger the
-parameter is, bigger database can be processed. 
+A user has control only on parallelism of spouts. The exact setting depends on optimizer type. `DIP_MAX_SRC_PAR` assigns specified parallelism to each relation, except for those which contains less than 100 tuples - in that case, parallelism is set to 1. `DIP_TOTAL_SRC_PAR` refers to total parallelism of all spouts. The total parallelism is partitioned among spouts based on the number of tuples sent down the hierarchy.
+
+The parallelism for Bolts is set automatically, taking into account the position of a component in the query plan, such that there is no bottleneck with the minimal number of nodes used. 
+
+Due to main memory constraints, *you cannot run arbitrary large database with small component parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
 
 `DIP_SQL_ROOT` is the absolute path for SQL queries *on your local machine*. `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If the parameter is set to false, each Spout sends a special message as the last tuple. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_.
 
@@ -42,9 +64,7 @@ result is written to a file. If you set this to false, your topology will execut
 forever, consuming resources that could be used by other topologies executing
 at the same time.
 
-Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`, but for Local Mode only those ending with `_serial` are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/dip/SQLtoQueryPlanPlugin/confs/`. To run a config file MY_CONFIG from this directory, you have to run:
+Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/testing/squall/confs`, but for Local Mode only those ending with `_serial` are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/testing/squall/confs/`. To run a config file MY_CONFIG from this directory, you have to run:
 
     cd $INSTALL_DIR/bin
-    ./pluginSQLLocalRun.sh MY_CONFIG
-
-Keep in mind that in each config file you want to use you have to set `DIP_DATA_ROOT` parameter.
+    ./squall_local.sh MY_CONFIG
