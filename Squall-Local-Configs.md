@@ -41,8 +41,8 @@ We will explain the content of a config file on `INSTALL_DIR/testing/squall/conf
     DIP_ACK_EVERY_TUPLE false
     DIP_KILL_AT_THE_END true
 
-In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/testing/squall/sql_queries/`. In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/testing/squall/sql_queries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
-`DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users, thus it can remain empty.
+In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `DIP_SQL_ROOT` (which is set to`INSTALL_DIR/testing/squall/sql_queries/`). In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/testing/squall/sql_queries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
+`DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users.
 
 A database path is built by the concatenation of `DIP_DATA_ROOT`, `DIP_DB_SIZE` parameters and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for Storm components. 
 
