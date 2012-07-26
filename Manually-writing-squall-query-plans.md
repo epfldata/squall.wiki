@@ -95,26 +95,24 @@ is actually a part of `INSTALL_DIR/src/plan_runner/queryPlans/HyracksPlan` class
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
 
-Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `queryPlans`. Their corresponding config files can be found in `INSTALL_DIR/dip/Squall/confs`.
+Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `plan_runner.queryPlans`. Their corresponding config files can be found in `INSTALL_DIR/testing/squall_plan_runner/confs`.
 
-Now we discuss parameters inside a config file. Once more, we will use `0.1G_hyracks_serial` for illustration:
+Now we discuss parameters inside a config file. Once more, we will use `0.01G_hyracks_serial` for illustration:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
-    DIP_TOPOLOGY_NAME_PREFIX teamX
-    DIP_TOPOLOGY_NAME 0.1G_hyracks_serial
-    DIP_NUM_PARALLELISM 5
-    DIP_NUM_ACKERS 1
+    DIP_TOPOLOGY_NAME_PREFIX username
+    DIP_TOPOLOGY_NAME hyracks_serial
+    DIP_NUM_ACKERS 0
 
-    DIP_DATA_PATH /path/to/tpch0.1G/on/local/machine/
+    DIP_DATA_PATH ../testing/data/tpch/0.01G/
 
     CUSTOMER_PAR 1
     ORDERS_PAR 1
 
     CUSTOMER_ORDERS_PAR 1
-    COUNTAGG_PAR 1
 
-    # below are unlikely to change
+    #below are unlikely to change
     DIP_EXTENSION .tbl
     DIP_READ_SPLIT_DELIMITER \|
     DIP_GLOBAL_ADD_DELIMITER |
@@ -123,27 +121,19 @@ Now we discuss parameters inside a config file. Once more, we will use `0.1G_hyr
     DIP_KILL_AT_THE_END true
 
 `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode.
-`DIP_QUERY_NAME` must be case-insensitive equal to a query plan from `queryPlans`
+`DIP_QUERY_NAME` must be case-insensitive equal to a query plan from `plan_runner.queryPlans`
 package, without the “Plan” suffix at the end. For example, here we have a query
 named “hyracks” which targets `HyracksPlan` class. Topology name is built by
 concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
 `DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users, but it must
-be set only in Cluster Mode. 
-
-In Local mode, `DIP_NUM_PARALLELISM` refers
-to the number of threads allocated for Squall. As already mentioned, if your
-topology requires more tasks than are available through this parameter, some
-of the tasks will be collocated in a single thread. This setting is quite important, because if too many threads are instantiated, the execution will be very
-slow. 
+be set only in Cluster Mode.
 
 `DIP_NUM_ACKERS` represents the number of nodes used for ensuring that
-each tuple is fully propagated, so the final result and the full execution time can be acquired. A positive value is set, we ack each and every tuple. If you set this parameter to 0, each Spout sends a special message as the last tuple. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_. `DIP_DATA_PATH` points to a location of your database - you have to modify this parameter.
+each tuple is fully propagated, so the final result and the full execution time can be acquired. If a positive value is set, we ack each and every tuple. If you set this parameter to 0, each Spout sends a special message as the last tuple. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_. `DIP_DATA_PATH` points to a location of your database.
 
 The parallelism of a component is denoted through `COMPONENT_NAME_PAR`.
-Note the convention for naming a JoinComponent, it should have the following
-form: `LEFTPARENT_RIGHTPARENT_PAR`. No matter how you increase the parallelism
-for each component, the total number of threads is limited by
-`DIP_NUM_PARALLELISM`. Due to the constrained main memory, *you cannot run arbitrary large database with small component parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
+Note the convention for naming an EquiJoinComponent, it should have the following
+form: `LEFTPARENT_RIGHTPARENT_PAR`. Due to the constrained main memory, *you cannot run arbitrary large database with small component parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
 
 Now we explain the parameters you most likely would not need to change;
 `DIP_EXTENSION` refers to file extension in your database. In our case, the names
@@ -161,29 +151,31 @@ chines.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Cluster Mode.
 
-We will illustrate the procedure with `INSTALL_DIR/dip/Squall/confs/1G_hyracks_parallel` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
+We will illustrate the procedure with `INSTALL_DIR/testing/squall_plan_runner/confs/1G_hyracks_parallel` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
 
 You can run Squall with the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squallClusterRun.sh 1G_hyracks_parallel
+    ./squall_plan_runner_cluster.sh 1G_hyracks_parallel
 
 You can run Squall in Cluster Mode with some other config file:
 
     cd $INSTALL_DIR/bin
-    ./squallClusterRun.sh $CONFIG_FILE
+    ./squall_plan_runner_cluster.sh $CONFIG_FILE
 
-where `CONFIG_FILE` is a file from `INSTALL_DIR/dip/Squall/confs` which ends
-up with _parallel. You can also write config files from scratch. Keep in mind that for any config file you are going to use, you have to specify `DIP_DATA_PATH` properly.
+where `CONFIG_FILE` is a file from `INSTALL_DIR/testing/squall_plan_runner/confs` which ends
+up with _parallel. You can also write config files from scratch. Keep in mind that for any config file you are going to use which use different database size, you have to specify `DIP_DATA_PATH` properly.
 
-The config file `INSTALL_DIR/dip/Squall/confs/1G_hyracks_parallel`) is presented here:
+The config file `INSTALL_DIR/testing/squall_plan_runner/confs/1G_hyracks_parallel`) is presented here:
 
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
-    DIP_TOPOLOGY_NAME_PREFIX teamX
+    DIP_TOPOLOGY_NAME_PREFIX username
     DIP_TOPOLOGY_NAME 1G_hyracks_parallel
-    DIP_NUM_PARALLELISM 176
-    DIP_NUM_ACKERS 17
+
+    # the following two are optional, by default they use topology.workers and topology.ackers from storm.yaml
+    #DIP_NUM_WORKERS 176
+    #DIP_NUM_ACKERS 0
 
     DIP_DATA_PATH /export/home/avitorovic/queries/tpch/1G/
 
@@ -191,18 +183,14 @@ The config file `INSTALL_DIR/dip/Squall/confs/1G_hyracks_parallel`) is presented
     ORDERS_PAR 8
 
     CUSTOMER_ORDERS_PAR 8
-    COUNTAGG_PAR 5
 
-    # below are unlikely to change
+    #below are unlikely to change
     DIP_EXTENSION .tbl
     DIP_READ_SPLIT_DELIMITER \|
     DIP_GLOBAL_ADD_DELIMITER |
     DIP_GLOBAL_SPLIT_DELIMITER \|
 
     DIP_KILL_AT_THE_END true
-    #used only in distributed mode
-    DIP_NIMBUS_HOST icdatasrv2
-    DIP_STORM_ZOOKEEPER_SERVERS icdatasrv2
 
 Now we explain the parameters which differs from their counterparts in Local
 Mode. `DIP_DISTRIBUTED` is set to true. The `DIP_NUM_PARALLELISM` reflects the
@@ -222,7 +210,7 @@ kill it explicitly:
 
 Now we are using 1GB database, so the correct result is:
 
-    The result for topology `teamX_1G_hyracks_serial`
+    The result for topology `username_1G_hyracks_serial`
     Component COUNTAGG:
     Iteration 1500000:
     FURNITURE = 299461
@@ -232,6 +220,6 @@ Now we are using 1GB database, so the correct result is:
     AUTOMOBILE = 297453
 
 Storm by default does not write the final result anywhere, so we had to implement this in Squall. The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
-download all the output files. (If you are outside EPFL, you might need to change other parameters from the script as well.) You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (currently set to 150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
+download all the output files. (If you are outside EPFL, you might need to change other parameters from the script as well.) You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `plan_runner.utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (currently set to 150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
 
 Storm has only limited support for presenting errors in a web interface, so you might use the same script for reading the logs and finding errors.
