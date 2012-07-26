@@ -33,21 +33,22 @@ _If we wanted to use the result of this join in a second Theta-Join, we would sp
 
 We now present the corresponding Java query plan using `ThetaJoinComponent` :
 
-	ProjectionOperator projectionLineitem = new ProjectionOperator(new int[] { 0, 5 });
+	ProjectOperator projectionLineitem = new ProjectOperator(new int[] { 0, 5 });
 	
 	DataSourceComponent relationLineitem = new DataSourceComponent(
-				"LINEITEM", dataPath + "lineitem" + extension,
-				TPCH_Schema.lineitem, _queryPlan)
+				"LINEITEM", 
+                                dataPath + "lineitem" + extension,
+				_queryPlan)
 				.addOperator(projectionLineitem);
 	
 	// -------------------------------------------------------------------------------------
 	
-	ProjectionOperator projectionOrders = new ProjectionOperator(new int[] { 0, 3 });
+	ProjectOperator projectionOrders = new ProjectOperator(new int[] { 0, 3 });
 	
 	DataSourceComponent relationOrders = new DataSourceComponent(
-				"ORDERS", dataPath + "orders" + extension,
-				TPCH_Schema.orders, _queryPlan)
-				.addOperator(projectionOrders);
+				"ORDERS", 
+                                dataPath + "orders" + extension,
+				_queryPlan).addOperator(projectionOrders);
 	
 	
 	
@@ -90,10 +91,9 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	ThetaJoinComponent LINEITEMS_ORDERSjoin = new ThetaJoinComponent(
 				relationLineitem,
 				relationOrders,
-				_queryPlan)
-				.setJoinPredicate(overallJoinPredicate)
-				.addOperator(new ProjectionOperator(new int[]{1}))
-				.addOperator(sumAgg);
+				_queryPlan).setJoinPredicate(overallJoinPredicate)
+				           .addOperator(new ProjectionOperator(new int[]{1}))
+				           .addOperator(sumAgg);
 
 This example introduces the use of classes of packages `expressions` and `predicates`.
 The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
