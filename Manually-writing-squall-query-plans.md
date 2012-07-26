@@ -197,7 +197,7 @@ what the cluster offers. If your topology requires more nodes than are available
 
 Due to the constrained main memory, *you cannot run arbitrary large database with small component parallelism.* For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
 
-`DIP_NUM_ACKERS` is set to the best non-zero value as far as our experiments was concerned. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_.
+In Cluster Mode, `DIP_NUM_ACKERS` is commented out, because the default value (0) is set in storm.yaml. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_. `DIP_NUM_WORKERS` represents number of worker processes across the cluster. We didn't say number of worker _nodes_, but _processes_, because there might be multiple Storm processes on each node. It directly corresponds to `topology.workers` from storm.yaml, and it takes its default value from there.
 
 When you run Squall in Cluster Mode, it will return as soon as the topology is submitted to the cluster. You can monitor the execution of your topology at <http://STORM_UI_SERVER:8080>. Here you can find various information such as information about active topologies and the number of tuples sent between Spouts and Bolts. Unfortunately, you can monitor your topology only in Cluster Mode.
 
