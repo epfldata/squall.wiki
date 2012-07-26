@@ -37,7 +37,7 @@ this case, it is:
     BUILDING = 3706 
     HOUSEHOLD = 2772
 
-Iteration refers to the number of tuples the last component (named `COUNTAGG`) received.
+Iteration refers to the number of tuples the last component (named `CUSTOMER_ORDERS`) received.
 
 In `INSTALL_DIR/testing/squall_plan_runner/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
 `DIP_DATA_PATH` for that config file such that it points to a database of the
@@ -46,7 +46,7 @@ appropriate size on your machine and then run the following commands:
     cd $INSTALL_DIR/bin
     ./squall_plan_runner_local.sh $MY_CONFIG
 
-where MY_CONFIG is a config file from `INSTALL_DIR/testing/squall_plan_runner/confs` which ends up with "_serial".
+where $MY_CONFIG is a config file from `INSTALL_DIR/testing/squall_plan_runner/confs` which ends up with "_serial".
 
 The corresponding SQL for hyracks query is as follows:
 
@@ -55,7 +55,7 @@ The corresponding SQL for hyracks query is as follows:
     GROUP BY C_MKTSEGMENT
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
-is actually a part of `INSTALL_DIR/src/plan_runner/queryPlans/HyracksPlan` class):
+is actually a part of `INSTALL_DIR/src/plan_runner/queryPlans/HyracksPlan.java` class):
 
     ProjectOperator projectionCustomer = new ProjectOperator(new int[]{0, 6});
     ArrayList<Integer> hashCustomer = new ArrayList<Integer>(Arrays.asList(0));
