@@ -8,7 +8,7 @@ Yes, it is. First you need to download https://github.com/downloads/nathanmarz/s
 
 3. all the jar files from `INSTALL_DIR/contrib`
 
-Finally, select src/sql/main/ParserMain.java as the main class and specify full path to the config file as the only argument. This is enough for running Squall in Local Mode. 
+Finally, select `src/sql/main/ParserMain.java` as the main class and specify full path to the config file as the only argument. This is enough for running Squall in Local Mode. 
 
 For running Squall from an environment in Cluster Mode, you will also need to bundle all the jars from `INSTALL_DIR/contrib` along with the source in the executable jar. Additionally, you need to invoke `INSTALL_DIR/bin/squall_cluster.sh`. For more information how to do this automatically during compilation/running process, please consult your Java environment documentation.
 
