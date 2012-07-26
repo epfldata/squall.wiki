@@ -7,11 +7,9 @@ Now we will present the steps for running one of the provided queries:
 
 1. Put the content of install directory (not the directory itself) somewhere on your local machine. The directory where you put it will be denoted as `INSTALL_DIR`. `INSTALL_DIR` now contains 6 directories inside (`bin`, `contrib`, `deploy`, `resources` , `src` and `testing`). *Do not change directory structure. Otherwise scripts for installation/running would not work!*
 
-1. Go to $INSTALL_DIR/bin and run install script:
+1. Go to $INSTALL_DIR/bin and run install script (_please note that you will have working internet connection to complete this step, in order to download some libraries_):
 
     ./install.sh
-
-_Please note that you will have working internet connection to complete this step, in order to download some libraries._
 
 Installation is now completed. The following commands run Squall:
 
