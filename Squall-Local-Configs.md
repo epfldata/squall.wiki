@@ -66,7 +66,7 @@ Due to main memory constraints, *you cannot run arbitrary large database with sm
 
 `DIP_SQL_ROOT` is a absolute or relative path for SQL queries *on your local machine*. `DIP_ACK_EVERY_TUPLE` refers to a way we ensure that the processing is done, so the final result and the full execution time can be acquired. If the parameter is set to true, that means we ack each and every tuple. If the parameter is set to false, each Spout sends a special message as the last tuple. For more information about implications of this parameter, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _To ack or not to ack?_.
 
-`DIP_SCHEMA_PATH` is a absolute or relative path for schema information (including known cardinalities) *on your local machine*. By appending `DIP_RESULT_ROOT`, schema name (in this case `tpch`), database size information and query name, we obtain full path to expected result file. If this file does not exist, comparison actual and expected results will not take place.
+`DIP_SCHEMA_PATH` is a absolute or relative path for schema information (including known cardinalities) *on your local machine*. By appending `DIP_RESULT_ROOT`, last part of `DIP_DATA_ROOT` (in this case `tpch`), database size information (`DIP_DB_SIZE` appended with `G`), query name and suffix `.result`, we obtain full path to expected result file. If this file does not exist, comparison actual and expected results will not take place.
 
 Now we explain the parameters you most likely would not need to change;
 `DIP_EXTENSION` refers to file extension in your database. In our case, the names
