@@ -1,11 +1,12 @@
-We will explain the content of a config file on `INSTALL_DIR/testing/squall/confs/1G_hyracks_parallel`:
+We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks_parallel`:
 
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
 
     DIP_TOPOLOGY_NAME_PREFIX username
-    DIP_DATA_ROOT /export/home/avitorovic/queries/tpch/
-    DIP_SQL_ROOT ../testing/squall/sql_queries/
+    DIP_DATA_ROOT /export/home/squalldata/queries/tpch/
+    DIP_SQL_ROOT ../test/squall/sql_queries/
+    DIP_SCHEMA_ROOT ../test/squall/schemas/tpch.txt
 
     # DIP_DB_SIZE is in GBs
     DIP_DB_SIZE 1
@@ -41,6 +42,14 @@ We will explain the content of a config file on `INSTALL_DIR/testing/squall/conf
     DIP_ACK_EVERY_TUPLE true
     DIP_KILL_AT_THE_END true
 
+    # Storage manager parameters
+    # Storage directory for local runs
+    STORAGE_LOCAL_DIR /tmp/ramdisk
+    # Storage directory for cluster runs
+    STORAGE_DIP_DIR /export/home/squalldata/storage 
+    STORAGE_COLD_START true
+    MEMORY_SIZE_MB 4096
+
 Config file `1G_hyracks_parallel` is the same as in `0.1G_hyracks_ncl_serial`, except:
 
 1. `DIP_DISTRIBUTED` is set to true.
@@ -49,16 +58,18 @@ Config file `1G_hyracks_parallel` is the same as in `0.1G_hyracks_ncl_serial`, e
 
 1. `DIP_DATA_ROOT` refers to a location on the cluster.
 
-Thus, in order to change database size, only the `DIP_DB_SIZE` has to be changed, and for changing the query, we have to modify `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/testing/squall/confs`, or you can write new ones from scratch.
+1. There is no `DIP_RESULT_ROOT`, because in Cluster Mode the results are not automatically merged and compared against a file.
 
-Keep in mind that for in each config file you need to set `DIP_DATA_ROOT`. In addition, `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/testing/squall/sql_queries/`.
+Thus, in order to change database size, only the `DIP_DB_SIZE` has to be changed, and for changing the query, we have to modify `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/test/squall/confs`, or you can write new ones from scratch.
+
+Keep in mind that for in each config file you need to set `DIP_DATA_ROOT`. In addition, `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/test/squall/sql_queries/`.
 
 You can run Squall with a desired config file as follows:
 
     cd $INSTALL_DIR/bin
-    ./squall_cluster.sh $CONFIG_FILE
+    ./squall_cluster.sh $CONFIG_FILE_PATH
 
-where $CONFIG_FILE is a file from `INSTALL_DIR/testing/squall/confs` which ends up with _parallel. 
+where $CONFIG_FILE_PATH is relative or full path to a config file. 
 
 Due to the constrained main memory, *you cannot run arbitrary large database with small component
 parallelism*. For information on detecting this behavior, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _How to know we run out of memory?_.
