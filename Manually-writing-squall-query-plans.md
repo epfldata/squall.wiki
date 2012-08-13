@@ -184,7 +184,6 @@ The config file `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks_pa
     #DIP_NUM_ACKERS 0
 
     DIP_DATA_PATH /export/home/squalldata/tpchdb/1G/
-    DIP_SCHEMA_PATH ../test/squall/schemas/tpch.txt
 
     CUSTOMER_PAR 8
     ORDERS_PAR 8
