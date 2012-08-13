@@ -6,12 +6,12 @@ many nodes. The same holds for presenting the final result.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Local Mode.
 
-We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `INSTALL_DIR/testing/squall_plan_runner/confs/0.01G_hyracks_serial`. 
+We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `INSTALL_DIR/test/squall_plan_runner/confs/local/0.01G_hyracks_serial`. 
 
 You can run Squall in Local Mode:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_local.sh 0.01G_hyracks_serial
+    ./squall_plan_runner_local.sh ..test/squall_plan_runner/confs/local/0.01G_hyracks_serial
 
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
 the output goes to console. First, Storm produces some output. You can safely
@@ -44,9 +44,9 @@ In `INSTALL_DIR/testing/squall_plan_runner/confs` you can find more examples of 
 appropriate size on your machine and then run the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_local.sh $MY_CONFIG
+    ./squall_plan_runner_local.sh $CONFIG_FILE_PATH
 
-where $MY_CONFIG is a config file from `INSTALL_DIR/testing/squall_plan_runner/confs` which ends up with "_serial".
+where $CONFIG_FILE_PATH is an absolute or relative path to a config file.
 
 The corresponding SQL for hyracks query is as follows:
 
@@ -55,7 +55,7 @@ The corresponding SQL for hyracks query is as follows:
     GROUP BY C_MKTSEGMENT
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
-is actually a part of `INSTALL_DIR/src/plan_runner/queryPlans/HyracksPlan.java` class):
+is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java` class):
 
     ProjectOperator projectionCustomer = new ProjectOperator(new int[]{0, 6});
     ArrayList<Integer> hashCustomer = new ArrayList<Integer>(Arrays.asList(0));
@@ -93,7 +93,7 @@ is actually a part of `INSTALL_DIR/src/plan_runner/queryPlans/HyracksPlan.java` 
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
 
-Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `plan_runner.queryPlans`. Their corresponding config files can be found in `INSTALL_DIR/testing/squall_plan_runner/confs`.
+Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `plan_runner.query_plans`. Their corresponding config files can be found in `INSTALL_DIR/test/squall_plan_runner/confs`.
 
 Now we discuss parameters inside a config file. Once more, we will use `0.01G_hyracks_serial` for illustration:
 
@@ -103,7 +103,8 @@ Now we discuss parameters inside a config file. Once more, we will use `0.01G_hy
     DIP_TOPOLOGY_NAME hyracks_serial
     DIP_NUM_ACKERS 0
 
-    DIP_DATA_PATH ../testing/data/tpch/0.01G/
+    DIP_DATA_PATH ../test/data/tpch/0.01G/
+    DIP_RESULT_ROOT ../test/results/
 
     CUSTOMER_PAR 1
     ORDERS_PAR 1
@@ -118,8 +119,16 @@ Now we discuss parameters inside a config file. Once more, we will use `0.01G_hy
 
     DIP_KILL_AT_THE_END true
 
+    # Storage manager parameters
+    # Storage directory for local runs
+    STORAGE_LOCAL_DIR /tmp/ramdisk
+    # Storage directory for cluster runs
+    STORAGE_DIP_DIR /export/home/squalldata/storage 
+    STORAGE_COLD_START true
+    MEMORY_SIZE_MB 4096
+
 `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode.
-`DIP_QUERY_NAME` must be case-insensitive equal to a query plan from `plan_runner.queryPlans`
+`DIP_QUERY_NAME` must be case-insensitive equal to a query plan from `plan_runner.query_plans`
 package, without the “Plan” suffix at the end. For example, here we have a query
 named “hyracks” which targets `HyracksPlan` class. Topology name is built by
 concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
@@ -149,22 +158,21 @@ chines.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Cluster Mode.
 
-We will illustrate the procedure with `INSTALL_DIR/testing/squall_plan_runner/confs/1G_hyracks_parallel` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
+We will illustrate the procedure with `INSTALL_DIR/testing/squall_plan_runner/confs/cluster/1G_hyracks_parallel` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
 
 You can run Squall with the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_cluster.sh 1G_hyracks_parallel
+    ./squall_plan_runner_cluster.sh ../test/squall_plan_runner/confs/cluster/1G_hyracks_parallel
 
 You can run Squall in Cluster Mode with some other config file:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_cluster.sh $CONFIG_FILE
+    ./squall_plan_runner_cluster.sh $CONFIG_FILE_PATH
 
-where `CONFIG_FILE` is a file from `INSTALL_DIR/testing/squall_plan_runner/confs` which ends
-up with _parallel. You can also write config files from scratch. Keep in mind that for any config file you are going to use which use different database size, you have to specify `DIP_DATA_PATH` properly.
+where `CONFIG_FILE_PATH` is a path to a config file. You can also write config files from scratch. Keep in mind that for any config file you are going to use which use different database size, you have to specify `DIP_DATA_PATH` properly.
 
-The config file `INSTALL_DIR/testing/squall_plan_runner/confs/1G_hyracks_parallel`) is presented here:
+The config file `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks_parallel`) is presented here:
 
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
@@ -175,7 +183,8 @@ The config file `INSTALL_DIR/testing/squall_plan_runner/confs/1G_hyracks_paralle
     #DIP_NUM_WORKERS 176
     #DIP_NUM_ACKERS 0
 
-    DIP_DATA_PATH /export/home/avitorovic/queries/tpch/1G/
+    DIP_DATA_PATH /export/home/squalldata/tpchdb/1G/
+    DIP_SCHEMA_PATH ../test/squall/schemas/tpch.txt
 
     CUSTOMER_PAR 8
     ORDERS_PAR 8
@@ -189,6 +198,14 @@ The config file `INSTALL_DIR/testing/squall_plan_runner/confs/1G_hyracks_paralle
     DIP_GLOBAL_SPLIT_DELIMITER \|
 
     DIP_KILL_AT_THE_END true
+
+    # Storage manager parameters
+    # Storage directory for local runs
+    STORAGE_LOCAL_DIR /tmp/ramdisk
+    # Storage directory for cluster runs
+    STORAGE_DIP_DIR /export/home/squalldata/storage 
+    STORAGE_COLD_START true
+    MEMORY_SIZE_MB 4096
 
 Now we explain the parameters which differs from their counterparts in Local
 Mode. `DIP_DISTRIBUTED` is set to true. The `DIP_NUM_PARALLELISM` reflects the
