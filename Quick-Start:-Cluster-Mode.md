@@ -23,7 +23,7 @@ parameters relevant for Cluster Mode, such as Storm Master node etc. You will ne
 Then, run the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squall_cluster.sh 1G_hyracks_parallel
+    ./squall_cluster.sh ../test/squall/confs/cluster/1G_hyracks_parallel
 
 This time you will not obtain the result at command line, rather you will get you command prompt back as soon as the topology is submitted to the cluster. You can monitor the execution of your topology at <http://STORM_UI_SERVER:8080>. Here you can find various information such as information about active topologies and the number of tuples sent between Spouts and Bolts. Unfortunately, you can monitor your topology only in Cluster Mode.
 
