@@ -4,7 +4,7 @@ We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/c
     DIP_QUERY_NAME hyracks
 
     DIP_TOPOLOGY_NAME_PREFIX username
-    DIP_DATA_ROOT /export/home/squalldata/queries/tpch/
+    DIP_DATA_ROOT /export/home/squalldata/tpchdb/
     DIP_SQL_ROOT ../test/squall/sql_queries/
     DIP_SCHEMA_PATH ../test/squall/schemas/tpch.txt
 
