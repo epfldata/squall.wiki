@@ -7,8 +7,8 @@ Note: This page is of no relevance to people outside EPFL.
 
 ### Where are databases located on the cluster?
 A 0.1-scalling factor TPC-H database from icdatasrv1 at the following location:
-`/export/home/avitorovic/queries/tpch/0.1G`. Inside
-`/export/home/avitorovic/queries/tpch/`, you can find
+`/export/home/squalldata/tpchdb/0.1G`. Inside
+`/export/home/squalldata/tpchdb/`, you can find
 TPC-H databases of different sizes as well (1G, 2G, 4G, 6G, 8G and 10G).
 
 ### Can I access the cluster outside EPFL?
