@@ -32,9 +32,8 @@ Lines from project.clj:
                   ]
     
     :dev-dependencies [
-         [org.clojure/clojure "1.2.0"]
-         [org.clojure/clojure-contrib "1.2.0"]
-         [storm "0.7.0"]
+         [org.clojure/clojure "1.4.0"]
+         [storm "0.8.0"]
                       ])
 
 have to be changed to:
@@ -42,9 +41,8 @@ have to be changed to:
     :dev-dependencies [
         [jsqlparser "0.7.0"]
         [trove "3.0.2"]
-        [org.clojure/clojure "1.2.0"]
-        [org.clojure/clojure-contrib "1.2.0"]
-        [storm "0.7.0"]
+        [org.clojure/clojure "1.4.0"]
+        [storm "0.8.0"]
                       ])
 
 After these changes, Storm has to be restarted on the cluster.
