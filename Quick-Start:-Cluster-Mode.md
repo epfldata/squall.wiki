@@ -8,7 +8,7 @@ The installation steps are as follows:
 
 1. You need to download Storm from <https://github.com/downloads/nathanmarz/storm/storm-0.7.0.zip> and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.7.0/` is a valid path. Please note that you *have to*  use this version of Storm in order for Squall to run.
 
-1. Inside `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks_parallel` you have to set up `DIP_DATA_ROOT` such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
+1. Inside `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks` you have to set up `DIP_DATA_ROOT` such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
 
 1. Inside your home directory on your local machine, create `.storm` folder (do
 not forget full stop at the beginning). Copy `INSTALL_DIR/resources/storm.yaml`
@@ -23,7 +23,7 @@ parameters relevant for Cluster Mode, such as Storm Master node etc. You will ne
 Then, run the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squall_cluster.sh ../test/squall/confs/cluster/1G_hyracks_parallel
+    ./squall_cluster.sh ../test/squall/confs/cluster/1G_hyracks
 
 This time you will not obtain the result at command line, rather you will get you command prompt back as soon as the topology is submitted to the cluster. You can monitor the execution of your topology at <http://STORM_UI_SERVER:8080>. Here you can find various information such as information about active topologies and the number of tuples sent between Spouts and Bolts. Unfortunately, you can monitor your topology only in Cluster Mode.
 
@@ -37,7 +37,7 @@ Storm has only limited support for presenting errors in a web interface, so you 
 
 The result has to be as follows:
 
-    The result for topology `username_1G_hyracks_parallel`
+    The result for topology `username_1G_hyracks`
     Component OPERATOR0:
     Iteration 1500000:
     FURNITURE = 299461
