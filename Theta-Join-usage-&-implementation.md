@@ -67,7 +67,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	
 	ValueSpecification value10 = new ValueSpecification(_doubleConv,10);
 	ColumnReference colLineitemsInequality = new ColumnReference(_doubleConv, 1);
-	Multiplication mult = new Multiplication(_doubleConv, value10, colLineitemsInequality);
+	Multiplication mult = new Multiplication(value10, colLineitemsInequality);
 	ColumnReference colOrdersInequality = new ColumnReference(_doubleConv, 1);
 	ComparisonPredicate inequalityPredicate = new ComparisonPredicate(ComparisonPredicate.LESS_OP, mult, colOrdersInequality);
 	
@@ -82,7 +82,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	//-------------------------------------------------------------------------------------
 	
 	AggregateOperator sumAgg =
-			new AggregateSumOperator(_doubleConv, new ColumnReference(_doubleConv, 0), conf);
+			new AggregateSumOperator(new ColumnReference(_doubleConv, 0), conf);
 	
 	
 	// JOIN
