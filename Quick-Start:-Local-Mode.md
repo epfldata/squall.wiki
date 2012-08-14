@@ -16,7 +16,7 @@ Now we will present the steps for running one of the provided queries:
 Installation is now completed. The following commands run Squall:
 
     cd $INSTALL_DIR/bin
-    ./squall_local.sh ../test/squall/confs/local/0.01G_hyracks_ncl_serial
+    ./squall_local.sh ../test/squall/confs/local/0_01G_hyracks_ncl
 
 If everything is set up correctly, you will get something like this:
 
