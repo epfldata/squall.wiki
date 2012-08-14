@@ -6,7 +6,7 @@ The installation steps are as follows:
 
 1. Install Storm on the cluster. For more information, please consult [Setting up a Storm cluster](https://github.com/nathanmarz/storm/wiki/Setting-up-a-Storm-cluster).
 
-1. You need to download Storm from <https://github.com/downloads/nathanmarz/storm/storm-0.7.0.zip> and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.7.0/` is a valid path. Please note that you *have to*  use this version of Storm in order for Squall to run.
+1. You need to download Storm from <https://github.com/downloads/nathanmarz/storm/storm-0.8.0.zip> and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.8.0/` is a valid path. Please note that you *have to*  use this version of Storm in order for Squall to run.
 
 1. Inside `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks` you have to set up `DIP_DATA_ROOT` such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
 
