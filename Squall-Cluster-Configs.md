@@ -1,4 +1,4 @@
-We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks_parallel`:
+We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks`:
 
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
@@ -50,7 +50,7 @@ We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/c
     STORAGE_COLD_START true
     MEMORY_SIZE_MB 4096
 
-Config file `1G_hyracks_parallel` is the same as in `0.1G_hyracks_ncl_serial`, except:
+Config file `1G_hyracks` is the same as in `0_01G_hyracks_ncl`, except:
 
 1. `DIP_DISTRIBUTED` is set to true.
 
