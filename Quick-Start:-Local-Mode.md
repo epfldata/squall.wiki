@@ -2,7 +2,7 @@ This section is a tutorial for installing Squall/Storm on your local machine.
 
 First you need to download a Squall archive file from [here](https://github.com/epfldata/squall/zipball/master). Then, you have to extract the archive to a directory of your choice. In the further text, we will refer to this directory as `INSTALL_DIR`.
 
-You can find SQL example queries in the `INSTALL_DIR/testing/squall/sql_queries`
+You can find SQL example queries in the `INSTALL_DIR/test/squall/sql_queries`
 directory. There you can find [TPC-H](http://www.tpc.org/tpch/) Q3, Q5, Q7, Q8, Q9 and Q10 as well as the Hyracks query (a query over TPC-H schema from [1]). If you want to write other queries for the same schema, make sure you consulted [Supported features](https://github.com/epfldata/squall/wiki/Supported-features). You can also write queries over some other schema, which you have to specify in source code in package `sql.schema`.
 
 Now we will present the steps for running one of the provided queries:
