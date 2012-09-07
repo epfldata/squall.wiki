@@ -1,10 +1,10 @@
 ### I want to use a Java environment. Is it possible?
 
-Yes, it is. First, you need to download Storm from <https://github.com/downloads/nathanmarz/storm/storm-0.8.0.zip> and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.8.0/` is a valid path. Please note that you *have to*  use this version of Storm in order for Squall to run. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `INSTALL_DIR/src`, reference to the following set of jars (exactly in this order):
+Yes, it is. First, you need to download Storm from <https://github.com/downloads/nathanmarz/storm/storm-0.8.1.zip> and extract it to `INSTALL_DIR`, such that `INSTALL_DIR/storm-0.8.1/` is a valid path. Please note that you *have to*  use this version of Storm in order for Squall to run. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `INSTALL_DIR/src`, reference to the following set of jars (exactly in this order):
 
-1. all the jar files inside `INSTALL_DIR/storm-0.8.0/lib`
+1. all the jar files inside `INSTALL_DIR/storm-0.8.1/lib`
 
-2. `INSTALL_DIR/storm-0.8.0/storm-0.8.0.jar`
+2. `INSTALL_DIR/storm-0.8.1/storm-0.8.1.jar`
 
 3. all the jar files from `INSTALL_DIR/contrib`
 
