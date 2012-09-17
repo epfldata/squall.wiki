@@ -1,4 +1,4 @@
-We will explain the content of a config file on `INSTALL_DIR/test/squall/local/confs/0_01G_hyracks_ncl`:
+We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/local/0_01G_hyracks_ncl`:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
