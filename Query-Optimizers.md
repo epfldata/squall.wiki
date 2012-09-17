@@ -6,9 +6,8 @@ There are two INDEX optimizers:
 
 In both cases, parallelism is generated using the position of a component in the hierarchy, and not by using cardinality information.
 
-<!--- Comment: First two optimizers are same, one of them should be without PAR, I think. -->
 There are several NAME optimizers:
 * NAME_MANUAL_PAR_LEFTY: Both query plan and parallelism is manually specified. 
-* NAME_MANUAL_PAR_LEFTY: Query plan is explicitly specified, as well as total parallelism for spouts.
+* NAME_MANUAL_COST_LEFTY: Query plan is explicitly specified, as well as total parallelism for spouts.
 * NAME_RULE_LEFTY: Query plan is built such that the smallest component which can be joined is joined first. Total parallelism of sources also has to be specified.
 * NAME_COST_LEFTY: Query plan is built using Selinger-style optimization along using cardinality estimation. Pruning is based on minimum number of workers necessary for the same subplan. Total parallelism of sources also has to be specified.
