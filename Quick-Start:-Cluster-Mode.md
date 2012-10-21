@@ -10,10 +10,7 @@ The installation steps are as follows:
 
 1. Inside `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks` you have to set up `DIP_DATA_ROOT` such that reflects the path to your TPC-H databases on the cluster. If you want, you can also set `DIP_TOPOLOGY_NAME_PREFIX`, but this is not mandatory. It is used for distinguishing different users possibly running the same query at the same time on the cluster.
 
-1. Inside your home directory on your local machine, create `.storm` folder (do
-not forget full stop at the beginning). Copy `INSTALL_DIR/resources/storm.yaml`
-to `~/.storm`. `~` refers to your home directory. This file contains Storm
-parameters relevant for Cluster Mode, such as Storm Master node etc. You will need to change this file if you are not using EPFL cluster.
+1. If you are outside EPFL, you need to change ~/.storm/storm.yaml. If you are at EPFL, this is done automatically by the install script. This file contains Storm parameters relevant for Cluster Mode, such as Storm Master node etc.
 
 1. From a local machine, you have to copy `INSTALL_DIR/resources/storm.yaml` on two locations on each node on the cluster:
 
