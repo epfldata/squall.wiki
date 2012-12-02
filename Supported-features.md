@@ -7,12 +7,11 @@ Regarding UDFs, we have YearFromDate pre-built. For the others, the source code 
 
 # Ongoing work
 * API for exposing the results in an online fashion (currently, the results are updated as a tuple arrives, but only the final result is written to a file)
+* Nested queries
 
 # Limitations
 
 * The query optimizer does not recognize Oracle SQL syntax (in which the TPCH queries are originally written), rather it supports only ANSI SQL syntax.
-
-* Nested queries are currently not supported.
 
 * SQL syntax. Currently, we do not recognize the following clauses: IN, BETWEEN, LIKE, EXISTS, HAVING, CASE, WHEN, CONCAT, MATCHES. Some of these can be rewritten using already implemented clauses. For example, `R.A BETWEEN 10 AND 20` can be transformed to `(R.A >= 10) AND (R.A <=20)`.
 
