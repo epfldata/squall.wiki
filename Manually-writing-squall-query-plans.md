@@ -11,7 +11,7 @@ We will demonstrate running Squall on manually-specified query plans on hyracks 
 You can run Squall in Local Mode:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_local.sh ..test/squall_plan_runner/confs/local/0_01G_hyracks
+    ./squall_local.sh PLAN_RUNNER ..test/squall_plan_runner/confs/local/0_01G_hyracks
 
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
 the output goes to console. First, Storm produces some output. You can safely
@@ -44,7 +44,7 @@ In `INSTALL_DIR/test/squall_plan_runner/confs` you can find more examples of con
 appropriate size on your machine and then run the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_local.sh $CONFIG_FILE_PATH
+    ./squall_local.sh PLAN_RUNNER $CONFIG_FILE_PATH
 
 where $CONFIG_FILE_PATH is an absolute or relative path to a config file.
 
@@ -162,12 +162,12 @@ We will illustrate the procedure with `INSTALL_DIR/test/squall_plan_runner/confs
 You can run Squall with the following commands:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_cluster.sh ../test/squall_plan_runner/confs/cluster/1G_hyracks
+    ./squall_cluster.sh PLAN_RUNNER ../test/squall_plan_runner/confs/cluster/1G_hyracks
 
 You can run Squall in Cluster Mode with some other config file:
 
     cd $INSTALL_DIR/bin
-    ./squall_plan_runner_cluster.sh $CONFIG_FILE_PATH
+    ./squall_cluster.sh PLAN_RUNNER $CONFIG_FILE_PATH
 
 where `CONFIG_FILE_PATH` is a path to a config file. You can also write config files from scratch. Keep in mind that for any config file you are going to use which use different database size, you have to specify `DIP_DATA_PATH` properly.
 
