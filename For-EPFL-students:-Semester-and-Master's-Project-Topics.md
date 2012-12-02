@@ -1,4 +1,3 @@
-
 ### Nested queries
 
 It is very hard to support nested queries in online context efficiently without approximation techniques. Assume we have a query
@@ -25,7 +24,7 @@ This includes implementing two join strategies:
 ### Sharing computation on nodes
 We don't need to assign a new node for different processing over the same tuple set. For example, we might have the a query addressing a single relation multiple times (by using aliases). We can use a single node to perform processing necessary for all the relation addressing. This can be implemented by attaching multiple independent operator chains on a single component. A self-join is an interesting use-case. Sharing is possible on any component, not only on data sources. The system could support executing multiple queries at the same time by sharing as many as possible components. Relevant papers: QPipe: A simultaneously pipelined relational query engine, SharedDB: Killing One Thousand Queries With One Stone, Performance Prediction for Concurrent Database Workloads.
 
-### Failure-resistance
+### Fault Tolerance
 Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
 ### Combine batch and online processing
