@@ -11,3 +11,4 @@ There are several NAME optimizers:
 * NAME_MANUAL_COST_LEFTY: Query plan is explicitly specified, as well as total parallelism for spouts.
 * NAME_RULE_LEFTY: Query plan is built such that the smallest component which can be joined is joined first. Total parallelism of sources also has to be specified.
 * NAME_COST_LEFTY: Query plan is built using Selinger-style optimization along using cardinality estimation. Pruning is based on minimum number of workers necessary for the same subplan. Total parallelism of sources also has to be specified.
+* NAME_MANUAL_BATCHING: Query plan is optimizer for latency. Batch size for each component is set by the optimizer.
