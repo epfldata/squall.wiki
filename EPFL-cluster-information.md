@@ -29,7 +29,7 @@ Now use ssh to create a directory `~/.ssh` as user teamX (instead of 'X', put yo
 
     local@local:~> for blade in {1..10}
     > do
-    > ssh teamX@icdatasrv$blade mkdir -p .ssh
+    > ssh teamX@icdatasrv$blade 'mkdir -p .ssh'
     > done
 
 Finally append local's new public key to `teamX@icdatasrv[1-10]:.ssh/authorized_keys` and enter your password one last time per blade:
