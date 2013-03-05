@@ -14,7 +14,7 @@ TPC-H databases of different sizes as well (1G, 2G, 4G, 6G, 8G and 10G).
 ### Can I access the cluster outside EPFL?
 Yes, by using VPN. More information can be found at <http://network.epfl.ch/en/Intranet%20access%20outside%20EPFL/Home/>.
 
-### How to avoid entering password 88 times each time I run `graspOutput.sh`?
+### How to avoid entering password 220 times each time I run `graspOutput.sh`?
 In order not to enter your password each time you run `graspOutput.sh`, you have to create and use a pair of private/public \verb|ssh| keys. Run all the following sets of commands from *your local machine*. First, we need to backup existing keys:
 
     cd ~/.ssh
