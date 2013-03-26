@@ -28,18 +28,24 @@ There is a large, conceptually static database or data warehouse and we want to 
 * Combined with preaggregation, it reduces the size of data structures, and possibly the total number of nodes in a topology.
 
 ### Broad ideas
-* Support analytics operators outside SQL, i.e. for data mining or machine learning. Related papers/systems: 
-** J. Cohen, B. Dolan, M. Dunlap, J. Hellerstein, C. Welton, "MAD skills: new analysis practices for big data", VLDB 2009.
-** C. Engle, A. Lupher, R. Xin, M. Zaharia, M. Franklin, S. Shenker, I. Stoica, "Shark: Fast Data Analysis Using Coarse-grained Distributed Memory", SIGMOD 2012.
-** Apache Mahout. Scalable data mining and machine learning. http://mahout.apache.org/.
-** MOA Massive Online Analysis. Real Time Analytics for Data Streams. http://moa.cms.waikato.ac.nz/
-** The R project for statistical computing. http://www.r-project.org.
+Support analytics operators outside SQL, i.e. for data mining or machine learning. Related papers/systems: 
+* J. Cohen, B. Dolan, M. Dunlap, J. Hellerstein, C. Welton, "MAD skills: new analysis practices for big data", VLDB 2009.
+* C. Engle, A. Lupher, R. Xin, M. Zaharia, M. Franklin, S. Shenker, I. Stoica, "Shark: Fast Data Analysis Using Coarse-grained Distributed Memory", SIGMOD 2012.
+* Apache Mahout. Scalable data mining and machine learning. http://mahout.apache.org/.
+* MOA Massive Online Analysis. Real Time Analytics for Data Streams. http://moa.cms.waikato.ac.nz/
+* The R project for statistical computing. http://www.r-project.org.
 
 ## References
 [1] P. Upadhyaya, Y. Kwon and M. Balazinska "A Latency and Fault-Tolerance Optimizer for Online Parallel Query Plans", SIGMOD 2011
+
 [2] A. Okcan and M. Riedewald, "[Processing Theta-Joins using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)"
+
 [3] J. Hwang, S. Cha, U. Cetintemel, S. Zdonik, "Borealis-R: A Replication-Transparent Stream Processing System for Wide-Area Monitoring Applications", SIGMOD 2008
+
 [4] M. Balazinska, H. Balakrishnan, S. Madden, M. Stonebraker, "Fault-tolerance in the Borealis Distributed Stream Processing System", SIGMOD 2005
+
 [5] M. Shah, J. Hellerstein, E. Brewer: "Highly Available, Fault-Tolerant, Parallel Dataflows", SIGMOD 2004
+
 [6] J. Hwang, Y. Xing, U. Cetintemel, S. Zdonik, "A cooperative, Self-Configuring High Availability Solution for Stream Processing", ICDE 2007
+
 [7] D. Ongaro, S. Rumble, R. Stutsman, J. Ousterhout, M. Rosenblum, "Fast Crash Recovery in RAMCloud", SOSP 2011
