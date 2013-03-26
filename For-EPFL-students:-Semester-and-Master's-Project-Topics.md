@@ -7,7 +7,7 @@ The solution which fits better is from FTOpt [1]. This paper defines a protocol 
 * parallel recovery, akin to [6] and RAMCloud [7].
 
 ### Incremental processing for iterative algorithms
-Previously, Google implemented PageRank algorithm in MapReduce. This induced huge latencies in showing recent changes in web in Google Search. Nowadays, Google uses Colossus for incremental processing of PageRank. It is not open-source, but some information can be found on web: http://www.wired.com/wiredenterprise/2012/07/google-colossus/.
+Previously, Google implemented PageRank algorithm in MapReduce. This induced huge latencies in showing recent changes in web in Google Search. Nowadays, Google uses [Colossus](http://www.wired.com/wiredenterprise/2012/07/google-colossus/) for incremental processing of PageRank. Google Colossus is not open-source.
 
 ### Different Join Strategies
 This includes implementing two join strategies: 
@@ -42,7 +42,7 @@ Support analytics operators outside SQL, i.e. for data mining or machine learnin
 ## References
 [1] P. Upadhyaya, Y. Kwon and M. Balazinska "A Latency and Fault-Tolerance Optimizer for Online Parallel Query Plans", SIGMOD 2011
 
-[2] A. Okcan and M. Riedewald, "[Processing Theta-Joins using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)"
+[2] A. Okcan and M. Riedewald, [Processing Theta-Joins using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)
 
 [3] J. Hwang, S. Cha, U. Cetintemel, S. Zdonik, "Borealis-R: A Replication-Transparent Stream Processing System for Wide-Area Monitoring Applications", SIGMOD 2008
 
