@@ -29,6 +29,7 @@ There is a large, conceptually static database or data warehouse and we want to 
 
 ### Broad ideas
 Support analytics operators outside SQL, i.e. for data mining or machine learning. Related papers/systems: 
+* J. Lin, A. Kolcz, "Large-scale machine learning at twitter", SIGMOD 2012
 * J. Cohen, B. Dolan, M. Dunlap, J. Hellerstein, C. Welton, "MAD skills: new analysis practices for big data", VLDB 2009.
 * C. Engle, A. Lupher, R. Xin, M. Zaharia, M. Franklin, S. Shenker, I. Stoica, "Shark: Fast Data Analysis Using Coarse-grained Distributed Memory", SIGMOD 2012.
 * Apache Mahout. Scalable data mining and machine learning. http://mahout.apache.org/.
