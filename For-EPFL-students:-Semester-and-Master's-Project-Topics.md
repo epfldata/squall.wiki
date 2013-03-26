@@ -1,12 +1,17 @@
 ### Fault Tolerance
-Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
+Currently, if a tuple fails, whole topology has to be restarted. Storm offers some fault-tolerance primitives to guarantee exactly-once semantics, but it is extremely inefficient, because it it transaction-based. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
+
+The solution which fits better is from FTOpt [1]. This paper defines a protocol which guarantees exactly-once semantics, and it works with multiple fault-tolerance strategies. The goal of this project is to implement the protocol and several fault-tolerance strategies:
+* rollback recovery (upstream backup, materializing state/output or diskless checkpointing) as described in FTOpt [1],
+* active replication, akin to Borealis-R [3], Borealis [4], Flux [5],
+* parallel recovery, akin to [6] and RAMCloud [7].
 
 ### Different Join Strategies
 This includes implementing two join strategies: 
 * **Star joins.** A multi-way star join can be implemented within a single component by using referential partitioning. For example, CUSTOMER-ORDDER-LINEITEM join from TPC-H schema consists of two joins CUSTOMER-ORDER, and ORDER-LINEITEM, both having 1:n relationship. The only requirement is that there is a way (or component) which knows which orderkey belongs to which custkey.
 * **Merge join.** If tuples arrive in the sorted order from both relations we will join, we can perform merge-join in an online fashion. For example, this is satisfied for LINEITEM and ORDERS relations from TPC-H. When you join all the tuples with some key `x`, you can safely delete all the tuples from the both relations with the key less than `x`. Thus, merge join requires much less space than a hash-based join. However, we have to be careful when parallelizing the operator over multiple nodes, such that the tuples with the same join key still go to the same node.
 * **Hash Merge Join.** More information: Hash-Merge Join: A Non-blocking Join Algorithm for Producing Fast and Early Join Results, ICDE, 2004.
-* **Broadcast join.** If one relation is very small and can fit in memory, it makes sense to broadcast it across all the nodes performing the join. For a small period of time while the smaller relation is broadcasted the join will produce no result tuples, but it pays off in saving storage. Namely, no tuples from the bigger relation need to be saved. Similarly to "Processing Theta-Join using MapReduce" [1], we can uniformly partition load from the bigger relation to a set of nodes performing join, regardless of the join keys. Relevant papers: Early hash join: a configurable algorithm for the efficient and early production of join results, R. Lawrence, VLDB 05.
+* **Broadcast join.** If one relation is very small and can fit in memory, it makes sense to broadcast it across all the nodes performing the join. For a small period of time while the smaller relation is broadcasted the join will produce no result tuples, but it pays off in saving storage. Namely, no tuples from the bigger relation need to be saved. Similarly to "Processing Theta-Join using MapReduce" [2], we can uniformly partition load from the bigger relation to a set of nodes performing join, regardless of the join keys. Relevant papers: Early hash join: a configurable algorithm for the efficient and early production of join results, R. Lawrence, VLDB 05.
 
 ### Data stream processing
 Data arrives in streaming fashion; the state of the system is part of the recently seen data (say, a sliding or tumbling window over the stream), and we do queries over the stream using window semantics. A similar system: Esper(streaming SQL over storm) https://github.com/nathanmarz/storm/wiki/DSLs-and-multilang-adapters. More information: J Kang, J F Naughton, S D Viglas: Evaluating Window Joins over Unbounded Streams, ICDE 2003.
@@ -26,5 +31,10 @@ There is a large, conceptually static database or data warehouse and we want to 
 * Support analytics operators outside SQL, i.e. for data mining or machine learning.
 
 ## References
-
-[1] A. Okcan and M. Riedewald, "[Processing Theta-Joins using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)"
+[1] P. Upadhyaya, Y. Kwon and M. Balazinska "A Latency and Fault-Tolerance Optimizer for Online Parallel Query Plans", SIGMOD 2011
+[2] A. Okcan and M. Riedewald, "[Processing Theta-Joins using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf)"
+[3] J. Hwang, S. Cha, U. Cetintemel, S. Zdonik, "Borealis-R: A Replication-Transparent Stream Processing System for Wide-Area Monitoring Applications", SIGMOD 2008
+[4] M. Balazinska, H. Balakrishnan, S. Madden, M. Stonebraker, "Fault-tolerance in the Borealis Distributed Stream Processing System", SIGMOD 2005
+[5] M. Shah, J. Hellerstein, E. Brewer: "Highly Available, Fault-Tolerant, Parallel Dataflows", SIGMOD 2004
+[6] J. Hwang, Y. Xing, U. Cetintemel, S. Zdonik, "A cooperative, Self-Configuring High Availability Solution for Stream Processing", ICDE 2007
+[7] D. Ongaro, S. Rumble, R. Stutsman, J. Ousterhout, M. Rosenblum, "Fast Crash Recovery in RAMCloud", SOSP 2011
