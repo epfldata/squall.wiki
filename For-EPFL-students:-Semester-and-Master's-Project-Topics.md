@@ -1,8 +1,5 @@
-### Approximation techniques
-There is a large, conceptually static database or data warehouse and we want to evaluate a query on it and see a continuously improving approximation of the query result, ideally with error bounds, while the computation of the query result is executing. Typically, the data would be read out of the database and fed into the Storm topology in random order to allow us to compute error bounds using statistical machinery. This can be done by randomly reshuffling database entries within a file _before_ starting the Storm topology. In that case, a scan at query processing time will be very efficient. However, for large databases, the reshuffling time might be unacceptable high, so a solution might be to do sampling in an online fashion. To be able to take representative samples, distinct parts of a file has to be accessed. On the other hand, a disk access per tuple would be very expensive. The fact that a single database file could be read in parallel aggravates the problem further.
-
-### Data stream processing
-Data arrives in streaming fashion; the state of the system is part of the recently seen data (say, a sliding or tumbling window over the stream), and we do queries over the stream using window semantics. A similar system: Esper(streaming SQL over storm) https://github.com/nathanmarz/storm/wiki/DSLs-and-multilang-adapters. More information: J Kang, J F Naughton, S D Viglas: Evaluating Window Joins over Unbounded Streams, ICDE 2003.
+### Fault Tolerance
+Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
 ### Different Join Strategies
 This includes implementing two join strategies: 
@@ -11,16 +8,19 @@ This includes implementing two join strategies:
 * **Hash Merge Join.** More information: Hash-Merge Join: A Non-blocking Join Algorithm for Producing Fast and Early Join Results, ICDE, 2004.
 * **Broadcast join.** If one relation is very small and can fit in memory, it makes sense to broadcast it across all the nodes performing the join. For a small period of time while the smaller relation is broadcasted the join will produce no result tuples, but it pays off in saving storage. Namely, no tuples from the bigger relation need to be saved. Similarly to "Processing Theta-Join using MapReduce" [1], we can uniformly partition load from the bigger relation to a set of nodes performing join, regardless of the join keys. Relevant papers: Early hash join: a configurable algorithm for the efficient and early production of join results, R. Lawrence, VLDB 05.
 
-### Sharing computation on nodes
-We don't need to assign a new node for different processing over the same tuple set. For example, we might have the a query addressing a single relation multiple times (by using aliases). We can use a single node to perform processing necessary for all the relation addressing. This can be implemented by attaching multiple independent operator chains on a single component. A self-join is an interesting use-case. Sharing is possible on any component, not only on data sources. The system could support executing multiple queries at the same time by sharing as many as possible components. Relevant papers: QPipe: A simultaneously pipelined relational query engine, SharedDB: Killing One Thousand Queries With One Stone, Performance Prediction for Concurrent Database Workloads.
+### Data stream processing
+Data arrives in streaming fashion; the state of the system is part of the recently seen data (say, a sliding or tumbling window over the stream), and we do queries over the stream using window semantics. A similar system: Esper(streaming SQL over storm) https://github.com/nathanmarz/storm/wiki/DSLs-and-multilang-adapters. More information: J Kang, J F Naughton, S D Viglas: Evaluating Window Joins over Unbounded Streams, ICDE 2003.
 
-### Fault Tolerance
-Currently, if a tuple fails, whole topology has to be restarted. Transactional spouts along with Kafka might solve offers transactional properties, which are necessary for exactly-once logic. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
+### Sharing computation on nodes
+We don't need to assign a separate node for different processing over the same tuple set. For example, we might have the a query addressing a single relation multiple times (for example, by using aliases), and applying different operators over it. We can use a single node to perform all the necessary processing for all a relation. This can be implemented by attaching multiple independent operator chains on a single component. A self-join is an interesting use-case. Sharing is possible on any component, not only on data sources. The system could support executing multiple queries at the same time by sharing as many components as possible. Relevant papers: QPipe: A simultaneously pipelined relational query engine, SIGMOD 2005, SharedDB: Killing One Thousand Queries With One Stone, VLDB 2012, Performance Prediction for Concurrent Database Workloads, SIGMOD 2011 and How to price shared optimizations in the cloud, VLDB 2012.
+
+### Approximation techniques
+There is a large, conceptually static database or data warehouse and we want to evaluate a query on it and see a continuously improving approximation of the query result, ideally with error bounds, while the computation of the query result is executing. Typically, the data would be read out of the database and fed into the Storm topology in random order to allow us to compute error bounds using statistical machinery. This can be done by randomly reshuffling database entries within a file _before_ starting the Storm topology. In that case, a scan at query processing time will be very efficient. However, for large databases, the reshuffling time might be unacceptable high, so a solution might be to do sampling in an online fashion. To be able to take representative samples, distinct parts of a file has to be accessed. On the other hand, a disk access per tuple would be very expensive. The fact that a single database file could be read in parallel aggravates the problem further. Relevant papers: Continuous sampling for online aggregation over multiple queries, SIGMOD 2010.
 
 ### Combine batch and online processing
 * Batch tuple processing/sending saves network traffic.
 * Amenable for nested queries.
-* Combined with preaggregation, it reduces the size of data structures, and possibly total number of nodes in a topology.
+* Combined with preaggregation, it reduces the size of data structures, and possibly the total number of nodes in a topology.
 
 ### Broad ideas
 * Support analytics operators outside SQL, i.e. for data mining or machine learning.
