@@ -29,11 +29,11 @@ There is a large, conceptually static database or data warehouse and we want to 
 
 ### Broad ideas
 * Support analytics operators outside SQL, i.e. for data mining or machine learning. Related papers/systems: 
-* J. Cohen, B. Dolan, M. Dunlap, J. Hellerstein, C. Welton, "MAD skills: new analysis practices for big data", VLDB 2009.
-* C. Engle, A. Lupher, R. Xin, M. Zaharia, M. Franklin, S. Shenker, I. Stoica, "Shark: Fast Data Analysis Using Coarse-grained Distributed Memory", SIGMOD 2012.
-* Apache Mahout. Scalable data mining and machine learning. http://mahout.apache.org/.
-* MOA Massive Online Analysis. Real Time Analytics for Data Streams. http://moa.cms.waikato.ac.nz/
-* The R project for statistical computing. http://www.r-project.org.
+** J. Cohen, B. Dolan, M. Dunlap, J. Hellerstein, C. Welton, "MAD skills: new analysis practices for big data", VLDB 2009.
+** C. Engle, A. Lupher, R. Xin, M. Zaharia, M. Franklin, S. Shenker, I. Stoica, "Shark: Fast Data Analysis Using Coarse-grained Distributed Memory", SIGMOD 2012.
+** Apache Mahout. Scalable data mining and machine learning. http://mahout.apache.org/.
+** MOA Massive Online Analysis. Real Time Analytics for Data Streams. http://moa.cms.waikato.ac.nz/
+** The R project for statistical computing. http://www.r-project.org.
 
 ## References
 [1] P. Upadhyaya, Y. Kwon and M. Balazinska "A Latency and Fault-Tolerance Optimizer for Online Parallel Query Plans", SIGMOD 2011
