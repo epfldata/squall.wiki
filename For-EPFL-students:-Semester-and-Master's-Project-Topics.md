@@ -6,6 +6,9 @@ The solution which fits better is from FTOpt [1]. This paper defines a protocol 
 * active replication, akin to Borealis-R [3], Borealis [4], Flux [5],
 * parallel recovery, akin to [6] and RAMCloud [7].
 
+### Incremental processing for iterative algorithms
+Previously, Google implemented PageRank algorithm in MapReduce. This induced huge latencies in showing recent changes in web in Google Search. Nowadays, Google uses Colossus for incremental processing of PageRank. It is not open-source, but some information can be found on web: http://www.wired.com/wiredenterprise/2012/07/google-colossus/.
+
 ### Different Join Strategies
 This includes implementing two join strategies: 
 * **Star joins.** A multi-way star join can be implemented within a single component by using referential partitioning. For example, CUSTOMER-ORDDER-LINEITEM join from TPC-H schema consists of two joins CUSTOMER-ORDER, and ORDER-LINEITEM, both having 1:n relationship. The only requirement is that there is a way (or component) which knows which orderkey belongs to which custkey.
