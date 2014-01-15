@@ -19,7 +19,9 @@ This includes implementing several join strategies:
      * Hash-Merge Join: A Non-blocking Join Algorithm for Producing Fast and Early Join Results, ICDE, 2004.
 
 ### Data stream processing
-Data arrives in streaming fashion; the state of the system is part of the recently seen data (say, a sliding or tumbling window over the stream), and we do queries over the stream using window semantics. A similar system: [Esper](https://github.com/nathanmarz/storm/wiki/DSLs-and-multilang-adapters)(streaming SQL over storm). More information: J Kang, J F Naughton, S D Viglas: Evaluating Window Joins over Unbounded Streams, ICDE 2003.
+Data arrives in streaming fashion; the state of the system is part of the recently seen data (say, a sliding or tumbling window over the stream), and we do queries over the stream using window semantics. A similar system: [Esper](https://github.com/nathanmarz/storm/wiki/DSLs-and-multilang-adapters)(streaming SQL over storm). More information: 
+* J Kang, J F Naughton, S D Viglas: Evaluating Window Joins over Unbounded Streams, ICDE 2003.
+* A Das, J Gehrke, M Riedewald: Approximate Join Processing over Data Streams, SIGMOD 2003.
 
 ### Sharing computation on nodes
 We don't need to assign a separate node for different processing over the same tuple set. For example, we might have the a query addressing a single relation multiple times (for example, by using aliases), and applying different operators over it. We can use a single node to perform all the necessary processing for all a relation. This can be implemented by attaching multiple independent operator chains on a single component. A self-join is an interesting use-case. Sharing is possible on any component, not only on data sources. The system could support executing multiple queries at the same time by sharing as many components as possible. Relevant papers: QPipe: A simultaneously pipelined relational query engine, SIGMOD 2005, SharedDB: Killing One Thousand Queries With One Stone, VLDB 2012, Performance Prediction for Concurrent Database Workloads, SIGMOD 2011 and How to price shared optimizations in the cloud, VLDB 2012.
