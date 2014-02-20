@@ -16,7 +16,7 @@ executing concurrently at multiple nodes. Our version of Hash Ripple Join provid
 In addition to the Hash Ripple Join, the latest version of Squall includes an implementation of the Theta-Join algorithm presented in our paper "Scalable and Adaptive Online Joins" [3]. The main advantage of Theta-Join is that by design, it allows any kind of join, not only equijoins. The tuples are indeed distributed among the nodes in a random way, while respecting a certain mapping that ensures that two joining tuples are sent to the same nodes. The Theta-Join implementation is also more performant when source data are skewed. To reduce its lookup time, Squall's implementation of ThetaJoin uses indexes that are built on the fly, based on the join condition. For example: having two relations R(A,B,C) and S(C,D,E) and the following join condition : R.C = S.C AND 3*R.A < S.D
 In such case, hash-indexes are created on R.C and S.C and B+Tree indexes are created on R.A and S.D. Each new arriving tuple is stored in the corresponding index for future lookup and the indexes are updated.
 
-Squall is a main-memory system. However, we are currently working on a secondary storage implementation.
+Squall is a hybrid main-memory/disk-based system.
 
 Last, but not the least, Squall is a Java program which uses Storm’s Java libraries.
 
