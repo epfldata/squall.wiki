@@ -5,6 +5,7 @@ The solution which fits better is from FTOpt [1]. This paper defines a protocol 
 * rollback recovery (upstream backup, materializing state/output or diskless checkpointing) as described in FTOpt [1],
 * active replication, akin to Borealis-R [3], Borealis [4], Flux [5],
 * parallel recovery, akin to [6] and RAMCloud [7].
+* this paper is not about fault-tolerance, but it can be turned out in a very scalable one [8]
 
 ### Incremental processing for iterative algorithms
 Previously, Google implemented PageRank algorithm in MapReduce. This induced huge latencies in showing recent changes in web in Google Search. Nowadays, Google uses [Colossus](http://www.wired.com/wiredenterprise/2012/07/google-colossus/) for incremental processing of PageRank. Google Colossus is not open-source.
@@ -57,3 +58,5 @@ Support analytics operators outside SQL, i.e. for data mining or machine learnin
 [6] J. Hwang, Y. Xing, U. Cetintemel, S. Zdonik, "A cooperative, Self-Configuring High Availability Solution for Stream Processing", ICDE 2007
 
 [7] D. Ongaro, S. Rumble, R. Stutsman, J. Ousterhout, M. Rosenblum, "Fast Crash Recovery in RAMCloud", SOSP 2011
+
+[8] J. Li, K. Tufte, V. Shkapenyuk, V. Papadimos, T. Johnson, D. Maier. Out-of-Order Processing: A New Architecture for High-Performance Stream Systems, VLDB 2008
