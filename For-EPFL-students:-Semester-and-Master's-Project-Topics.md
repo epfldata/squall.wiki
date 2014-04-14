@@ -1,5 +1,5 @@
 ### Fault Tolerance
-Currently, if a tuple fails, whole topology has to be restarted. Storm offers some fault-tolerance primitives to guarantee exactly-once semantics, but it is extremely inefficient, because it it transaction-based. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
+Currently, if a tuple fails, whole topology has to be restarted. Storm offers some fault-tolerance primitives to guarantee exactly-once semantics, but it is extremely inefficient, because it is transaction-based. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
 The solution which fits better is from FTOpt [1]. This paper defines a protocol which guarantees exactly-once semantics, and it works with multiple fault-tolerance strategies. The goal of this project is to implement the protocol and several fault-tolerance strategies:
 * rollback recovery (upstream backup, materializing state/output or diskless checkpointing) as described in FTOpt [1],
