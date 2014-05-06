@@ -1,3 +1,14 @@
+### Click-stream and funnel analytics
+The idea is to express click-stream and funnel analytics in SQL and run in it Squall to boost productivity. 
+Related papers:
+* YSmart: Yet Another SQL-to-MapReduce Translator, ICDCS 2011, by Facebook
+* The Unified Logging Infrastructure for Data Analytics at Twitter, VLDB 2012
+
+For more details, please contact us.
+
+### Run Squall on a real dataset, and compare the join implementations
+E.g. Sloan Digital Sky Survey (SDSS). Data is available at http://www.sdss3.org/dr10/data_access/. It was mentioned as reference [19] in [A Non-blocking Parallel Spatial Join Algorithm, ICDE 2002](http://pages.cs.wisc.edu/~gangluo/spatialjoin.pdf).
+
 ### Fault Tolerance
 Currently, if a tuple fails, whole topology has to be restarted. Storm offers some fault-tolerance primitives to guarantee exactly-once semantics, but it is extremely inefficient, because it is transaction-based. More information can be found [here](https://groups.google.com/forum/?fromgroups#!topic/storm-user/BId3hZrpX8w).
 
