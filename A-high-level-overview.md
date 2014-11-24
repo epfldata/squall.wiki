@@ -13,8 +13,11 @@ since materializations are stored as hash tables containing join condition value
 as the key. This algorithm is essentially a version of Hash Ripple Join [2]
 executing concurrently at multiple nodes. Our version of Hash Ripple Join provide a correct result for tuples seen so far (tuples which fully propagated). In contrast to its traditional counterpart, our version does not do sampling of the input tuples, nor it provides error estimates, yet it processes them as they arrive.
 
-In addition to the Hash Ripple Join, the latest version of Squall includes an implementation of the Theta-Join algorithm presented in our paper "Scalable and Adaptive Online Joins" [3]. The main advantage of Theta-Join is that by design, it allows for arbitrary user defined join predicates and not only equijoins. The tuples are indeed distributed among the nodes in a random way, while respecting a certain mapping that ensures that two joining tuples are sent to the same nodes. The Theta-Join implementation is also more performant when data value distributions are skewed. To reduce its lookup time, Squall's implementation of ThetaJoin uses indexes that are built on the fly, based on the join condition. For example: having two relations R(A,B,C) and S(C,D,E) and the following join condition : R.C = S.C AND 3*R.A < S.D
-In such case, hash-indexes are created on R.C and S.C and B+Tree indexes are created on R.A and S.D. Each new arriving tuple is stored in the corresponding index for future lookup and the indexes are updated.
+In addition to the Hash Ripple Join, the latest version of Squall includes an implementation of the Theta-Join algorithm presented in our paper "Scalable and Adaptive Online Joins" [3]. The main advantage of Theta-Join is that by design, it allows for arbitrary user defined join predicates and not only equijoins. The tuples are indeed distributed among the nodes in a random way, while respecting a certain mapping that ensures that two joining tuples are sent to the same nodes. The Theta-Join implementation is also more performant when data value distributions are skewed. To reduce its lookup time, Squall's implementation of ThetaJoin uses indexes that are built on the fly, based on the join condition. For example: having two relations ```R(A,B,C)``` and ```S(C,D,E)``` and the following join condition:
+```sql
+R.C = S.C AND 3*R.A < S.D
+```
+In such case, hash-indexes are created on ```R.C``` and ```S.C``` and B+Tree indexes are created on ```R.A``` and ```S.D```. Each new arriving tuple is stored in the corresponding index for future lookup and the indexes are updated.
 
 Squall is a hybrid main-memory/disk-based system, that is, it can operate out of core.
 
