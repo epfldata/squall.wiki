@@ -1,9 +1,8 @@
 Squall aims to support online analytics expressed in SQL. "Online" means that the final result is constantly updated as new tuples arrive into the system. At each step, the system represents an eventually consistent and correct query result for all the tuples seen so far. In contrast to batch processing, all the components are active and are processing tuples all the time. In other words, data is not processed in batches and there is no stage that waits for the completion of its precursor stage.
 
-The Squall engine is meant to support three kinds of
-query processing problems:
+The Squall engine is meant to support three kinds of query processing problems:
 
-1.  Online stream processing: data arrives in streaming fashion; the
+1.  [Online stream processing](http://en.wikipedia.org/wiki/Event_stream_processing): data arrives in streaming fashion; the
 state of the system is part of the recently seen data (e.g. a sliding
 or tumbling window over the stream), and we compute queries over the stream
 through window semantics.
