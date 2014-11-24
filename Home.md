@@ -8,22 +8,24 @@ Squall is an online query processing engine built on top of [Storm](https://gith
 - [x] Continuous load balance and adaptation to data skew.
 - [x] Usage: An API for arbitrary SQL query processing or a frontend query processor that parses SQL to a storm topology.
 - [x] Throughput rates of upto Millions of tuples/second and latencies of milliseconds on a 16 machine cluster. Scalable to large cluster settings. Further details can be found in this [whitepaper](http://www.vldb.org/pvldb/vol7/p441-elseidy.pdf).
+- [x] Out-of-Core Processing: Can operate efficiently under limited memory resources through efficient disk based datastructures and indexes.
 - [ ] Elasticity: Scaling out according to the load.
-
-Squall is licensed under [Apache License v2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
 
 ### Documentation for users
 * [Rationale](https://github.com/epfldata/squall/wiki/Rationale)
-* [A high-level overview](https://github.com/epfldata/squall/wiki/A high-level overview)
-* [Supported features](https://github.com/epfldata/squall/wiki/Supported features)
+* [A High-Level Overview](https://github.com/epfldata/squall/wiki/A high-level overview)
+* [Supported Features](https://github.com/epfldata/squall/wiki/Supported features)
 * [Quick Start: Local Mode](https://github.com/epfldata/squall/wiki/Quick Start: Local Mode)
 * [Quick Start: Cluster Mode](https://github.com/epfldata/squall/wiki/Quick Start: Cluster Mode)
 
 ### Documentation for developers
-* [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall query plans vs Storm topologies)
-* [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually writing Squall query plans)
-* [Theta-Join usage & implementation](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation)
+* [Squall Query Plans vs Storm Topologies](https://github.com/epfldata/squall/wiki/Squall query plans vs Storm topologies)
+* [Manually Writing Squall Query Plans](https://github.com/epfldata/squall/wiki/Manually writing Squall query plans)
+* [Theta-Join Usage & Implementation](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation)
 
 ### Contributing to Squall
 We'd love to have your help in making Squall better. If you're interested, please communicate with us your suggestions and get your name to the [Contributors](https://github.com/epfldata/squall/wiki/Contributors) list.
 All questions and suggestions are welcomed at aleksandar.vitorovic at epfl dot ch.
+
+### License
+Squall is licensed under [Apache License v2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
