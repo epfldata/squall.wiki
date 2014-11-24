@@ -25,7 +25,6 @@ Squall is licensed under [Apache License v2.0](http://www.apache.org/licenses/LI
 * [Theta-Join usage & implementation](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation)
 * [EPFL cluster information](https://github.com/epfldata/squall/wiki/EPFL cluster information)
 
-All questions and suggestions are welcomed at aleksandar.vitorovic at epfl dot ch.
-
 ### Contributing to Squall
 We'd love to have your help in making Squall better. If you're interested, please communicate with us your suggestions and get your name to the [Contributors](https://github.com/epfldata/squall/wiki/Contributors) list.
+All questions and suggestions are welcomed at aleksandar.vitorovic at epfl dot ch.
