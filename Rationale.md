@@ -1,12 +1,12 @@
-Squall aims to support online analytics expressed in SQL. “Online“ means that the final result is constantly updated as new tuples arrive in the system. At each step, the system represents an eventually correct query result for the tuples seen so far. In contrast to batch processing, all the components are active and processing tuples all the time. In other words, data is not processed in waves and there is no stage that waits for the completion of its precursor stage.
+Squall aims to support online analytics expressed in SQL. "Online" means that the final result is constantly updated as new tuples arrive into the system. At each step, the system represents an eventually consistent and correct query result for all the tuples seen so far. In contrast to batch processing, all the components are active and are processing tuples all the time. In other words, data is not processed in batches and there is no stage that waits for the completion of its precursor stage.
 
-The Squall engine is meant to support, when ready, three kinds of
+The Squall engine is meant to support three kinds of
 query processing problems:
 
-1.  Data stream processing: data arrives in streaming fashion; the
-state of the system is part of the recently seen data (say, a sliding
-or tumbling window over the stream), and we do queries over the stream
-using window semantics.
+1.  Online stream processing: data arrives in streaming fashion; the
+state of the system is part of the recently seen data (e.g. a sliding
+or tumbling window over the stream), and we compute queries over the stream
+through window semantics.
 
 1.  Incremental query evaluation: We materialize a view (expressed as
 a query) of a database. Whenever an update to the database arrives, we
@@ -15,16 +15,18 @@ to avoid recomputing the view from scratch every time an update
 arrives.
 
 1.  [Online aggregation](http://en.wikipedia.org/wiki/Online_aggregation): There is a large, conceptually static database or data warehouse and we want to evaluate a query on it and see a
-continuously improving approximation of the query result, ideally with
-error bounds, while the computation of the query result is executing.
+continuously improving approximation of the query result --defined within
+confidence error bounds-- while the computation of the query result is executing.
 Typically, the data would be read out of the database and fed into the
-Storm topology in random order to allow us to compute error bounds
+Storm topology in random order to allow computing error bounds
 using statistical machinery (conceptually by sampling, but for
-performance reasons, in practice starting from a database whose
+performance reasons, in practice, the scheme starts with a database whose
 entries have been randomly reshuffled offline to allow for an
-efficient scan of it at query processing time). 
+efficient scan at query processing time). 
 
+<!---
 Currently, Squall neither supports query result approximation (specifically it does not provide error bounds as the result is being computed), nor window queries.
+-->
 
 To best of our knowledge, Squall is the first system to provide online processing across many nodes. For example, the state-of-the-art online aggregation system DBO [1] works only on a single node.
 
