@@ -23,7 +23,6 @@ Squall is licensed under [Apache License v2.0](http://www.apache.org/licenses/LI
 * [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall query plans vs Storm topologies)
 * [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually writing Squall query plans)
 * [Theta-Join usage & implementation](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation)
-* [EPFL cluster information](https://github.com/epfldata/squall/wiki/EPFL cluster information)
 
 ### Contributing to Squall
 We'd love to have your help in making Squall better. If you're interested, please communicate with us your suggestions and get your name to the [Contributors](https://github.com/epfldata/squall/wiki/Contributors) list.
