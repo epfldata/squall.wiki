@@ -7,50 +7,44 @@ This section is divided into two parts. The first part describes how query plans
 Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `stormComponents.ThetaJoinComponent`.
 
 Let's take a example query, based on [TPC-H](http://www.tpc.org/tpch/) schemas :
-
+```sql
     SELECT SUM(LINEITEM.EXTENDEDPRICE)
     FROM LINEITEM, ORDERS
     WHERE LINEITEM.ORDERKEY = ORDERS.ORDERKEY AND 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
-
+```
 
 The join condition is a conjunction of an equality and a comparison. This is typically a condition that can be handled by Theta-Join efficiently.
 
 The configurations files described in [1] can be used the same way but need a small addition. An estimated cardinality must be specified for _each table_ that is joined using Theta-Join in the query plan. If the query plan contains a Theta-Join from previously Theta-Joined tables, their estimated cardinality must be specified as well. This cardinality is used to generate the mapping described in [2] and achieve a good load balancing (details provided in the next section). Nevertheless, wrong values do not have significant impact on performance. If no estimate is available, it is better to underestimate the cardinality of a relation.
 
 Cardinality are specified with the following format :
-
+```bash
     TABLENAME_CARD <cardinality>
-
+```
 In our example, we have to specify the estimated cardinality for LINEITEM and ORDERS :
-
+```bash
     ORDERS_CARD 10000
     LINEITEM_CARD 10000
-
+```
 _If we wanted to use the result of this join in a second Theta-Join, we would specify the cardinality the following way :_
-
+```bash
     LINEITEM_ORDERS_CARD 100
-
+```
 
 We now present the corresponding Java query plan using `ThetaJoinComponent` :
-
+```java
 	ProjectOperator projectionLineitem = new ProjectOperator(new int[] { 0, 5 });
-	
 	DataSourceComponent relationLineitem = new DataSourceComponent(
 				"LINEITEM", 
 				dataPath + "lineitem" + extension,
 				_queryPlan)
 				.addOperator(projectionLineitem);
 	
-	// -------------------------------------------------------------------------------------
-	
-	ProjectOperator projectionOrders = new ProjectOperator(new int[] { 0, 3 });
-	
+	ProjectOperator projectionOrders = new ProjectOperator(new int[] { 0, 3 });	
 	DataSourceComponent relationOrders = new DataSourceComponent(
 				"ORDERS", 
 				dataPath + "orders" + extension,
 				_queryPlan).addOperator(projectionOrders);
-	
-	
 	
 	// LINEITEM.ORDERKEY = ORDERS.ORDERKEY
 	//-------------------------------------------------------------------------------------
@@ -94,7 +88,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 				_queryPlan).setJoinPredicate(overallJoinPredicate)
 				           .addOperator(new ProjectionOperator(new int[]{1}))
 				           .addOperator(sumAgg);
-
+```
 This example introduces the use of classes of packages `expressions` and `predicates`.
 The `expressions` package provides multiple classes to represent the standard operations (addition, substraction, multiplication) as well as `ValueSpecification` that is used to represent a constant.
 
