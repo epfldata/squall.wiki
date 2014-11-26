@@ -9,54 +9,56 @@ _Prerequisite:_ We assume that you already set up Squall such that it works with
 We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `INSTALL_DIR/test/squall_plan_runner/confs/local/0_01G_hyracks`. 
 
 You can run Squall in Local Mode:
-
+```bash
     cd $INSTALL_DIR/bin
     ./squall_local.sh PLAN_RUNNER ..test/squall_plan_runner/confs/local/0_01G_hyracks
-
+```
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
 the output goes to console. First, Storm produces some output. You can safely
 ignore messages of the form `Task 0_01G_hyracks-1-1333023576:1 timed out`.
 This kind of messages always occurs when a task is started.
 
 Then you will see something like:
-
+```bash
     ... TopologyKiller: Received EOF message from: 2
     ... TopologyKiller: 1 remaining
     ... TopologyKiller: Received EOF message from: 3
     ... TopologyKiller: 0 remaining
     ... TopologyKiller: Received EOF from all spouts. Killing cluster...
-
+```
 This shows the information about Spouts that have finished processing their
 input. When all Spouts are done, Squall/Storm produces the final result. In
 this case, it is:
-
+```bash
     All the tasks of the last component in total received 15000 tuples.
     FURNITURE = 3007 
     AUTOMOBILE = 2979 
     MACHINERY = 2536 
     BUILDING = 3706 
     HOUSEHOLD = 2772
-
+```
 Iteration refers to the number of tuples the last component (named `CUSTOMER_ORDERS`) received.
 
 In `INSTALL_DIR/test/squall_plan_runner/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
 `DIP_DATA_PATH` for that config file such that it points to a database of the
 appropriate size on your machine and then run the following commands:
-
+```bash
     cd $INSTALL_DIR/bin
     ./squall_local.sh PLAN_RUNNER $CONFIG_FILE_PATH
-
+```
 where $CONFIG_FILE_PATH is an absolute or relative path to a config file.
 
 The corresponding SQL for hyracks query is as follows:
 
+```sql
     SELECT C_MKTSEGMENT, COUNT(O_ORDERKEY)
     FROM CUSTOMER join ORDERS on C_CUSTKEY = O_CUSTKEY
     GROUP BY C_MKTSEGMENT
+```
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
 is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java` class):
-
+```java
     ProjectOperator projectionCustomer = new ProjectOperator(new int[]{0, 6});
     ArrayList<Integer> hashCustomer = new ArrayList<Integer>(Arrays.asList(0));
     DataSourceComponent relationCustomer = new DataSourceComponent(
@@ -64,8 +66,6 @@ is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java`
                                                          dataPath + "customer" + extension,
                                                          _queryPlan).addOperator(projectionCustomer)
                                                                     .setHashIndexes(hashCustomer);
-
-    //--------------------------------------------------------------------
 
     ProjectOperator projectionOrders = new ProjectOperator(new int[]{1});
     ArrayList<Integer> hashOrders = new ArrayList<Integer>(Arrays.asList(0));
@@ -75,20 +75,16 @@ is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java`
                                                          _queryPlan).addOperator(projectionOrders)
                                                                     .setHashIndexes(hashOrders);
 
-    //--------------------------------------------------------------------
-
     ArrayList<Integer> hashIndexes = new ArrayList<Integer>(Arrays.asList(1));
     EquiJoinComponent CUSTOMER_ORDERSjoin = new EquiJoinComponent(
                                                          relationCustomer,
                                                          relationOrders,
                                                          _queryPlan).setHashIndexes(hashIndexes);
 
-    //--------------------------------------------------------------------
-
     AggregateCountOperator agg = new AggregateCountOperator().setGroupByColumns(Arrays.asList(1));
     OperatorComponent oc = new OperatorComponent(CUSTOMER_ORDERSjoin, "COUNTAGG", _queryPlan)
                                                          .setOperator(agg);
-
+```
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
@@ -96,7 +92,7 @@ You need not to specify schema if you are writing query plans manually, because 
 Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `plan_runner.query_plans`. Their corresponding config files can be found in `INSTALL_DIR/test/squall_plan_runner/confs`.
 
 Now we discuss parameters inside a config file. Once more, we will use `0.01G_hyracks_serial` for illustration:
-
+```bash
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
     DIP_TOPOLOGY_NAME_PREFIX username
@@ -125,7 +121,7 @@ Now we discuss parameters inside a config file. Once more, we will use `0.01G_hy
     STORAGE_DIP_DIR /export/home/squalldata/storage 
     STORAGE_COLD_START true
     MEMORY_SIZE_MB 4096
-
+```
 `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode.
 `DIP_QUERY_NAME` must be case-insensitive equal to a query plan from `plan_runner.query_plans`
 package, without the “Plan” suffix at the end. For example, here we have a query
@@ -160,19 +156,19 @@ _Prerequisite:_ We assume that you already set up Squall such that it works with
 We will illustrate the procedure with `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
 
 You can run Squall with the following commands:
-
+```bash
     cd $INSTALL_DIR/bin
     ./squall_cluster.sh PLAN_RUNNER ../test/squall_plan_runner/confs/cluster/1G_hyracks
-
+```
 You can run Squall in Cluster Mode with some other config file:
-
+```bash
     cd $INSTALL_DIR/bin
     ./squall_cluster.sh PLAN_RUNNER $CONFIG_FILE_PATH
-
+```
 where `CONFIG_FILE_PATH` is a path to a config file. You can also write config files from scratch. Keep in mind that for any config file you are going to use which use different database size, you have to specify `DIP_DATA_PATH` properly.
 
 The config file `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks`) is presented here:
-
+```bash
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
     DIP_TOPOLOGY_NAME_PREFIX username
@@ -203,7 +199,7 @@ The config file `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks`) 
     STORAGE_DIP_DIR /export/home/squalldata/storage 
     STORAGE_COLD_START true
     MEMORY_SIZE_MB 4096
-
+```
 Now we explain the parameters which differs from their counterparts in Local
 Mode. `DIP_DISTRIBUTED` is set to true. The `DIP_NUM_PARALLELISM` reflects the
 maximum number of physical nodes you want to use. You cannot use more than
@@ -217,11 +213,11 @@ When you run Squall in Cluster Mode, it will return as soon as the topology is s
 
 Your topology will be killed after the final result is produced. You can also
 kill it explicitly:
-
+```bash
     storm kill myTopologyName
-
+```
 Now we are using 1GB database, so the correct result is:
-
+```bash
     The result for topology `username_1G_hyracks`
     Component COUNTAGG:
     Iteration 1500000:
@@ -230,7 +226,7 @@ Now we are using 1GB database, so the correct result is:
     MACHINERY = 298980
     HOUSEHOLD = 300147
     AUTOMOBILE = 297453
-
+```
 Storm by default does not write the final result anywhere, so we had to implement this in Squall. The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
 download all the output files. (If you are outside EPFL, you might need to change other parameters from the script as well.) You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `plan_runner.utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (currently set to 150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
 
