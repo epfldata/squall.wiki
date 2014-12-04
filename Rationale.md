@@ -2,8 +2,8 @@ Squall aims to support online analytics expressed in SQL. "Online" means that th
 
 The Squall engine is meant to support three kinds of query processing problems:
 
-1.  [Online stream processing](http://en.wikipedia.org/wiki/Event_stream_processing): data arrives in a streaming fashion; the state of the system is part of the recently seen data (e.g. a sliding
-or tumbling window over the stream) where continuous queries are computed over the stream
+1.  [Online stream processing](http://en.wikipedia.org/wiki/Event_stream_processing): data arrives in a streaming fashion. The state of the system is part of the recently seen data (e.g. time/count-based sliding
+or tumbling windows over the stream) where continuous queries are computed over the stream
 through window semantics.
 
 1.  [Incremental query evaluation](http://en.wikipedia.org/wiki/Incremental_computing): We materialize a view (expressed as a query) of a database. Whenever an update to the database arrives, we want to quickly refresh the materialized view. The challenge here is to avoid recomputing the view from scratch every time an update arrives.
