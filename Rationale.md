@@ -2,32 +2,26 @@ Squall aims to support online analytics expressed in SQL. "Online" means that th
 
 The Squall engine is meant to support three kinds of query processing problems:
 
-1.  [Online stream processing](http://en.wikipedia.org/wiki/Event_stream_processing): data arrives in streaming fashion; the
-state of the system is part of the recently seen data (e.g. a sliding
-or tumbling window over the stream), and we compute queries over the stream
+1.  [Online stream processing](http://en.wikipedia.org/wiki/Event_stream_processing): data arrives in a streaming fashion; the state of the system is part of the recently seen data (e.g. a sliding
+or tumbling window over the stream) where continuous queries are computed over the stream
 through window semantics.
 
-1.  [Incremental query evaluation](http://en.wikipedia.org/wiki/Incremental_computing): We materialize a view (expressed as
-a query) of a database. Whenever an update to the database arrives, we
-want to quickly refresh the materialized view. The challenge here is
-to avoid recomputing the view from scratch every time an update
-arrives.
+1.  [Incremental query evaluation](http://en.wikipedia.org/wiki/Incremental_computing): We materialize a view (expressed as a query) of a database. Whenever an update to the database arrives, we want to quickly refresh the materialized view. The challenge here is to avoid recomputing the view from scratch every time an update arrives.
 
 1.  [Online aggregation](http://en.wikipedia.org/wiki/Online_aggregation): There is a large, conceptually static database or data warehouse and we want to evaluate a query on it and see a
 continuously improving approximation of the query result --defined within
 confidence error bounds-- while the computation of the query result is executing.
 Typically, the data would be read out of the database and fed into the
 Storm topology in random order to allow computing error bounds
-using statistical machinery (conceptually by sampling, but for
+using statistical estimation theory tools (conceptually by sampling, but for
 performance reasons, in practice, the scheme starts with a database whose
 entries have been randomly reshuffled offline to allow for an
-efficient scan at query processing time). 
+efficient scan at query processing time). To best of our knowledge, Squall is the first system that permits support for online aggregation while processing across many nodes. For example, the state-of-the-art online aggregation system DBO [1] works only on a single node.
 
 <!---
 Currently, Squall neither supports query result approximation (specifically it does not provide error bounds as the result is being computed), nor window queries.
 -->
 
-To best of our knowledge, Squall is the first system to provide online processing across many nodes. For example, the state-of-the-art online aggregation system DBO [1] works only on a single node.
 
 ## References
 
