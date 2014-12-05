@@ -22,10 +22,10 @@ To reduce lookup time, Squall's implementation of Theta-Join uses indexes that a
 ```sql
 R.C = S.C AND 3*R.A < S.D
 ```
-In such case, hash-indexes are created on ```R.C``` and ```S.C``` and B+Tree indexes are created on ```R.A``` and ```S.D```. Each new arriving tuple is stored in the corresponding index for future lookup and the indexes are updated.
+In such case, hash-indexes are created on ```R.C``` and ```S.C``` and B+Trees (or binary trees) indexes are created on ```R.A``` and ```S.D```. Each new arriving tuple is stored in the corresponding index for future lookup and the indexes are updated continuously.
 
 ### Out of Core
-Squall is a hybrid main-memory/disk-based system, that is, it can operate out of core.
+Squall is a hybrid main-memory/disk-based system, that is, it can operate out-of-core. The current back-end storage engine for out of core computation is [Berkeley DB](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html)
 
 ## References
 
