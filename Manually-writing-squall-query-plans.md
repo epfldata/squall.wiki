@@ -56,6 +56,7 @@ The corresponding SQL for hyracks query is as follows:
     GROUP BY C_MKTSEGMENT
 ```
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
+
 For the SQL query we showed above, the corresponding query plan is presented below (this
 is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java` class):
 ```java
