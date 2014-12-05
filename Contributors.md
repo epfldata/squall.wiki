@@ -3,11 +3,11 @@
 * Aleksandar Vitorovic ([@avitorovic](http://github.com/avitorovic))
 * Mohammed El Saidy ([@ElSeidy](http://github.com/ElSeidy))
 * Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
-* Oliver Kennedy
-* Christoph Koch ([@epfldata](http://github.com/epfldata))
+* Christoph Koch ([@epfldata](http://github.com/christophkoch))
 
 ## Contributors
 
+* Oliver Kennedy
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
 * Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
 * Yannick Tapparel ([@ytappare](https://github.com/ytappare))
