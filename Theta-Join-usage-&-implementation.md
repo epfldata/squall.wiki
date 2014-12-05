@@ -53,16 +53,15 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	ColumnReference colLineitemsInequality = new ColumnReference(_doubleConv, 1);
 	Multiplication mult = new Multiplication(value10, colLineitemsInequality);
 	ColumnReference colOrdersInequality = new ColumnReference(_doubleConv, 1);
-	ComparisonPredicate inequalityPredicate = new ComparisonPredicate(ComparisonPredicate.LESS_OP,
-                                                                          mult, colOrdersInequality);
-	
+	ComparisonPredicate inequalityPredicate = new ComparisonPredicate(
+                                                      ComparisonPredicate.LESS_OP,
+                                                      mult, colOrdersInequality);
 		
 	// SUM(LINEITEM.EXTENDEDPRICE)
 	//-----------------------------------------------
 	
 	AggregateOperator sumAgg =
 			new AggregateSumOperator(new ColumnReference(_doubleConv, 0), conf);
-	
 	
 	// JOIN
 	//-----------------------------------------------
