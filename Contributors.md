@@ -2,11 +2,12 @@
 
 * Aleksandar Vitorovic ([@avitorovic](http://github.com/avitorovic))
 * Mohammed El Seidy ([@ElSeidy](http://github.com/ElSeidy))
-* Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
 * Christoph Koch ([@christophkoch](http://github.com/christophkoch))
 
 ## Contributors
 
+* Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
+* Abdallah Elguindy
 * Oliver Kennedy
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
 * Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
