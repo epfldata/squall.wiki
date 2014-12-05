@@ -47,24 +47,25 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 				_queryPlan).addOperator(projectionOrders);
 		
 	// 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
-	//-------------------------------------------------------------------------------------
+	//-----------------------------------------------
 	
 	ValueSpecification value10 = new ValueSpecification(_doubleConv,10);
 	ColumnReference colLineitemsInequality = new ColumnReference(_doubleConv, 1);
 	Multiplication mult = new Multiplication(value10, colLineitemsInequality);
 	ColumnReference colOrdersInequality = new ColumnReference(_doubleConv, 1);
-	ComparisonPredicate inequalityPredicate = new ComparisonPredicate(ComparisonPredicate.LESS_OP, mult, colOrdersInequality);
+	ComparisonPredicate inequalityPredicate = new ComparisonPredicate(ComparisonPredicate.LESS_OP,
+                                                                          mult, colOrdersInequality);
 	
 		
 	// SUM(LINEITEM.EXTENDEDPRICE)
-	//-------------------------------------------------------------------------------------
+	//-----------------------------------------------
 	
 	AggregateOperator sumAgg =
 			new AggregateSumOperator(new ColumnReference(_doubleConv, 0), conf);
 	
 	
 	// JOIN
-	//-------------------------------------------------------------------------------------
+	//-----------------------------------------------
 	
 	ThetaJoinComponent LINEITEMS_ORDERSjoin = new ThetaJoinComponent(
 				relationLineitem,
