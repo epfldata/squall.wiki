@@ -18,6 +18,7 @@ Squall is an online query processing engine built on top of [Storm](https://stor
 ### Documentation
 * [Rationale](https://github.com/epfldata/squall/wiki/Rationale)
 * [A High-Level Overview](https://github.com/epfldata/squall/wiki/A high-level overview)
+* [Stream Query Applications](https://github.com/epfldata/squall/wiki/Stream-Processing-Application)
 * [Supported Features](https://github.com/epfldata/squall/wiki/Supported features)
 * [Quick Start: Local Mode](https://github.com/epfldata/squall/wiki/Quick Start: Local Mode)
 * [Quick Start: Cluster Mode](https://github.com/epfldata/squall/wiki/Quick Start: Cluster Mode)
