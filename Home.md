@@ -15,14 +15,12 @@ Squall is an online query processing engine built on top of [Storm](https://gith
 - [ ] Elasticity: Scaling out according to the load.
 - [ ] DashBoard: Integrating support for real time visualizations.
 
-### Documentation for users
+### Documentation
 * [Rationale](https://github.com/epfldata/squall/wiki/Rationale)
 * [A High-Level Overview](https://github.com/epfldata/squall/wiki/A high-level overview)
 * [Supported Features](https://github.com/epfldata/squall/wiki/Supported features)
 * [Quick Start: Local Mode](https://github.com/epfldata/squall/wiki/Quick Start: Local Mode)
 * [Quick Start: Cluster Mode](https://github.com/epfldata/squall/wiki/Quick Start: Cluster Mode)
-
-### Documentation for developers
 * [Squall Query Plans vs Storm Topologies](https://github.com/epfldata/squall/wiki/Squall query plans vs Storm topologies)
 * [Manually Writing Squall Query Plans](https://github.com/epfldata/squall/wiki/Manually writing Squall query plans)
 * [Theta-Join Usage & Implementation](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation)
