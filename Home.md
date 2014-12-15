@@ -31,6 +31,7 @@ Squall is an online query processing engine built on top of [Storm](https://stor
 
 ### Contributing to Squall
 We'd love to have your help in making Squall better. If you're interested, please communicate with us your suggestions and get your name to the [Contributors](https://github.com/epfldata/squall/wiki/Contributors) list.
+Here is a [list](https://github.com/epfldata/squall/wiki/Project-Proposals) of some current interests we have. 
 All questions and suggestions are welcomed.
 
 ### License
