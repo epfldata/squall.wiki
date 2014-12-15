@@ -1,7 +1,7 @@
 The following is a list of potential projects to extend Squall. If you're interested or have additional proposals, please communicate with us your suggestions and get your name to the [Contributors list](https://github.com/epfldata/squall/wiki/Contributors).
 
  
-**Front-End:** The goal of this project is to make Squall interface more interactive and to improve connectivity to other important systems. This project includes 
+**Front-End:** The goal of this project is to make the Squall interface more interactive and to improve connectivity to other important systems. This project includes 
 - [ ] Adding more data sources, e.g., [Kafka](http://kafka.apache.org/) and [Kestrel](http://twitter.github.io/kestrel/)
 - [ ] adding support for reading from the [HDFS](hortonworks.com/hadoop/hdfs/)
 - [ ] An interesting feature is to allow stopping and resuming online processing using the [signals](https://github.com/ptgoetz/storm-signals) library.
