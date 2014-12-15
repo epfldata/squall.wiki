@@ -28,7 +28,7 @@ Squall is an online query processing engine built on top of [Storm](https://stor
 * Squall Configurations: [Local Mode Configurations](https://github.com/epfldata/squall/wiki/Squall-Local-Configs) and [Cluster Mode Configurations](https://github.com/epfldata/squall/wiki/Quick-Start:-Cluster-Mode)
 * [Code Recompilation](https://github.com/epfldata/squall/wiki/Recompilation)
 * [Troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting)
-* [Extension Proposals](https://github.com/epfldata/squall/wiki/Project-Proposals)
+* [Extension Proposals](https://github.com/epfldata/squall/wiki/Extension-Proposals)
 
 ### Contributing to Squall
 We'd love to have your help in making Squall better. If you're interested, please communicate with us your suggestions and get your name to the [Contributors](https://github.com/epfldata/squall/wiki/Contributors) list.
