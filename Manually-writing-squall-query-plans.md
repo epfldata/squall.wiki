@@ -63,11 +63,9 @@ is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java`
 Component relationCustomer = _queryBuilder.createDataSource("customer", conf)
     .add(new ProjectOperator(0, 6))
     .setOutputPartKey(0);
-// --------------------------------------------------------------------------
 Component relationOrders = _queryBuilder.createDataSource("orders", conf)
     .add(new ProjectOperator(1))
     .setOutputPartKey(0);
-// --------------------------------------------------------------------------
 _queryBuilder.createEquiJoin(relationCustomer, relationOrders)
     .add(new AggregateCountOperator(conf).setGroupByColumns(1));
 ```
