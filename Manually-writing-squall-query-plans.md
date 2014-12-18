@@ -61,15 +61,15 @@ For the SQL query we showed above, the corresponding query plan is presented bel
 is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java` class):
 ```java
 Component relationCustomer = _queryBuilder.createDataSource("customer", conf)
-.add(new ProjectOperator(0, 6))
-.setOutputPartKey(0);
+    .add(new ProjectOperator(0, 6))
+    .setOutputPartKey(0);
 // --------------------------------------------------------------------------
 Component relationOrders = _queryBuilder.createDataSource("orders", conf)
-.add(new ProjectOperator(1))
-.setOutputPartKey(0);
+    .add(new ProjectOperator(1))
+    .setOutputPartKey(0);
 // --------------------------------------------------------------------------
 _queryBuilder.createEquiJoin(relationCustomer, relationOrders)
-.add(new AggregateCountOperator(conf).setGroupByColumns(1));
+    .add(new AggregateCountOperator(conf).setGroupByColumns(1));
 ```
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
