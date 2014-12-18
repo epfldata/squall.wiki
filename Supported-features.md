@@ -3,7 +3,7 @@ Squall is mainly concerned with aggregation queries. It supports a wide range of
 * Specifying GROUP BY (for example in an aggregation) is possible not only by column, but also as a Projection over a tuple
 * DISTINCT can operate on multiple fields
 
-Regarding UDFs, we have YearFromDate pre-built. For the others, the source code needs to be changed.
+Squall recognizes ANSI SQL syntax. Regarding UDFs, we have YearFromDate pre-built. For the others, the source code needs to be changed.
 
 ## References
 
