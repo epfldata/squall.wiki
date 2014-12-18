@@ -8,7 +8,6 @@ directory. There you can find [TPC-H](http://www.tpc.org/tpch/) `Q3`, `Q5`, `Q7`
 Now we will present the steps for running one of the provided queries:
 
 1. Make sure that you have `Java 7` or later installed, and that it is on your system `PATH`. You can check both by running:
-
 ```bash
      java -version
 ```
