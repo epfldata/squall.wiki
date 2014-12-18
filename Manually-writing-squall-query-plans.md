@@ -72,7 +72,7 @@ Component relationOrders = _queryBuilder.createDataSource("orders", conf)
 _queryBuilder.createEquiJoin(relationCustomer, relationOrders)
 .add(new AggregateCountOperator(conf).setGroupByColumns(1));
 // -------------------------------------------------------------------------------------
-```java
+```
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
 
