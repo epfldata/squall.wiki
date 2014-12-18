@@ -7,7 +7,9 @@ directory. There you can find [TPC-H](http://www.tpc.org/tpch/) `Q3`, `Q5`, `Q7`
 
 Now we will present the steps for running one of the provided queries:
 
-1. Make sure that you have `Java 7` or later installed, and that it is on your system `PATH`. You can check both by running:
+1. Make sure that you have `Java 7` or later installed, and that it is on your system `PATH`. You can check both by running:```bash
+     java -version
+```
 
 1. Put the content of install directory (not the directory itself) somewhere on your local machine. The directory where you put it will be denoted as `INSTALL_DIR`. `INSTALL_DIR` now contains 6 directories inside (`bin`, `contrib`, `deploy`, `resources` , `src` and `test`). *Do not change directory structure. Otherwise scripts for installation/running would not work!*
 
