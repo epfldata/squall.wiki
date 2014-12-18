@@ -7,7 +7,7 @@ Storm offers us a possibility to specify `parallelism` (the number of physical n
 * assigns parallelism for each component
 * applies optimizations such as pushing down selections and projections
 
-[comment]: <> (In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does for batch processing.)
+[//]: # (In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does for batch processing.)
 
 ### Operators
 Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. All the operators works “on-the-fly”, as soon as a
