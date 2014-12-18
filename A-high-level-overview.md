@@ -2,10 +2,10 @@
 Squall is an online query processing tool built on top of [Storm](https://github.com/nathanmarz/storm). Similar to how Hive provides SQL syntax on top of Hadoop for doing batch processing, Squall executes SQL queries on top of Storm for doing online processing. Squall translates an SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), such that the query plan is executed as a Storm topology. 
 
 ### Query Optimizer
-We have implemented several query optimizers, including a rule- and cost-based optimizer. More information can be found at [Query Optimizers](https://github.com/epfldata/squall/wiki/Query-Optimizers).
-Storm offers us a possibility to specify `parallelism` (the number of physical nodes) for each component and interconnection among them. A component consists of one or more operators. Our query optimizer automatically:
-* assigns parallelism for each component
-* applies optimizations such as pushing down selections and projections
+The basic processing unit is _component_. Each component contains multiple operators and executes in parallel on multiple nodes. Our cost-based query optimizer automatically assigns operators to components, specifies the connection between components, and assigns the parallelism for each component. The optimizer 
+ensures efficient resource utilization and scalability. It aims to minimize latency and the number of machines used, and to maximize throughput. The key ideas are _universal producer-consumer balance_ (the balance holds among any two communicating machines) and _application batching_ (we programmatically set the batch sizes and we find a sweet spot between latency and throughput). The optimizer applies various optimizations on the query plan, which includes pushing down selections and projections. For convenience, we also provide a versions in which a user can specify manually parallelism and/or join ordering.
+
+Previous systems, including Microsoft Naiad, do not have SQL interface nor assign component parallelism automatically. The latter turns out to be a big problem: a small parallelism leads to overloading machines, which hurts both latency and throughput. Whereas, a big parallelism keeps machines idle, which is very important in cloud computing environments.
 
 [//]: # (In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does for batch processing.)
 
