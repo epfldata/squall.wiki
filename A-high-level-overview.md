@@ -6,7 +6,7 @@ The basic processing unit is _component_. Each component contains multiple opera
 
 The optimizer ensures efficient resource utilization and scalability. It aims to minimize latency and the number of machines used, and to maximize throughput. The key ideas are _Universal producer-consumer balance_ (the balance holds among any two communicating machines) and _Application-level batching_ (we programmatically set the batch sizes and we find a sweet spot between latency and throughput). The optimizer applies various optimizations on the query plan, which includes pushing down selections and projections. For convenience, we also provide versions of the optimizer in which a user can specify manually parallelism and/or join ordering.
 
-Previous systems, including Microsoft Naiad, do not have SQL interface nor assign component parallelism automatically. The latter turns out to be a big problem: a small parallelism leads to overloading machines, which hurts both latency and throughput. Whereas, a big parallelism keeps machines idle, which is very important in cloud computing environments.
+Existing systems for low-latency (tens of milliseconds) distributed processing, such as Microsoft Naiad, do not have SQL interface nor assign components' parallelisms automatically. The latter turns out to be a big problem: a small parallelism leads to overloading machines, which hurts both latency and throughput. Whereas, a big parallelism keeps machines idle, which is very important in cloud computing environments.
 
 [//]: # (In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does for batch processing.)
 
