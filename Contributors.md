@@ -10,6 +10,7 @@
 * Abdallah Elguindy
 * Oliver Kennedy
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
+* Diana-Andreea Popescu ([@dapopescu](https://github.com/dapopescu))
 * Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
 * Yannick Tapparel ([@ytappare](https://github.com/ytappare))
 * Michalis Zervos ([@mzervos](https://github.com/mzervos))
@@ -19,6 +20,7 @@
 * Gilles Cressier ([@cressier](http://github.com/cressier))
 * Romain Poiffaut ([@romainpoiffaut](http://github.com/romainpoiffaut))
 * Nithin George ([@kgeorgen](http://github.com/kgeorgen))
+* Ferhat Elmash ([@ferhatelmas](https://github.com/ferhatelmas))
 
 ## Acknowledgements
 
