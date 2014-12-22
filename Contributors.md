@@ -20,7 +20,7 @@
 * Gilles Cressier ([@cressier](http://github.com/cressier))
 * Romain Poiffaut ([@romainpoiffaut](http://github.com/romainpoiffaut))
 * Nithin George ([@kgeorgen](http://github.com/kgeorgen))
-* Ferhat Elmash ([@ferhatelmas](https://github.com/ferhatelmas))
+* Ferhat Elmas ([@ferhatelmas](https://github.com/ferhatelmas))
 
 ## Acknowledgements
 
