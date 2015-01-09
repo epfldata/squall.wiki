@@ -1,8 +1,8 @@
 This section is a tutorial for installing Squall/Storm on your local machine.
 
-First, download a Squall release from [here](https://github.com/epfldata/squall/releases) and extract the archive. This creates squall-$VERSION directory.
+First, download a Squall release from [here](https://github.com/epfldata/squall/releases) and extract the archive. This creates `squall-$VERSION` directory.
 
-SQL example queries over [TPC-H schema](http://www.tpc.org/tpch/) are available in the `squall-$VERSION/test/squall/sql_queries` directory, including `Q3`, `Q5`, `Q7`, `Q8`, `Q9` and `Q10` as well as the Hyracks query (a query over the TPC-H schema from [1]). The schema is specified as a txt file in squall-$VERSION/test/squall/schemas/tpch.txt. A user can also easily provide its own schema. Before writing your own queries, please consult [Supported features](https://github.com/epfldata/squall/wiki/Supported-features).
+SQL example queries over [TPC-H schema](http://www.tpc.org/tpch/) are available in the `squall-$VERSION/test/squall/sql_queries` directory, including `Q3`, `Q5`, `Q7`, `Q8`, `Q9` and `Q10` as well as the Hyracks query (a query over the TPC-H schema from [1]). The schema is specified as a txt file in `squall-$VERSION/test/squall/schemas/tpch.txt`. A user can also easily provide its own schema. Before writing your own queries, please consult [Supported features](https://github.com/epfldata/squall/wiki/Supported-features).
 
 Now we will present the steps for running one of the provided queries:
 
