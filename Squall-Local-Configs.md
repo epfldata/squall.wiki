@@ -1,4 +1,4 @@
-We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/local/0_01G_hyracks_ncl`:
+We will explain the content of a config file on `squall-$VERSION/test/squall/confs/local/0_01G_hyracks_ncl`:
 
     DIP_DISTRIBUTED false
     DIP_QUERY_NAME hyracks
@@ -51,7 +51,7 @@ We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/l
     STORAGE_COLD_START true
     MEMORY_SIZE_MB 4096
 
-In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `DIP_SQL_ROOT` (which is set to`INSTALL_DIR/test/squall/sql_queries/`). In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `INSTALL_DIR/test/squall/sql_queries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
+In order to distinguish parameters of Squall and Storm, we use prefix `DIP` for Squall, which is a shortcut for **D**istributed **I**ncremental **P**rocessing. `DIP_DISTRIBUTED` must be false to execute the query plan in Local mode. `DIP_QUERY_NAME` must correspond to a query from `DIP_SQL_ROOT` (which is set to`squall-$VERSION/test/squall/sql_queries/`). In this case, `DIP_QUERY_NAME = hyracks` corresponds to a SQL query from `squall-$VERSION/test/squall/sql_queries/hyracks.sql`. Topology name is built by concatenation of `DIP_TOPOLOGY_NAME_PREFIX` and `DIP_TOPOLOGY_NAME`.
 `DIP_TOPOLOGY_NAME_PREFIX` is there to distinguish different users.
 
 A database path is built by the concatenation of `DIP_DATA_ROOT`, `DIP_DB_SIZE` parameters and `G` string. We needed `DIP_DB_SIZE` separately because our optimizer uses this information for allocating parallelism for Storm components. 
@@ -78,7 +78,7 @@ result is written to a file. If you set this to false, your topology will execut
 forever, consuming resources that could be used by other topologies executing
 at the same time.
 
-Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. Please note that only 0.01-scalling factor TPC-H database is bundled in Squall. For generating TPC-H databases of different sizes, please consult [TPC-H documentation](http://www.tpc.org/tpch/). You can find more examples of config files in `INSTALL_DIR/test/squall/confs`, but for Local Mode only those in directory local are applicable. You can also write config files from scratch, but make sure you put them in `INSTALL_DIR/test/squall/confs/`. You can run Squall with arbitrary config file, as long as you specify the correct path to it:
+Thus, in order to change database size, we have to modify `DIP_DB_SIZE` parameter, and for changing the query we have to change `DIP_QUERY_NAME`. Please note that only 0.01-scalling factor TPC-H database is bundled in Squall. For generating TPC-H databases of different sizes, please consult [TPC-H documentation](http://www.tpc.org/tpch/). You can find more examples of config files in `squall-$VERSION/test/squall/confs`, but for Local Mode only those in directory local are applicable. You can also write config files from scratch, but make sure you put them in `squall-$VERSION/test/squall/confs/`. You can run Squall with arbitrary config file, as long as you specify the correct path to it:
 
-    cd $INSTALL_DIR/bin
+    cd squall-$VERSION/bin
     ./squall_local.sh $CONFIG_FILE_PATH
