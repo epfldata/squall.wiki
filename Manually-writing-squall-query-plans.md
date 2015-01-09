@@ -10,7 +10,7 @@ We will demonstrate running Squall on manually-specified query plans on hyracks 
 
 You can run Squall in Local Mode:
 ```bash
-    cd $squall-$VERSION/bin
+    cd squall-$VERSION/bin
     ./squall_local.sh PLAN_RUNNER ..test/squall_plan_runner/confs/local/0_01G_hyracks
 ```
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
