@@ -1,6 +1,6 @@
-### I want to use a Java environment. Is it possible?
+### How to use Java IDE?
 
-Yes, it is. First, you need to download Storm from [here](https://storm.apache.org/downloads.html) and extract it to `squall-$VERSION`, such that `squall-$VERSION/storm-0.9.2-incubating/` is a valid path. Please note that you *have to*  use this version or later of Storm in order for Squall to run. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `squall-$VERSION/src`, reference to the following set of jars (exactly in this order):
+Download Storm from [here](https://storm.apache.org/downloads.html) and extract it to `squall-$VERSION`, such that `squall-$VERSION/storm-0.9.2-incubating/` is a valid path. Please note that you *have to* use this version or later of Storm in order for Squall to run. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `squall-$VERSION/src` and reference to the following set of jars (exactly in this order):
 
 1. all the jar files inside `squall-$VERSION/storm-0.9.2-incubating/lib`
 
