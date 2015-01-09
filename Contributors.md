@@ -9,6 +9,7 @@
 * Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
 * Abdallah Elguindy
 * Oliver Kennedy
+* Amir Shaikhha ([@amirsh](http://github.com/amirsh))
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
 * Diana-Andreea Popescu ([@dapopescu](https://github.com/dapopescu))
 * Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
