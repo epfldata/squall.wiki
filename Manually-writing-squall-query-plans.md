@@ -6,11 +6,11 @@ many nodes. The same holds for presenting the final result.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Local Mode.
 
-We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `INSTALL_DIR/test/squall_plan_runner/confs/local/0_01G_hyracks`. 
+We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `squall-$VERSION/test/squall_plan_runner/confs/local/0_01G_hyracks`. 
 
 You can run Squall in Local Mode:
 ```bash
-    cd $INSTALL_DIR/bin
+    cd $squall-$VERSION/bin
     ./squall_local.sh PLAN_RUNNER ..test/squall_plan_runner/confs/local/0_01G_hyracks
 ```
 Now we will talk about an output of a Squall/Storm run. In Local mode, all
@@ -39,11 +39,11 @@ this case, it is:
 ```
 Iteration refers to the number of tuples the last component (named `CUSTOMER_ORDERS`) received.
 
-In `INSTALL_DIR/test/squall_plan_runner/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
+In `squall-$VERSION/test/squall_plan_runner/confs` you can find more examples of config files. In order to run Squall in Local Mode with some other config file, you must set
 `DIP_DATA_PATH` for that config file such that it points to a database of the
 appropriate size on your machine and then run the following commands:
 ```bash
-    cd $INSTALL_DIR/bin
+    cd squall-$VERSION/bin
     ./squall_local.sh PLAN_RUNNER $CONFIG_FILE_PATH
 ```
 where $CONFIG_FILE_PATH is an absolute or relative path to a config file.
@@ -58,7 +58,7 @@ The corresponding SQL for hyracks query is as follows:
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
-is actually a part of `INSTALL_DIR/src/plan_runner/query_plans/HyracksPlan.java` class):
+is actually a part of `squall-$VERSION/src/plan_runner/query_plans/HyracksPlan.java` class):
 ```java
 Component relationCustomer = _queryBuilder.createDataSource("customer", conf)
                                           .add(new ProjectOperator(0, 6))
@@ -73,7 +73,7 @@ _queryBuilder.createEquiJoin(relationCustomer, relationOrders)
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
 
-Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `plan_runner.query_plans`. Their corresponding config files can be found in `INSTALL_DIR/test/squall_plan_runner/confs`.
+Note that we do not have to perform any projections on the `CUSTOMER_ORDERS` join component. The output tuple does not contain CUSTKEY from the right parent, since it is already included (with the same value) from the left parent. A hash from a parent relation (CUSTOMER, ORDERS) refers to a position(s) in a tuple after projection is performed. The hash denotes the columns from a tuple that are join keys in the join component. You can find more query plan examples in the package `plan_runner.query_plans`. Their corresponding config files can be found in `squall-$VERSION/test/squall_plan_runner/confs`.
 
 Now we discuss parameters inside a config file. Once more, we will use `0.01G_hyracks_serial` for illustration:
 ```bash
@@ -137,21 +137,21 @@ chines.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Cluster Mode.
 
-We will illustrate the procedure with `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
+We will illustrate the procedure with `squall-$VERSION/test/squall_plan_runner/confs/cluster/1G_hyracks` config file. You have to set `DIP_DATA_PATH` such that it points to a 1-scalling factor TPC-H database on the cluster.
 
 You can run Squall with the following commands:
 ```bash
-    cd $INSTALL_DIR/bin
+    cd squall-$VERSION/bin
     ./squall_cluster.sh PLAN_RUNNER ../test/squall_plan_runner/confs/cluster/1G_hyracks
 ```
 You can run Squall in Cluster Mode with some other config file:
 ```bash
-    cd $INSTALL_DIR/bin
+    cd squall-$VERSION/bin
     ./squall_cluster.sh PLAN_RUNNER $CONFIG_FILE_PATH
 ```
 where `CONFIG_FILE_PATH` is a path to a config file. You can also write config files from scratch. Keep in mind that for any config file you are going to use which use different database size, you have to specify `DIP_DATA_PATH` properly.
 
-The config file `INSTALL_DIR/test/squall_plan_runner/confs/cluster/1G_hyracks`) is presented here:
+The config file `squall-$VERSION/test/squall_plan_runner/confs/cluster/1G_hyracks`) is presented here:
 ```bash
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
@@ -211,7 +211,7 @@ Now we are using 1GB database, so the correct result is:
     HOUSEHOLD = 300147
     AUTOMOBILE = 297453
 ```
-Storm by default does not write the final result anywhere, so we had to implement this in Squall. The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `INSTALL_DIR/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
+Storm by default does not write the final result anywhere, so we had to implement this in Squall. The final result is written by the nodes which executes the last component in the topology. In general, you need to aggregate the results from these nodes. However, in this example, the results are partitioned on the key, so the final value for a key is stored on a single node. You can simply use `squall-$VERSION/bin/graspOutput.sh`, modify `MACHINE` parameter inside the file such that it reflects your cluster account, and
 download all the output files. (If you are outside EPFL, you might need to change other parameters from the script as well.) You can run the script as soon as the status of the topology in the web interface is set to “KILLED”. By the way, web interface keeps the statistics for killed topology for the number of seconds specified in `plan_runner.utilities.SystemParameters.MESSAGE_TIMEOUT_SECS` (currently set to 150 seconds). If you want to dedicate a node for collecting the final result, please consult [Squall query plans vs Storm topologies](https://github.com/epfldata/squall/wiki/Squall-query-plans-vs-Storm-topologies), section _Can we write the result in the cluster on a single node?_.
 
 Storm has only limited support for presenting errors in a web interface, so you might use the same script for reading the logs and finding errors.
