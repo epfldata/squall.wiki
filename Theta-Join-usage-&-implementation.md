@@ -4,7 +4,7 @@ This section is divided into two parts. The first part describes how query plans
 
 ##Theta-Join query plans
 
-Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `stormComponents.ThetaJoinComponent`.
+Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `plan_runner.components.theta.ThetaJoinStaticComponent`.
 
 Let's take an example query, based on [TPC-H](http://www.tpc.org/tpch/) schemas :
 ```sql
