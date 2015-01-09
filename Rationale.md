@@ -16,13 +16,8 @@ Storm topology in random order to allow computing error bounds
 using statistical estimation theory tools (conceptually by sampling, but for
 performance reasons, in practice, the scheme starts with a database whose
 entries have been randomly reshuffled offline to allow for an
-efficient scan at query processing time). To best of our knowledge, Squall is the first system that permits support for online aggregation while processing across many nodes. For example, the state-of-the-art online aggregation system DBO [1] works only on a single node.
+efficient scan at query processing time).
 
 <!---
 Currently, Squall neither supports query result approximation (specifically it does not provide error bounds as the result is being computed), nor window queries.
 -->
-
-
-## References
-
-[1] Christopher Jermaine, Subramanian Arumugam, Abhijit Pol, and Alin Dobra. 2007. Scalable approximate query processing with the DBO engine. In Proceedings of the 2007 ACM SIGMOD international conference on Management of data (SIGMOD '07). ACM, New York, NY, USA, 725-736.
