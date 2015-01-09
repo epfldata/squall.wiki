@@ -1,4 +1,4 @@
-We will explain the content of a config file on `INSTALL_DIR/test/squall/confs/cluster/1G_hyracks`:
+We will explain the content of a config file on `squall-$VERSION/test/squall/confs/cluster/1G_hyracks`:
 
     DIP_DISTRIBUTED true
     DIP_QUERY_NAME hyracks
@@ -60,13 +60,13 @@ Config file `1G_hyracks` is the same as in `0_01G_hyracks_ncl`, except:
 
 1. There is no `DIP_RESULT_ROOT`, because in Cluster Mode the results are not automatically merged and compared against a file.
 
-Thus, in order to change database size, only the `DIP_DB_SIZE` has to be changed, and for changing the query, we have to modify `DIP_QUERY_NAME`. You can find more examples of config files in `INSTALL_DIR/test/squall/confs`, or you can write new ones from scratch.
+Thus, in order to change database size, only the `DIP_DB_SIZE` has to be changed, and for changing the query, we have to modify `DIP_QUERY_NAME`. You can find more examples of config files in `squall-$VERSION/test/squall/confs`, or you can write new ones from scratch.
 
-Keep in mind that for in each config file you need to set `DIP_DATA_ROOT`. In addition, `DIP_QUERY_NAME` must correspond to a query from `INSTALL_DIR/test/squall/sql_queries/`.
+Keep in mind that for in each config file you need to set `DIP_DATA_ROOT`. In addition, `DIP_QUERY_NAME` must correspond to a query from `squall-$VERSION/test/squall/sql_queries/`.
 
 You can run Squall with a desired config file as follows:
 
-    cd $INSTALL_DIR/bin
+    cd squall-$VERSION/bin
     ./squall_cluster.sh $CONFIG_FILE_PATH
 
 where $CONFIG_FILE_PATH is relative or full path to a config file. 
