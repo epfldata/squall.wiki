@@ -1,10 +1,10 @@
-_Prerequisite_ : the content of this page is a continuation of [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) and is based on the concepts detailed in it. Theta-Join concepts are presented in the publication from A. Okcan and M. Riedewald [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf) [1] and briefly described in our [Squall overview](https://github.com/epfldata/squall/wiki/A%20high-level%20overview).
+_Prerequisite_ : the content of this page is a continuation of [Imperative Squall interface](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface) and is based on the concepts detailed in it. Theta-Join concepts are presented in the publication from A. Okcan and M. Riedewald [Processing Theta-Join using MapReduce](http://www.ccs.neu.edu/home/mirek/papers/2011-SIGMOD-ParallelJoins.pdf) [1] and briefly described in our [Squall overview](https://github.com/epfldata/squall/wiki/A%20high-level%20overview).
 
 This section is divided into two parts. The first part describes how query plans using Theta-Join can be written, more specifically how join conditions are specified, as it is the main difference compared to the standard hash-join. The second part provides explanation on how Theta-Join is implemented in Squall.
 
 ##Theta-Join query plans
 
-Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Manually writing Squall query plans](https://github.com/epfldata/squall/wiki/Manually%20writing%20Squall%20query%20plans) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `plan_runner.components.theta.ThetaJoinStaticComponent`.
+Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Imperative Squall interface](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `plan_runner.components.theta.ThetaJoinStaticComponent`.
 
 Let's take an example query, based on [TPC-H](http://www.tpc.org/tpch/) schemas :
 ```sql
