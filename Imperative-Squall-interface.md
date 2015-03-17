@@ -1,6 +1,6 @@
 Squall translates SQL queries to query plans. You can also write Squall plans by hand. Squall already contains several manually-specified query plans: TPC-H Q3, Q4, Q5, Q7, Q8, Q9 and Q10.
 
-## Manually specifying query plans: Local Mode
+## Imperative Squall interface: Local Mode
 As usual, testing code in local mode is way better than in a cluster environment. Namely, in local mode all the errors go to the standard output/error, whereas in cluster mode one has to search for errors across
 many nodes. The same holds for presenting the final result.
 
@@ -60,15 +60,12 @@ The corresponding SQL for hyracks query is as follows:
 For the SQL query we showed above, the corresponding query plan is presented below (this
 is actually a part of `squall-$VERSION/src/plan_runner/query_plans/HyracksPlan.java` class):
 ```java
-Component relationCustomer = _queryBuilder.createDataSource("customer", conf)
-                                          .add(new ProjectOperator(0, 6))
-                                          .setOutputPartKey(0);
-Component relationOrders  = _queryBuilder.createDataSource("orders", conf)
-                                          .add(new ProjectOperator(1))
-                                          .setOutputPartKey(0);
-_queryBuilder.createEquiJoin(relationCustomer, relationOrders)
-                                          .add(new AggregateCountOperator(conf)
-                                          .setGroupByColumns(1));
+Component customer = new DataSourceComponent("customer", conf)
+                            .add(new ProjectOperator(0, 6));
+Component orders = new DataSourceComponent("orders", conf)
+                            .add(new ProjectOperator(1));
+Component custOrders = new EquiJoinComponent(customer, 0, orders, 0)
+                            .add(new AggregateCountOperator(conf).setGroupByColumns(1));
 ```
 
 You need not to specify schema if you are writing query plans manually, because the system refer to a column using an absolute position (index) within a tuple.
@@ -131,7 +128,7 @@ result is written to a file. If you set this to false, your topology will execut
 forever, consuming resources that could be used by other topologies executing
 at the same time. 
 
-## Manually specifying query plans: Cluster Mode
+## Imperative Squall interface: Cluster Mode
 Other than for reading logs, you do not need to ssh to any of the cluster ma-
 chines.
 
