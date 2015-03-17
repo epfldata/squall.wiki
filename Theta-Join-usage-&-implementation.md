@@ -4,7 +4,7 @@ This section is divided into two parts. The first part describes how query plans
 
 ##Theta-Join query plans
 
-Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Imperative Squall interface](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface) [1]. There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `plan_runner.components.theta.ThetaJoinStaticComponent`.
+Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Imperative Squall interface](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface). There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `plan_runner.components.theta.ThetaJoinStaticComponent`.
 
 Let's take an example query, based on [TPC-H](http://www.tpc.org/tpch/) schemas :
 ```sql
@@ -15,7 +15,7 @@ Let's take an example query, based on [TPC-H](http://www.tpc.org/tpch/) schemas 
 
 The join condition is an inequality predicate which is cannot be evaluated by traditional key partitioning as in equi-joins. This is typically a condition that can be handled by Theta-Join efficiently.
 
-The configurations files described in [1] can be used the same way but need a small addition. An estimated cardinality must be specified for _each table_ that is joined using Theta-Join in the query plan. If the query plan contains a Theta-Join from previously Theta-Joined tables, their estimated cardinality must be specified as well. This cardinality is used to generate the mapping described in [2] and achieve a good load balancing (details provided in the next section). Nevertheless, wrong values do not have significant impact on performance. If no estimate is available, it is better to underestimate the cardinality of a relation.
+The configurations files from before can be used the same way but need a small addition. An estimated cardinality must be specified for _each table_ that is joined using Theta-Join in the query plan. If the query plan contains a Theta-Join from previously Theta-Joined tables, their estimated cardinality must be specified as well. This cardinality is used to generate the mapping described in [1] and achieve a good load balancing (details provided in the next section). Nevertheless, wrong values do not have significant impact on performance. If no estimate is available, it is better to underestimate the cardinality of a relation.
 
 Cardinality are specified with the following format :
 ```bash
