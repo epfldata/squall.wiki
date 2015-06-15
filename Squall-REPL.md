@@ -2,7 +2,7 @@ The functional frontend provides a Scala REPL (read-eval-print loop) that allows
 
 This will launch a console and automatically import and setup Squall. After compiling and packaging, you should see something like this:
 
-```
+```scala
 [info] Starting scala interpreter...
 [info] 
 
@@ -29,7 +29,7 @@ scala>
 
 As an example, we can type the [Hyracks Query](https://github.com/epfldata/squall/blob/master/squall-functional/src/main/scala/ch/epfl/data/squall/api/scala/queries/ScalaHyracksPlan.scala) and submit it.
 
-```
+```scala
 scala> val customers = Source[Customer]("customer").map { t => (t.custkey, t.mktsegment) }
 customers: ch.epfl.data.squall.api.scala.Stream.Stream[(Int, String)] = MappedStream(Source(customer),<function1>)
 
@@ -56,3 +56,5 @@ plan: ch.epfl.data.squall.query_plans.QueryBuilder = ch.epfl.data.squall.query_p
 ```
 
 The plan can be submitted with `submit(plan)`. This will use the configuration in `~/.storm/storm.yaml` to connect to the cluster and submit the query plan. At this moment it is not possible to run the REPL queries in local mode.
+
+The REPL is not limited to the functional frontend: you can import and use the imperative interface to build the plan and submit it in the same way.
