@@ -1,4 +1,4 @@
-The functional frontend provides a Scala REPL (read-eval-print loop) that allows to interactively construct query plans. The REPL is based on the sbt console mode, and can be started from the main Squall directory with `sbt "functional\console"`.
+The functional frontend provides a Scala REPL (read-eval-print loop) that allows to interactively construct query plans. The REPL is based on the sbt console mode, and can be started from the main Squall directory, where `build.sbt` is placed, with `sbt "functional\console"` on Windows or `sbt functional/console` on Linux/OSX.
 
 This will launch a console and automatically import and setup Squall. After compiling and packaging, you should see something like this:
 
