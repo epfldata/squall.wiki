@@ -43,18 +43,51 @@ scala> val agg = join.groupByKey(x => 1, _._1._2)
 agg: ch.epfl.data.squall.api.scala.Stream.TailStream[((Int, String), Int),String,Int] = GroupedStream(JoinedStream(MappedStream(Source(customer),<function1>),MappedStream(Source(orders),<function1>),<function1>,<function1>),<function1>,<function1>)
 
 scala> val plan = agg.execute(conf)
-43473 [run-main-0] INFO  ch.epfl.data.squall.storage.BasicStore - SquallStorage: Initializing store of size 4096 MB with UniqStoreId: Store#1
-43476 [run-main-0] INFO  ch.epfl.data.squall.storage.AggregationStorage - Initialized Aggregation Storage with uniqId = Store#1
-Reached Joined Stream
-Reached Mapped Stream
-Reached Source
-   adding operator: ch.epfl.data.squall.api.scala.operators.ScalaMapOperator@69247047
-Reached Mapped Stream
-Reached Source
-   adding operator: ch.epfl.data.squall.api.scala.operators.ScalaMapOperator@29ad8fdb
 plan: ch.epfl.data.squall.query_plans.QueryBuilder = ch.epfl.data.squall.query_plans.QueryBuilder@3450e6b9
 ```
 
-The plan can be submitted with `submit(plan)`. This will use the configuration in `~/.storm/storm.yaml` to connect to the cluster and submit the query plan. At this moment it is not possible to run the REPL queries in local mode.
+# Submitting
+## Local mode
+To submit the plan in local mode, you can use `submitLocal(plan)`. This will return a Map that will be filled with the results concurrently.
 
+```scala
+scala> submitLocal(plan)
+res1: java.util.Map[String,String] = {}
+```
+
+As you can see, it is empty at the beginning. If you wait a few seconds you can start seeing the results.
+
+```scala
+scala> res1
+res2: java.util.Map[String,String] = {MACHINERY=2536, AUTOMOBILE=2979, HOUSEHOLD=2772, BUILDING=3706, FURNITURE=3007}
+```
+
+## Distributed mode
+To submit a plan in distributed mode, you need to set the mode **before** defining it by calling ```context.setDistributed```
+
+After creating the plan, it can be submitted with `submitDistributed(plan)`. This will use the configuration in `~/.storm/storm.yaml` to connect to the cluster and submit the resulting topology.
+
+# Managing queries
+The variable `context` contains the current SquallContext. This context can be used for managing the queries running either in local mode or in a cluster. The interesting methods are `context.getQueries()`, `context.getQueryStatus(queryname)`, and `context.killQuery(queryname)`.
+
+Here is an example:
+
+```scala
+scala> context.getQueries()
+res9: java.util.List[String] = [repl_2_933602501, username_0_01G_tpch4, repl_1_2136117608, repl_1_-419033134]
+
+scala> context.getQueryStatus("repl_2_933602501")
+res10: String = ACTIVE
+
+scala> context.killQuery("repl_2_933602501")
+
+scala> context.getQueryStatus("repl_2_933602501")
+res12: String = KILLED
+```
+
+
+# Logging
+By default, logging is disabled for the REPL. In many cases it is interesting to activate it for debugging, and this can be done by calling `activateLogging`. It can be deactivated again by calling `stopLogging`.
+
+# Imperative interface
 The REPL is not limited to the functional frontend: you can import and use the imperative interface to build the plan and submit it in the same way.
