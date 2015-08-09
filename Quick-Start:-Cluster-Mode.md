@@ -1,8 +1,21 @@
-This section is a tutorial for running Squall/Storm on the cluster.
+This section is a tutorial for running Squall/Storm on a cluster. It assumes that you have set up a Strom cluster and that the [`storm` client is working](http://storm.apache.org/documentation/Setting-up-development-environment.html). This means that you have set up your `storm.yaml` correctly.
 
-_Prerequisite:_ You have set up Storm to work in Local Mode successfully.
+It is recommended that you first try this with a [virtual cluster (https://github.com/epfldata/squall/wiki/Setting-up-a-virtual-cluster-using-Wirbelsturm).
 
-The installation steps are as follows:
+# Instructions for the current git version
+To build the Squall .jar, from the repository main directory (the one containing the `build.sbt` file) run:
+```bash
+  $ sbt package
+```
+This will create the jar at `squall-core/target/squall-0.2.0.jar`, and you can submit it using the `storm` client. For example, you can specify Squall's main class and pass a Squall configuration as an argument:
+
+```bash
+  $ storm jar squall-core/target/squall-0.2.0.jar ch.epfl.data.squall.main.Main test/squall_plan_runner/confs/local/0_01G_tpch3 
+```
+
+It is also possible to get the Storm topology directly from the [QueryBuilder](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/query_plans/QueryBuilder.java#L105) or to submit the plan by using the [SquallContext helper functions](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/utilities/SquallContext.java#L98).
+
+# Instructions for the v0.2 release
 
 1. Install Storm on the cluster. For more information, please consult [Setting up a Storm cluster](https://github.com/nathanmarz/storm/wiki/Setting-up-a-Storm-cluster).
 
