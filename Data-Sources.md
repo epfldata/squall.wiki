@@ -26,4 +26,6 @@ It is very easy to define a new `CustomReader`, as the only two methods that nee
 
 In order to have `DataSourceComponent`s that use a new `CustomReader`, it is necessary to define a `ReaderProvider`. Classes inheriting from `ReaderProvider` have to implement the method `canProvide`, which is used by the context to choose wich `ReaderProvider` can be used to provide a reader for a given table name, and the method `getReaderForName`, which returns a `CustomReader` for a given table name.
 
-Finally, you need to register the `readerProvider` in the context as described above.
+As an example, [here](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/utilities/FileReaderProvider.java) is the definition of `FileReaderProvider` in Squall.
+
+Remember that you need to register the `readerProvider` in the context as described above.
