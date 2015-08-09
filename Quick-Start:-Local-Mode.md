@@ -1,5 +1,24 @@
 This section is a tutorial for installing Squall/Storm on your local machine.
 
+# Using the current git version
+Squall is under continuous development at this point, and therefore to benefit from the latest improvements it is better to directly clone the repository from GitHub:
+
+``` 
+ $ git clone https://github.com/epfldata/squall.git
+```
+
+Currently, Squall building is managed by [sbt](http://www.scala-sbt.org/). No further installation is necessary after cloning, and you can build and test Squall by running
+
+``` 
+ $ sbt test
+```
+
+This should work as long as you have sbt installed. It will run the [local plan runner configurations](https://github.com/epfldata/squall/tree/master/test/squall_plan_runner/confs/local) and check the results. If this doesn't work, check the [troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting) section or [open an issue](https://github.com/epfldata/squall/issues/new).
+
+If everything worked fine, you are ready to go! You will find further documentation in the rest of the wiki.
+
+
+# Using the v0.2 release
 First, download a Squall release from [here](https://github.com/epfldata/squall/releases) and extract the archive. This creates `squall-$VERSION` directory.
 
 SQL example queries over [TPC-H schema](http://www.tpc.org/tpch/) are available in the `squall-$VERSION/test/squall/sql_queries` directory, including `Q3`, `Q5`, `Q7`, `Q8`, `Q9` and `Q10` as well as the Hyracks query (a query over the TPC-H schema from [1]). The schema is specified as a txt file in `squall-$VERSION/test/squall/schemas/tpch.txt`. A user can also easily provide its own schema. Before writing your own queries, please consult [Supported features](https://github.com/epfldata/squall/wiki/Supported-features).
