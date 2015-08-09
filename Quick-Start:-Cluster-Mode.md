@@ -15,6 +15,8 @@ This will create the jar at `squall-core/target/squall-0.2.0.jar`, and you can s
 
 It is also possible to get the Storm topology directly from the [QueryBuilder](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/query_plans/QueryBuilder.java#L105) or to submit the plan by using the [SquallContext helper functions](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/utilities/SquallContext.java#L98).
 
+If something doesn't work as expected, check the [troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting) section or [open an issue](https://github.com/epfldata/squall/issues/new).
+
 # Instructions for the v0.2 release
 
 1. Install Storm on the cluster. For more information, please consult [Setting up a Storm cluster](https://github.com/nathanmarz/storm/wiki/Setting-up-a-Storm-cluster).
