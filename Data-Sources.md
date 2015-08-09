@@ -28,4 +28,4 @@ In order to have `DataSourceComponent`s that use a new `CustomReader`, it is nec
 
 As an example, [here](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/utilities/FileReaderProvider.java) is the definition of `FileReaderProvider` in Squall.
 
-Remember that you need to register the `readerProvider` in the context as described above.
+Remember that you need to register the `ReaderProvider` in the context as described above.
