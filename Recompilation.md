@@ -1,3 +1,30 @@
+# Using the current git version
+
+The code is can be compiled by running
+
+```bash
+  $ sbt compile
+```
+
+Or, for generating the Squall jar (`squall-core/target/squall-0.2.0.jar`):
+```bash
+  $ sbt package
+```
+
+Additionally, if you want to include the dependencies in a jar (`squall-core/target/squall-standalone-0.2.0.jar`):
+```bash
+  $ sbt assembly
+```
+
+And finally, if you want to package **only** the dependencies (`squall-core/target/squall-dependencies-0.2.0.jar`):
+```bash
+  $ sbt assemblyPackageDependency
+```
+
+If something doesn't work as expected, check the [troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting) section or [open an issue](https://github.com/epfldata/squall/issues/new).
+
+# Using the v0.2 release
+
 In order to recompile the code, you need to have Internet access on your local
 machine, due to the fact that some libraries are downloaded from web repositories. Our compilation procedure uses `Leiningen`, which is akin to `make`.
 `Leiningen` is available in `squall-$VERSION/bin/lein`, more information about the
