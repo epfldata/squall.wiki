@@ -10,14 +10,19 @@
 * Abdallah Elguindy
 * Oliver Kennedy
 * Amir Shaikhha ([@amirsh](http://github.com/amirsh))
-* Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
+* Vu Minh Khue ([@khuevu](https://github.com/khuevu))
+* Khayyam Guliyev ([@khgl](https://github.com/khgl))
+* Nguyen Thanh Tam
 * Diana-Andreea Popescu ([@dapopescu](https://github.com/dapopescu))
+* Zisi Wang
+* Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
 * Bruno Corijn ([@bcorijn](https://github.com/bcorijn))
 * Yannick Tapparel ([@ytappare](https://github.com/ytappare))
 * Michalis Zervos ([@mzervos](https://github.com/mzervos))
 * Matthaios-Alexandros Olma ([@amolma](https://github.com/amolma))
 * Andriani Stylianou ([@antrianis](https://github.com/antrianis))
 * Guillaume Ulrich ([@gulrich](http://github.com/gulrich))
+* Patrice Gueniat
 * Gilles Cressier ([@cressier](http://github.com/cressier))
 * Romain Poiffaut ([@romainpoiffaut](http://github.com/romainpoiffaut))
 * Nithin George ([@kgeorgen](http://github.com/kgeorgen))
