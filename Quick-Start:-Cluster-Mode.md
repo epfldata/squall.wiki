@@ -1,4 +1,4 @@
-This section is a tutorial for running Squall/Storm on a cluster. It assumes that you have set up a Strom cluster and that the [`storm` client is working](http://storm.apache.org/documentation/Setting-up-development-environment.html). This means that you have set up your `storm.yaml` correctly.
+This section is a tutorial for running Squall/Storm on a cluster. It assumes that you have set up a Storm cluster and that the [`storm` client is working](http://storm.apache.org/documentation/Setting-up-development-environment.html). This means that you have set up your `storm.yaml` correctly.
 
 It is recommended that you first try this with a [virtual cluster (https://github.com/epfldata/squall/wiki/Setting-up-a-virtual-cluster-using-Wirbelsturm).
 
