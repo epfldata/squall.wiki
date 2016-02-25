@@ -10,10 +10,10 @@
 * Abdallah Elguindy
 * Oliver Kennedy
 * Amir Shaikhha ([@amirsh](http://github.com/amirsh))
-* Vu Minh Khue ([@khuevu](https://github.com/khuevu))
+* Khue Vu Minh ([@khuevu](https://github.com/khuevu))
 * Khayyam Guliyev ([@khgl](https://github.com/khgl))
 * Daniel Espino Timón ([@akathorn](https://github.com/akathorn))
-* Nguyen Thanh Tam
+* Tam Nguyen Thanh
 * Diana-Andreea Popescu ([@dapopescu](https://github.com/dapopescu))
 * Zisi Wang
 * Loïc Gardiol ([@loicgardiol](https://github.com/loicgardiol))
