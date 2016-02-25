@@ -12,6 +12,7 @@
 * Amir Shaikhha ([@amirsh](http://github.com/amirsh))
 * Vu Minh Khue ([@khuevu](https://github.com/khuevu))
 * Khayyam Guliyev ([@khgl](https://github.com/khgl))
+* Daniel Espino Timón ([@akathorn](https://github.com/akathorn))
 * Nguyen Thanh Tam
 * Diana-Andreea Popescu ([@dapopescu](https://github.com/dapopescu))
 * Zisi Wang
