@@ -2,9 +2,9 @@ This section is a tutorial for installing Squall/Storm on your local machine.
 
 1. Squall is under continuous development at this point, and therefore to benefit from the latest improvements it is better to directly clone the repository from GitHub:
 
-``` 
+    ``` 
     $ git clone https://github.com/epfldata/squall.git
-```
+    ```
 
 2. Prerequisites. Make sure that you have [`sbt`](http://www.scala-sbt.org/), `Java` v7 (or higher) and `Scala` v2.10 (or higher) installed, and that they are on your system `PATH`. (`Scala` is required only for some query plans). To check the versions (and their presence on system `PATH`), please run `java -version` and `scala -version`. If you don't have the appropriate versions, please install them using instructions for your platform. While `sbt` and `Java` are available from the central repositories (provided by your operating system distribution), `Scala` needs to be installed manually. For instance, the following commands install `Scala` on a Linux machine:
 
