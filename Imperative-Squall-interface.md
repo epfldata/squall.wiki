@@ -139,7 +139,7 @@ We will illustrate the procedure with `test/squall_plan_runner/confs/cluster/1G_
 You can run Squall with the following commands:
 ```bash
     cd bin
-    ./squall_cluster.sh PLAN_RUNNER ../test/squall_plan_runner/confs/cluster/10G_z1_hyracks
+    ./squall_cluster.sh PLAN_RUNNER ../test/squall_plan_runner/confs/cluster/1G_hyracks
 ```
 You can run Squall in Cluster Mode with some other config file:
 ```bash
