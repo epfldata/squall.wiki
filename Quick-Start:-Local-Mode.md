@@ -1,18 +1,18 @@
 This section is a tutorial for installing Squall/Storm on your local machine.
 
-1. Squall is under continuous development at this point, and therefore to benefit from the latest improvements it is better to directly clone the repository from GitHub:
-
-    ``` 
-    $ git clone https://github.com/epfldata/squall.git
-    ```
-
-2. Prerequisites. Make sure that you have [`sbt`](http://www.scala-sbt.org/), `Java` v7 (or higher) and `Scala` v2.10 (or higher) installed, and that they are on your system `PATH`. (`Scala` is required only for some query plans). To check the versions (and their presence on system `PATH`), please run `java -version` and `scala -version`. If you don't have the appropriate versions, please install them using instructions for your platform. While `sbt` and `Java` are available from the central repositories (provided by your operating system distribution), `Scala` needs to be installed manually. For instance, the following commands install `Scala` on a Linux machine:
+1. Prerequisites. Make sure that you have [`sbt`](http://www.scala-sbt.org/), `Java` v7 (or higher) and `Scala` v2.10 (or higher) installed, and that they are on your system `PATH`. (`Scala` is required only for some query plans). To check the versions (and their presence on system `PATH`), please run `java -version` and `scala -version`. If you don't have the appropriate versions, please install them using instructions for your platform. While `sbt` and `Java` are available from the central repositories (provided by your operating system distribution), `Scala` needs to be installed manually. For instance, the following commands install `Scala` on a Linux machine:
 
     ``` 
     $ wget http://www.scala-lang.org/files/archive/scala-2.10.4.deb
     $ sudo dpkg -i scala-2.10.4.deb
     $ sudo apt-get update
     $ sudo apt-get install scala
+    ```
+
+1. Squall is under continuous development at this point, and therefore to benefit from the latest improvements it is better to directly clone the repository from GitHub:
+
+    ``` 
+    $ git clone https://github.com/epfldata/squall.git
     ```
 
 1. To install Squall, simply run the following command in the `bin` directory ( _you will have working internet connection to complete this step, in order to download some libraries_ ):
@@ -23,7 +23,7 @@ This section is a tutorial for installing Squall/Storm on your local machine.
 
 This script downloads `apache-storm-0.9.4` to the root directory of your Squall installation, it compiles Squall (the output is `squall-core/target/squall-0.2.0.jar`) and downloads all the dependencies (the output is `squall-core/target/squall-dependencies-0.2.0.jar`). `install.sh` also installs DBToaster, which is a special local join operator used in some query plans.
 
-1. Installation is now completed. The following commands run Squall:
+4. Installation is now completed. The following commands run Squall:
 
     ```bash
     cd bin
