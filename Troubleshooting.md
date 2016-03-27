@@ -1,15 +1,3 @@
-### How to use Java IDE?
-
-Download Storm from [here](https://storm.apache.org/downloads.html) and extract it to `squall-$VERSION`, such that `squall-$VERSION/storm-0.9.2-incubating/` is a valid path. Please note that you *have to* use this version or later of Storm in order for Squall to run. Then, you can create a Java project in your favorite Java environment (Eclipse, NetBeans, ...). Finally, you need to import the source code from `squall-$VERSION/src` and reference to the following set of jars (exactly in this order):
-
-1. all the jar files inside `squall-$VERSION/storm-0.9.2-incubating/lib`
-
-1. all the jar files from `squall-$VERSION/contrib`
-
-Finally, select `src/sql/main/ParserMain.java` as the main class and specify full path to the config file as the only argument. This is enough for running Squall in Local Mode. 
-
-For running Squall from an environment in Cluster Mode, you will also need to bundle all the jars from `squall-$VERSION/contrib` along with the source in the executable jar. Additionally, you need to invoke `squall-$VERSION/bin/squall_cluster.sh`. For more information how to do this automatically during compilation/running process, please consult your Java environment documentation.
-
 ### Run out of memory?
 
 A component might need to store more data than the maximum heap size for Squall/Storm process. There are several ways how it can be manifested:
