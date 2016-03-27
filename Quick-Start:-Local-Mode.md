@@ -31,6 +31,7 @@ This section is a tutorial for installing Squall/Storm on your local machine.
     ```
 
 If everything is set up correctly, you will get something like this:
+
     ```bash
     All the tasks of the last component in total received 15000 tuples.
     FURNITURE = 3007 
