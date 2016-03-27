@@ -6,7 +6,7 @@ many nodes. The same holds for presenting the final result.
 
 _Prerequisite:_ We assume that you already set up Squall such that it works with SQL queries in Local Mode.
 
-We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `plan_runner.queryPlans.HyracksPlan`). We will use `test/squall_plan_runner/confs/local/0_01G_hyracks`. 
+We will demonstrate running Squall on manually-specified query plans on hyracks (in source code: `squall-examples/squall-java-examples/src/ch/epfl/data/squall/examples/imperative/shj/HyracksPlan.java`). We will use `test/squall_plan_runner/confs/local/0_01G_hyracks`. 
 
 You can run Squall in Local Mode:
 ```bash
@@ -58,7 +58,7 @@ The corresponding SQL for hyracks query is as follows:
 ![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
-is actually a part of `squall-core/src/plan_runner/query_plans/HyracksPlan.java` class):
+is actually a part of `squall-examples/squall-java-examples/src/ch/epfl/data/squall/examples/imperative/shj/HyracksPlan.java` class):
 ```java
 Component customer = new DataSourceComponent("customer", conf)
                             .add(new ProjectOperator(0, 6));
