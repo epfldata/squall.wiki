@@ -21,7 +21,7 @@ This section is a tutorial for installing Squall/Storm on your local machine.
     $ ./install.sh
     ```
 
-    This script downloads `apache-storm-0.9.4` to the root directory of your Squall installation, it compiles Squall (the output is `squall-core/target/squall-0.2.0.jar`) and downloads all the dependencies (the output is `squall-core/target/squall-dependencies-0.2.0.jar`). `install.sh` also installs DBToaster, which is a special local join operator used in some query plans.
+    This script downloads `apache-storm-0.9.4` to the root directory of your Squall installation. Then, it compiles Squall (the output is `squall-core/target/squall-0.2.0.jar`) and downloads all the dependencies (the output is `squall-core/target/squall-dependencies-0.2.0.jar`). `install.sh` also installs DBToaster, which is a special local join operator used in some query plans.
 
 4. Installation is now completed. The following commands run Squall:
 
