@@ -1,6 +1,6 @@
 This section is a tutorial for installing Squall/Storm on your local machine.
 
-1. Prerequisites. Make sure that you have [`sbt`](http://www.scala-sbt.org/), `Java` v7 (or higher) and `Scala` v2.10 (or higher) installed, and that they are on your system `PATH`. (`Scala` is required only for some query plans). To check the versions (and their presence on system `PATH`), please run `java -version` and `scala -version`. If you don't have the appropriate versions, please install them using instructions for your platform. While `sbt` and `Java` are available from the central repositories (provided by your operating system distribution), `Scala` needs to be installed manually. For instance, the following commands install `Scala` on a Linux machine:
+1. Prerequisites: Make sure that you have [`sbt`](http://www.scala-sbt.org/), `Java` v7 (or higher) and `Scala` v2.10 (or higher) installed, and that they are on your system `PATH`. (`Scala` is required only for some query plans). To check the versions (and their presence on system `PATH`), please run `java -version` and `scala -version`. If you don't have the appropriate versions, please install them using instructions for your platform. While `sbt` and `Java` are available from the central repositories (provided by your operating system distribution), `Scala` needs to be installed manually. For instance, the following commands install `Scala` on a Linux machine:
 
     ``` 
     $ wget http://www.scala-lang.org/files/archive/scala-2.10.4.deb
@@ -32,14 +32,14 @@ This section is a tutorial for installing Squall/Storm on your local machine.
 
 If everything is set up correctly, you will get something like this:
 
-    ```bash
-    All the tasks of the last component in total received 15000 tuples.
-    FURNITURE = 3007 
-    AUTOMOBILE = 2979 
-    MACHINERY = 2536 
-    BUILDING = 3706 
-    HOUSEHOLD = 2772
-    ```
+```bash
+All the tasks of the last component in total received 15000 tuples.
+FURNITURE = 3007 
+AUTOMOBILE = 2979 
+MACHINERY = 2536 
+BUILDING = 3706 
+HOUSEHOLD = 2772
+```
 
 The script also checks the results (the expected results are provided in `test/results` directory), and the last line of the output should be something like:
     ```bash
