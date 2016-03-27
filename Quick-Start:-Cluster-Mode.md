@@ -10,7 +10,7 @@ To build the Squall .jar, from the repository main directory (the one containing
 This will create the jar at `squall-core/target/squall-0.2.0.jar`, and you can submit it using the `storm` client. For example, you can specify Squall's main class and pass a Squall configuration as an argument:
 
 ```bash
-  $ storm jar squall-core/target/squall-0.2.0.jar ch.epfl.data.squall.main.Main test/squall_plan_runner/confs/local/0_01G_tpch3 
+  $ storm jar squall-core/target/squall-0.2.0.jar ch.epfl.data.squall.main.Main test/squall_plan_runner/confs/cluster/10G_z1_hyracks
 ```
 
 It is also possible to get the Storm topology directly from the [QueryBuilder](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/query_plans/QueryBuilder.java#L105) or to submit the plan by using the [SquallContext helper functions](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/utilities/SquallContext.java#L98).
