@@ -42,9 +42,9 @@ HOUSEHOLD = 2772
 ```
 
 The script also checks the results (the expected results are provided in `test/results` directory), and the last line of the output should be something like:
-    ```bash
-    OK: Expected result achieved for username_0_01G_hyracks_ncl.
-    ```
+```bash
+OK: Expected result achieved for username_0_01G_hyracks_ncl.
+```
 
 If everything worked fine, you are ready to go! You will find further documentation in the rest of the wiki. If this doesn't work, check the [troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting) section or [open an issue](https://github.com/epfldata/squall/issues/new). If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
 
@@ -52,9 +52,9 @@ In order to run Squall with a different query and/or different database size, pl
 
 Squall building is managed by [sbt](http://www.scala-sbt.org/). Sometimes you introduce changes to the source code, and you want to check if everything still works. Squall allows running and the pre-bundled query plans and checking their output by running a single command (the command should be issues from root Squall directory, which contains `build.sbt`):
 
-    ``` 
-    $ sbt test
-    ```
+``` 
+$ sbt test
+```
 
 ## References
 [1] V. R. Borkar, M. J. Carey, R. Grover, N. Onose, and R. Vernica, “Hyracks: A
