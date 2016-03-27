@@ -15,7 +15,7 @@ This section is a tutorial for installing Squall/Storm on your local machine.
     $ git clone https://github.com/epfldata/squall.git
     ```
 
-1. To install Squall, simply run the following command in the `bin` directory ( _you will have working internet connection to complete this step, in order to download some libraries_ ):
+1. To install Squall, simply run the following command in the `bin` directory ( _you need working internet connection to complete this step, in order to download some libraries_ ):
 
     ``` 
     $ ./install.sh
