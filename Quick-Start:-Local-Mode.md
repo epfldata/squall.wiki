@@ -39,7 +39,7 @@ The script also checks the results (the expected results are provided in `test/r
 OK: Expected result achieved for username_0_01G_hyracks_ncl.
 ```
 
-If everything worked fine, you are ready to go! You will find further documentation in the rest of the wiki. If this doesn't work, check the [troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting) section or [open an issue](https://github.com/epfldata/squall/issues/new). If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
+If everything worked fine, you are ready to go! You will find further documentation in the rest of the wiki. If this doesn't work, check the [troubleshooting](https://github.com/epfldata/squall/wiki/Troubleshooting) section or [open an issue](https://github.com/epfldata/squall/issues/new). The instructions for running Squall from an IDE are [here](https://github.com/epfldata/squall/wiki/Java-IDE-and-SBT-Eclipse). If you want to recompile the code, please consult [Recompilation](https://github.com/epfldata/squall/wiki/Recompilation).
 
 We also provide DBToaster local join operator, which is incompatible with the Apache license, so we put it in [a separate repo](https://github.com/avitorovic/squalltoaster).
 
