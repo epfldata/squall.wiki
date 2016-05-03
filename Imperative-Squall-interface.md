@@ -55,7 +55,7 @@ The corresponding SQL for hyracks query is as follows:
     FROM CUSTOMER join ORDERS on C_CUSTKEY = O_CUSTKEY
     GROUP BY C_MKTSEGMENT
 ```
-![Alt text](https://github.com/avitorovic/squall/wiki/images/Hyracks.png "Optional title")
+![Alt text](https://github.com/epfldata/squall/wiki/images/Hyracks.png "Optional title")
 
 For the SQL query we showed above, the corresponding query plan is presented below (this
 is actually a part of `squall-examples/squall-java-examples/src/ch/epfl/data/squall/examples/imperative/shj/HyracksPlan.java` class):
