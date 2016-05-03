@@ -4,9 +4,9 @@ This section is divided into two parts. The first part describes how query plans
 
 ##Theta-Join query plans
 
-Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, in a similar fashion to [Imperative Squall interface](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface). There is however a important difference when specifying the join component. A specific Theta-Join component class is available : `plan_runner.components.theta.ThetaJoinStaticComponent`.
+Currently, query plans containing Theta-Joins cannot be automatically generated from SQL. Indeed, these query plans have to be specified manually, using [Imperative Squall interface](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface). There is however a important difference when specifying the join component: instead of [EquiJoinComponent](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/components/EquiJoinComponent.java), we use [ThetaJoinComponent](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/components/theta/ThetaJoinComponent.java).
 
-Let's take an example query, based on [TPC-H](http://www.tpc.org/tpch/) schemas :
+Let's take an example query, based on the [TPC-H](http://www.tpc.org/tpch/) schema :
 ```sql
     SELECT SUM(LINEITEM.EXTENDEDPRICE)
     FROM LINEITEM, ORDERS
@@ -33,26 +33,21 @@ _If we wanted to use the result of this join in a second Theta-Join, we would sp
 
 We now present the corresponding Java query plan using `ThetaJoinComponent` :
 ```java
-	ProjectOperator projectionLineitem = new ProjectOperator(new int[] { 0, 5 });
-	DataSourceComponent relationLineitem = new DataSourceComponent(
-				"LINEITEM", 
-				dataPath + "lineitem" + extension,
-				_queryPlan)
-				.addOperator(projectionLineitem);
+	ProjectOperator projectionLineitem = new ProjectOperator(0, 5);
+	DataSourceComponent relationLineitem = new DataSourceComponent("LINEITEM", conf)
+				.add(projectionLineitem);
 	
-	ProjectOperator projectionOrders = new ProjectOperator(new int[] { 0, 3 });	
-	DataSourceComponent relationOrders = new DataSourceComponent(
-				"ORDERS", 
-				dataPath + "orders" + extension,
-				_queryPlan).addOperator(projectionOrders);
+	ProjectOperator projectionOrders = new ProjectOperator(0, 3);	
+	DataSourceComponent relationOrders = new DataSourceComponent("ORDERS", conf)
+				.add(projectionOrders);
 		
 	// 10*LINEITEM.EXTENDEDPRICE < ORDERS.TOTALPRICE
 	//-----------------------------------------------
 	
-	ValueSpecification value10 = new ValueSpecification(_doubleConv,10);
-	ColumnReference colLineitemsInequality = new ColumnReference(_doubleConv, 1);
+	ValueSpecification value10 = new ValueSpecification(_doubleType, 10);
+	ColumnReference colLineitemsInequality = new ColumnReference(_doubleType, 1);
 	Multiplication mult = new Multiplication(value10, colLineitemsInequality);
-	ColumnReference colOrdersInequality = new ColumnReference(_doubleConv, 1);
+	ColumnReference colOrdersInequality = new ColumnReference(_doubleType, 1);
 	ComparisonPredicate inequalityPredicate = new ComparisonPredicate(
                                                       ComparisonPredicate.LESS_OP,
                                                       mult, colOrdersInequality);
@@ -61,7 +56,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 	//-----------------------------------------------
 	
 	AggregateOperator sumAgg =
-			new AggregateSumOperator(new ColumnReference(_doubleConv, 0), conf);
+			new AggregateSumOperator(new ColumnReference(_doubleType, 0), conf);
 	
 	// JOIN
 	//-----------------------------------------------
@@ -70,7 +65,7 @@ We now present the corresponding Java query plan using `ThetaJoinComponent` :
 				relationLineitem,
 				relationOrders,
 				_queryPlan).setJoinPredicate(inequalityPredicate)
-				           .addOperator(new ProjectionOperator(new int[]{1}))
+				           .addOperator(new ProjectionOperator(1))
 				           .addOperator(sumAgg);
 ```
 This example introduces the use of classes of packages `expressions` and `predicates`.
