@@ -24,8 +24,8 @@ There are several NAME optimizers:
 Where possible, the optimizer collocates operators to components to minimize network transfers.
 Further, it assigns the right parallelism to each component,
 such that a component is neither overloaded nor mostly idle.
-To find an optimal join order and component parallelism, the optimizer uses a dynamic programming (Selinger-style) algorithms, which requires cardinality estimation. Pruning is based on minimum number of workers necessary for the same subplan. A user specifies the total parallelism of data sources.
-* [NAME_MANUAL_BATCHING](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/api/sql/optimizers/name/manual_batching/ManualBatchingOptimizer.java): Query plan is optimizer for latency. Batch size for each component is set by the optimizer.
+To find an optimal join order and component parallelism, the optimizer uses a dynamic programming (Selinger-style) algorithm, which requires cardinality estimation. Pruning is based on minimum number of workers necessary for the same subplan. A user specifies the total parallelism of data sources.
+* [NAME_MANUAL_BATCHING](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/api/sql/optimizers/name/manual_batching/ManualBatchingOptimizer.java): Query plan is optimized for latency. Batch size for each component is set by the optimizer.
 
 ### Supported features
 Squall is mainly concerned with aggregation queries. It supports a wide range of SQL queries, including equi and non-equi joins, and it also supports some features which are outside SQL Standard:
