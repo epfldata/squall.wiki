@@ -29,9 +29,6 @@ R.C = S.C AND 3 * R.A < S.D
 ```
 In such case, hash-indexes are created on ```R.C``` and ```S.C``` and B+Trees (or binary trees) indexes are created on ```R.A``` and ```S.D```. Each new arriving tuple is stored in the corresponding index for future lookup and the indexes are updated continuously.
 
-### Out-of-Core
-Squall is a hybrid main-memory/disk-based system, that is, it can operate out-of-core. The current back-end storage engine for out of core computation is [Berkeley DB](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html).
-
 ## References
 
 [1] W. Hong and M. Stonebraker. Optimization of Parallel Query Execution Plans in XPRS. Distributed and Parallel Databases, 1(1):9–32, 1993.
