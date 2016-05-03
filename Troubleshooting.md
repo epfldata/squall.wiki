@@ -6,7 +6,7 @@ A component might need to store more data than the maximum heap size for Squall/
 
 Note that scalability does not only depend on the database/window size, but also on the query. Some queries might have an operator which have to materialize almost the whole database.
 
-To fix the problem, we might try one or more of the following:
+To fix the problem, we should try one or more of the following:
 * increase parallelism of the components
 * increase `DIP_NUM_ACKERS` parameter (available only when Squall run manually specified query plans)
 
