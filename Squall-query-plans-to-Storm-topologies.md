@@ -29,9 +29,9 @@ a *topology*. A topology is executed indefinitely, until a user explicitly kills
 ### Statically assigning nodes to hashes
 The parallelism of AggregationOperator component cannot exceed the number of GroupBy different values. In a query containing aggregation with a small number of different GroupBy values, the level with the aggregation is very sensitive to skew. For example, if we have 5 different GroupBy values, and 5 nodes on that level, Storm will assign 2 of them to a single node, so that the execution time for that level is twice more than necessary and one node is completely idle. Storm cannot do better since it hashes different values to different nodes without the knowledge of full list of different GroupBy values. However, if we know the GroupBy values ahead of time, we could statically hash them uniformly over nodes.
 
-This can be specified by invoking `components.Component.setFullHashList`. In Hyracks query on 5G TPC-H database, 23% of speedup was obtained.
+This can be specified by invoking `components.AbstractComponent.setFullHashList`. In Hyracks query on 5G TPC-H database, 23% of speedup was obtained.
 
-For now, this only works if Squall is run with manually specified query plans.
+Currently, this only works for the Imperative interface.
 
 ### To ack or not to ack?
 Squall can work in two modes - `AckEveryTuple` and `AckAtTheEnd`. For the former, some nodes are dedicated to take care of propagation of a tuple through the topology. If a tuple is fully processed, the Spout `ack()` method is invoked, otherwise the Spout `fail()` method is invoked. For the latter, Squall makes sure that all the tuples are fully processed only at the end, by flushing communication channels. We need to know when the topology processing is done, so that the final result and the full execution time can be acquired.
@@ -45,7 +45,7 @@ Alternatively, we can sacrifice a little bit of latency for achieving this. We c
 
 This can be specified by invoking `components.Component.setBatchOutputMode(long millis)` on the next-to-last level component. It exhibits negligible overheads in terms of full execution time for the Hyracks query on a 5G database size with parallelism 16 for the component on the next-to-last level. 
 
-For now, this only works if Squall is run with manually specified query plans and if we are in AckAtTheEnd mode.
+However, this only works if Squall is run with manually specified query plans and if we are in AckAtTheEnd mode. Currently, we are working on the brand new user interface.
 
 ## References
 
