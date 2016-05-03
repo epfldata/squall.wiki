@@ -1,0 +1,1 @@
+For the SQL interface, we provide a cost-based query optimizer.
