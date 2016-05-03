@@ -1,6 +1,10 @@
 # Introduction
 Squall is an online query processing tool built on top of [Storm](https://github.com/nathanmarz/storm). Similar to how Hive provides SQL syntax on top of Hadoop for doing batch processing, Squall executes SQL queries on top of Storm for doing online processing. Squall translates an SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), such that the query plan is executed as a Storm topology. In addition to SQL interface, Squall also provide Functional, [Interactive](https://github.com/epfldata/squall/wiki/Squall-REPL) and [Imperative](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface) interface.
 
+Squall architecture is illustrated below. An example query plan has selections (&sigma;), projections (&pi;), joins (&#8904;) and aggregations (Agg).
+
+<img src="https://github.com/epfldata/squall/wiki/images/SquallArchitecture.png" width="850" />
+
 ### Components
 The basic processing unit is _component_. Each component contains multiple operators and executes in parallel on multiple nodes. A component is defined by the partitioning scheme on its input, and the chain of (local) operators it executes.
 
@@ -15,10 +19,6 @@ as the key. This algorithm is essentially a version of Symmetric Hash Join SHJ [
 executing simultaneously at multiple nodes. Our version of SHJ provides correct results for tuples seen so far (tuples which are fully propagated). This also permits extending the aggregation process to include evaluating approximate estimates with confidence bounds through sampling (e.g. Hash Ripple Join [2]).
 
 In addition to SHJ, Squall includes an implementation of the Theta-Join algorithm presented in our paper "Scalable and Adaptive Online Joins" [3]. The main advantage of Theta-Join is that by design, it allows for arbitrary user defined join predicates and not only equi-joins. The tuples are randomly distributed among the nodes, while respecting a certain mapping that ensures consistency, correctness and completeness of the results. The Theta-Join implementation is also efficient when data value distributions are skewed. For example, a theta-join operator outperforms an equi-join operator under data skew as it balances the load over all nodes. For more information on theta-joins, please visit [this page](https://github.com/epfldata/squall/wiki/Theta-Join-usage-&-implementation).
-
-Squall architecture is illustrated below. An example query plan has selections (&sigma;), projections (&pi;), joins (&#8904;) and aggregations (Agg).
-
-<img src="https://github.com/epfldata/squall/wiki/images/SquallArchitecture.png" width="850" />
 
 ### Indexes
 To reduce lookup time, Squall's implementation of Theta-Join uses indexes that are built on the fly, based on the join condition. For example: having two relations ```R(A,B,C)``` and ```S(C,D,E)``` and the following join condition:
