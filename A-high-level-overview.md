@@ -1,17 +1,21 @@
 # Introduction
-Squall is an online query processing tool built on top of [Storm](https://github.com/nathanmarz/storm). Similar to how Hive provides SQL syntax on top of Hadoop for doing batch processing, Squall executes SQL queries on top of Storm for doing online processing. Squall translates an SQL query into a query plan consisting of a DAG of Relational Algebra operators. Each operator is implemented as a Storm component (Spout or Bolt), such that the query plan is executed as a Storm topology. 
+Squall is an online distributed query engine that supports complex query processing and achieves high throughput and low latency. It puts together state-of-the-art partitioning schemes, local query operators, and techniques for scalable online query processing. Squall is built on top of [Storm](https://github.com/nathanmarz/storm). Similar to how Hive provides SQL syntax on top of Hadoop for doing batch processing, Squall executes SQL queries on top of Storm for doing online processing. Squall translates an SQL query into a query plan consisting of a DAG of Relational Algebra operators. More information on query optimization is available [here](https://github.com/epfldata/squall/wiki/Query-optimization). Each operator is implemented as a Storm component (Spout or Bolt), such that the query plan is executed as a Storm topology. In addition to SQL interface, Squall also provides Functional, [Interactive](https://github.com/epfldata/squall/wiki/Squall-REPL) and [Imperative](https://github.com/epfldata/squall/wiki/Imperative-Squall-interface) interface.
 
-### Query Optimizer
-The basic processing unit is _component_. Each component contains multiple operators and executes in parallel on multiple nodes. Our cost-based query optimizer automatically assigns operators to components, specifies the connection between components, and assigns the parallelism for each component. 
+### What is unique about Squall?
+**Skew-resilient join operators.** Existing open-source online systems provide distribution primitives (e.g., communication patterns over DAG of tasks, fault tolerance, elasticity etc.) and low-level performance optimizations (e.g., by using efficient communication libraries). Unfortunately, these systems provide only vanilla database operators, such as hash-based equi-joins (and general UDFs), which do not perform well in the case of skew. In contrast, Squall provides efficient join operators, that is, skew-resilient partitioning schemes and efficient local join operators. Each operator performs the best for a certain data distribution. We focus on operators with large state, with full-history or window semantics. Our operators scale very well (we tested it on clusters with up to 220 hardware threads).
 
-The optimizer ensures efficient resource utilization and scalability. It aims to minimize latency and the number of machines used, and to maximize throughput. The key ideas are _Universal producer-consumer balance_ (the speed balance holds among any two communicating machines) and _Application-level batching_ (we programmatically set the batch sizes and we find a sweet spot between latency and throughput). The optimizer applies various optimizations on the query plan, which includes pushing down selections and projections. For convenience, we also provide versions of the optimizer in which a user can specify manually parallelism and/or join ordering.
+**SQL interface with resource-aware query optimizer.** Squall provides a query optimizer that optimizes for latency, throughput and resource utilization. The optimizer decides on the optimal join order and the parallelism for each operator. This is very important, as an insufficient parallelism leads to overloading machines, which hurts both latency and throughput. Whereas, too big parallelism keeps machines idle, wasting the resources.
 
-Existing systems for low-latency (tens of milliseconds) distributed processing, such as Microsoft Naiad, do not have SQL interface nor assign components' parallelisms automatically. The latter turns out to be a big problem: a small parallelism leads to overloading machines, which hurts both latency and throughput. Whereas, a big parallelism keeps machines idle, which is very expensive in cloud computing environments.
+### Squall architecture
+Squall architecture is illustrated below. An example query plan has selections (&sigma;), projections (&pi;), joins (&#8904;) and aggregations (Agg).
 
-[//]: # (In addition, Squall chains multiple operators on each node, such that the output of an operator is pipelined to the input of another, in a similar fashion to how Nephele/PACT [1] does for batch processing.)
+<img src="https://github.com/epfldata/squall/wiki/images/SquallArchitecture.png" width="850" />
+
+### Components
+The basic processing unit is _component_. Each component contains multiple operators and executes in parallel on multiple nodes. A component is defined by the partitioning scheme on its input, and the chain of (local) operators it executes.
 
 ### Operators
-Internally, Squall contains the following Relational Algebra operators: Selection, Projection, Distinct, Aggregation and Join. All the operators works “on-the-fly”, as soon as a
+Internally, Squall contains the following operators: Selection, Projection, Distinct, Aggregation and Join. All the operators works “on-the-fly”, as soon as a
 tuple arrives it is processed. Distinct and Aggregation operators need to store a
 state that is constantly updated. The Join operator supports arbitrary equi-joins and it
 works as follows: tuples with the same key have to be processed within a single
