@@ -76,7 +76,7 @@ The `expressions` package provides multiple classes to represent the standard op
 The implementation of Theta-Join is made of two main parts. The first part is the matrix mapping explained in the publication previously mentioned [2]. This mapping is computed at the beginning of the join and determines which tuples are sent to which bolts (at least one). The mapping, represented as a matrix, is split into regions, each of which corresponding to one bolt. Rows correspond to tuples of the first relation and columns to tuples of the second relation. Finding a good mapping is important in terms of performance. It directly influences the resulting level of load balancing of the system as well as the proportion of network and processing power usage. 
 When a tuple from the first relation arrives to the join component, a row of the matrix is selected at random. Then, the tuple is sent to all the bolts responsible for the region covering the row. A good partitioning of the matrix is a partitioning in which all regions have almost the same area - since the area correspond to the amount of data to be processed, and the regions are as squared as possible - to keep network utilization reasonably low. The number of region would correspond to the number of bolts used for the theta-join.
 
-<img style="float: center" align="middle" src=https://github.com/epfldata/squall/wiki/images/theta.jpg">
+<img style="float: center" align="middle" src="https://github.com/epfldata/squall/wiki/images/theta.jpg">
 
 <!---
 ### IterativePartition
