@@ -27,6 +27,8 @@ such that a component is neither overloaded nor mostly idle.
 To find an optimal join order and component parallelism, the optimizer uses a dynamic programming (Selinger-style) algorithm, which requires cardinality estimation. Pruning is based on minimum number of workers necessary for the same subplan. A user specifies the total parallelism of data sources.
 * [NAME_MANUAL_BATCHING](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/api/sql/optimizers/name/manual_batching/ManualBatchingOptimizer.java): Query plan is optimized for latency. Batch size for each component is set by the optimizer.
 
+[CostParallelismAssigner.PARALLELISM_PARENTS](https://github.com/epfldata/squall/blob/master/squall-core/src/main/java/ch/epfl/data/squall/api/sql/optimizers/name/CostParallelismAssigner.java) is a constant that defines how to set up parallelism of a component based on the parallelisms of the parent (upstream) components. Depending on your software/hardware architecture (and relative CPU and network costs), you might need to change this constant.
+
 ### Supported features
 Squall is mainly concerned with aggregation queries. It supports a wide range of SQL queries, including equi and non-equi joins, and it also supports some features which are outside SQL Standard:
 * Specifying GROUP BY (for example in an aggregation) is possible not only by column, but also as a Projection over a tuple
