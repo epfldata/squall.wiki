@@ -53,4 +53,4 @@ $ sbt test
 
 ## References
 [1] V. R. Borkar, M. J. Carey, R. Grover, N. Onose, and R. Vernica, “Hyracks: A
-flexible and extensible foundation for data-intensive computing.,”, ICDE 2011.
+flexible and extensible foundation for data-intensive computing”, ICDE 2011.
