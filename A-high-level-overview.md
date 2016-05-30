@@ -26,7 +26,7 @@ However, the HashJoin supports only equi-joins on uniform data. To address this 
 Squall also offer multi-way joins, which are very efficient when intermediate relations are very large. We denote a multi-way join as HypercubeJoin. For more information, please consult our [Whitepaper](http://infoscience.epfl.ch/record/217286/files/paper.pdf).
 
 ### Indexes
-To reduce lookup time, Squall's implementation of Theta-Join uses indexes that are built on the fly, based on the join condition. For example: having two relations ```R(A,B,C)``` and ```S(C,D,E)``` and the following join condition:
+To reduce lookup time, Squall's local join implementations use indexes that are built on the fly, based on the join condition. For example: having two relations ```R(A,B,C)``` and ```S(C,D,E)``` and the following join condition:
 ```sql
 R.C = S.C AND 3 * R.A < S.D
 ```
