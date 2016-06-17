@@ -6,4 +6,4 @@ First, create a Java project in your favorite Java environment (Eclipse, NetBean
 
 Finally, select `src/sql/main/ParserMain.java` as the main class and specify full path to the config file as the only argument. This is enough for running Squall in Local Mode. For running Squall in Cluster Mode, you need to recompile the code (invoke `recompile.sh` from the Squall bin directory) and run it (invoke `squall_cluster.sh` from the Squall bin directory). For more information how to do this automatically during compilation/running process, please consult your Java environment documentation.
 
-Alternatively, [Eclipse SBT plugin](https://github.congm/typesafehub/sbteclipse/) imports all the dependencies automatically in an Eclipse project.
+Alternatively, [Eclipse SBT plugin](https://github.com/typesafehub/sbteclipse/wiki/Installing-sbteclipse) imports all the dependencies automatically in an Eclipse project.
