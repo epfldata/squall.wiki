@@ -45,12 +45,6 @@ We also provide DBToaster local join operator, which is incompatible with the Ap
 
 In order to run Squall with a different query and/or different database size, please consult [Squall Local Configs](https://github.com/epfldata/squall/wiki/Squall-local-configs). Other pre-bundled local SQL configurations are available [here](https://github.com/epfldata/squall/tree/master/test/squall/confs/local). SQL example queries over [TPC-H schema](http://www.tpc.org/tpch/) are available in the `test/squall/sql_queries` directory, including `Q3`, `Q5`, `Q7`, `Q8`, `Q9` and `Q10` as well as the Hyracks query (a query over the TPC-H schema from [1]). The schema is specified as a txt file in `test/squall/schemas/tpch.txt`. A user can also easily provide its own schema. Before writing your own queries, please consult [Supported features](https://github.com/epfldata/squall/wiki/Supported-features).
 
-Squall building is managed by [sbt](http://www.scala-sbt.org/). Sometimes you want to introduce changes to the source code, and you want to check if everything still works. Squall allows running and the pre-bundled query plans and checking their output by running a single command (the command should be issues from root Squall directory, which contains `build.sbt`):
-
-``` 
-$ sbt test
-```
-
 ## References
 [1] V. R. Borkar, M. J. Carey, R. Grover, N. Onose, and R. Vernica, “Hyracks: A
 flexible and extensible foundation for data-intensive computing”, ICDE 2011.
