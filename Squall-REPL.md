@@ -84,7 +84,8 @@ scala> context.killQuery("repl_2_933602501")
 scala> context.getQueryStatus("repl_2_933602501")
 res12: String = KILLED
 ```
-
+# Running a Twitter query on REPL
+[Here](https://github.com/akathorn/squall-example-project), we give an interactive example on how to use Squall using REPL. The example demonstrates a simple word count program on a stream of twitter tweets.
 
 # Logging
 By default, logging is disabled for the REPL. In many cases it is interesting to activate it for debugging, and this can be done by calling `activateLogging`. It can be deactivated again by calling `stopLogging`.
