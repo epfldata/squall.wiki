@@ -11,5 +11,5 @@ To fix the problem, we should try one or more of the following:
 * increase `DIP_NUM_ACKERS` parameter (available only when Squall run manually specified query plans)
 
 ### I got "failing tuple" exception. What to do?
-1. Check the _How to know we run out of memory?_ section.
+1. Check the _Run out of memory?_ section from above.
 2. Only in AckEveryTuple mode: The parameters `SystemParameters.MAX_SPOUT_PENDING` and `SystemParameters.MESSAGE_TIMEOUT_SECS` refer to the Storm parameters with the same name. In general, decreasing `MAX_SPOUT_PENDING` and increasing `MESSAGE_TIMEOUT_SECS` might prevent "failing tuples" exceptions to occur.
