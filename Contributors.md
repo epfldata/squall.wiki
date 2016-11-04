@@ -7,12 +7,13 @@
 ## Contributors
 
 * Yannis Klonatos ([@yannisklonatos](http://github.com/yannisklonatos))
-* Abdallah Elguindy
 * Oliver Kennedy
-* Amir Shaikhha ([@amirsh](http://github.com/amirsh))
+* Abdallah Elguindy
 * Khayyam Guliyev ([@khgl](https://github.com/khgl))
 * Khue Vu Minh ([@khuevu](https://github.com/khuevu))
 * Daniel Espino Timón ([@akathorn](https://github.com/akathorn))
+* Mohammad Dashti ([@mdashti](https://github.com/mdashti)
+* Amir Shaikhha ([@amirsh](http://github.com/amirsh))
 * Tam Nguyen Thanh
 * Diana-Andreea Popescu ([@dapopescu](https://github.com/dapopescu))
 * Zisi Wang
